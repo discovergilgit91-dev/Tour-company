@@ -2,15 +2,31 @@ import Image from "next/image";
 import Link from "next/link";
 
 /**
- * `light` is the cream-and-sage artwork, for dark or photographic
- * backgrounds; `dark` is the forest-and-green artwork, for cream ones.
- * Both are the supplied logo with its background removed.
+ * VortexTours brand artwork, all in /public/Images/brand:
+ *
+ *  - lockup: emblem + "VortexTours" wordmark (960×403, transparent).
+ *  - emblem: the square compass-and-peaks mark on its own (512×512, transparent).
+ *
+ * `light` is the silver-and-gold artwork, for dark or photographic
+ * backgrounds; `dark` is the navy-and-gold artwork, for cream ones.
  */
 export type LogoTone = "light" | "dark";
 
+const LOCKUP: Record<LogoTone, string> = {
+  light: "/Images/brand/vortextours-lockup-light.png",
+  dark: "/Images/brand/vortextours-lockup-dark.png",
+};
+const LOCKUP_WIDTH = 960;
+const LOCKUP_HEIGHT = 403;
+
+const EMBLEM: Record<LogoTone, string> = {
+  light: "/Images/brand/vortextours-emblem.png",
+  dark: "/Images/brand/vortextours-emblem-dark.png",
+};
+
 /**
  * Small inline accent for use next to text or inside a decorative ring —
- * the crest (mountain emblem) from the company logo, without the wordmark.
+ * the emblem from the company logo, without the wordmark.
  */
 export function LogoIcon({
   className = "h-5 w-6",
@@ -26,15 +42,7 @@ export function LogoIcon({
 }) {
   return (
     <span className={`relative inline-block shrink-0 ${className}`}>
-      <Image
-        src={`/Images/tours/crest-${tone}.png`}
-        alt=""
-        aria-hidden
-        fill
-        sizes={sizes}
-        quality={quality}
-        className="object-contain"
-      />
+      <Image src={EMBLEM[tone]} alt="" aria-hidden fill sizes={sizes} quality={quality} className="object-contain" />
     </span>
   );
 }
@@ -49,27 +57,43 @@ export function Logo({
   compact?: boolean;
   tone?: LogoTone;
 }) {
-  // The full lockup (crest + "Discover Gilgit-Baltistan") is one image, so
-  // it only needs a height; the width follows from its 900:668 ratio.
-  const size = compact ? "h-[4.25rem] sm:h-[4.75rem]" : "h-[5.5rem] sm:h-[6.5rem]";
+  // The lockup is a wide (960:403) image, so it is sized by width and its
+  // height follows from the image's own ratio — it never stretches.
+  const width = compact ? "w-[7.5rem] sm:w-[8.25rem]" : "w-[8.5rem] sm:w-[10rem]";
+  const image = "block h-auto w-full transition-opacity duration-300";
 
   return (
     <Link
       href="/"
-      aria-label="Discover Gilgit-Baltistan — home"
-      className={`group inline-flex shrink-0 items-center ${className}`}
+      aria-label="VortexTours — home"
+      className={`group relative inline-block shrink-0 transition-[width] duration-300 ${width} ${className}`}
     >
-      <span className={`relative block aspect-[900/668] shrink-0 transition-all duration-300 ${size}`}>
+      {/* Both tones are stacked and cross-faded, so the switch when the header
+          turns solid on scroll never waits on an image load. Only the visible
+          one carries the alt text. */}
+      <span className="relative block transition-transform duration-300 group-hover:scale-105">
         <Image
-          src={`/Images/tours/logo-${tone}.png`}
-          alt="Discover Gilgit-Baltistan"
-          fill
+          src={LOCKUP.light}
+          alt={tone === "light" ? "VortexTours" : ""}
+          aria-hidden={tone !== "light"}
+          width={LOCKUP_WIDTH}
+          height={LOCKUP_HEIGHT}
           priority
           quality={90}
-          sizes="140px"
-          className={`object-contain transition-transform duration-300 group-hover:scale-105 ${
-            tone === "light" ? "drop-shadow-[0_0.125rem_0.5rem_rgba(0,0,0,0.45)]" : ""
+          sizes="160px"
+          className={`${image} drop-shadow-[0_0.125rem_0.5rem_rgba(0,0,0,0.45)] ${
+            tone === "light" ? "opacity-100" : "opacity-0"
           }`}
+        />
+        <Image
+          src={LOCKUP.dark}
+          alt={tone === "dark" ? "VortexTours" : ""}
+          aria-hidden={tone !== "dark"}
+          width={LOCKUP_WIDTH}
+          height={LOCKUP_HEIGHT}
+          quality={90}
+          sizes="160px"
+          className={`${image} absolute inset-0 ${tone === "dark" ? "opacity-100" : "opacity-0"}`}
         />
       </span>
     </Link>
