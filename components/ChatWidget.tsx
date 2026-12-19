@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { PeaksMotif } from "./tours/motifs";
+import { LogoIcon } from "./ui/Logo";
 import { CHAT_FALLBACK_REPLY, type ChatResponseBody } from "@/lib/chat";
 
 /* ---------------------------------------------------------------------
@@ -94,21 +95,20 @@ function ChipArrowIcon() {
   );
 }
 
-/* The real company mark (the same file Header/Footer use), set on its
-   own solid badge rather than directly on a colored surface — the
-   emblem's own green linework would otherwise vanish against the
-   launcher/header's green and forest tones. */
-function LogoBadge({ box = 28, mark = 20, ring = false }: { box?: number; mark?: number; ring?: boolean }) {
+/* The VortexTours emblem (the shared LogoIcon) on its own, with no badge
+   behind it, so the mark gets the full space instead of shrinking inside a
+   circle. "light" (silver/gold) for the green launcher and the dark chat
+   header; "dark" (navy/gold) beside messages, where the panel is light.
+   `sizes` asks for a 2x source so it stays sharp on high-density screens. */
+function ChatMark({ size, tone = "light" }: { size: number; tone?: "light" | "dark" }) {
   return (
     <span
-      className={`relative flex shrink-0 items-center justify-center rounded-full bg-cream shadow-[0_0.125rem_0.375rem_rgba(7,23,25,0.25)] ${
-        ring ? "ring-2 ring-gold/40" : ""
+      className={`relative flex shrink-0 items-center justify-center ${
+        tone === "light" ? "drop-shadow-[0_0.125rem_0.25rem_rgba(0,0,0,0.35)]" : ""
       }`}
-      style={{ height: `${box / 16}rem`, width: `${box / 16}rem` }}
+      style={{ height: `${size / 16}rem`, width: `${size / 16}rem` }}
     >
-      <span className="relative" style={{ height: `${mark / 16}rem`, width: `${mark / 16}rem` }}>
-        <Image src="/Images/tours/crest-dark.png" alt="" aria-hidden fill sizes="40px" className="object-contain" />
-      </span>
+      <LogoIcon className="h-full w-full" sizes={`${size * 2}px`} tone={tone} />
     </span>
   );
 }
@@ -116,7 +116,7 @@ function LogoBadge({ box = 28, mark = 20, ring = false }: { box?: number; mark?:
 function TypingBubble() {
   return (
     <div className="chat-bubble-in flex items-end gap-2">
-      <LogoBadge box={28} mark={19} />
+      <ChatMark size={30} tone="dark" />
       <div className="flex items-center gap-1 rounded-2xl rounded-bl-sm bg-cream px-4 py-3.5 shadow-[0_0.125rem_0.5rem_rgba(20,35,31,0.06)]">
         <span className="chat-typing-dot h-1.5 w-1.5 rounded-full bg-forest/40" />
         <span className="chat-typing-dot h-1.5 w-1.5 rounded-full bg-forest/40" />
@@ -282,7 +282,7 @@ export default function ChatWidget() {
           }`}
         >
           <span className="flex scale-90 sm:scale-100">
-            <LogoBadge box={42} mark={30} />
+            <ChatMark size={44} />
           </span>
         </span>
         <span
@@ -306,7 +306,7 @@ export default function ChatWidget() {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Chat with Discover Gilgit-Baltistan"
+        aria-label="Chat with VortexTours"
         aria-hidden={!isOpen}
         // A closed chat must not be reachable with Tab either.
         inert={!isOpen}
@@ -333,13 +333,13 @@ export default function ChatWidget() {
           <span className="chat-grain" aria-hidden="true" />
           <div className="relative flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
-              <LogoBadge box={44} mark={30} ring />
+              <ChatMark size={50} />
               <div className="min-w-0">
                 <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-gold/80">
                   Your travel concierge
                 </p>
                 <p className="truncate font-serif text-[0.9375rem] leading-tight text-cream">
-                  Discover Gilgit-Baltistan
+                  VortexTours
                 </p>
                 <p className="mt-1 flex items-center gap-1.5 text-[0.6875rem] text-cream/60">
                   <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
@@ -400,7 +400,7 @@ export default function ChatWidget() {
                   message.role === "user" ? "justify-end" : "justify-start"
                 }`}
               >
-                {message.role === "bot" && <LogoBadge box={28} mark={19} />}
+                {message.role === "bot" && <ChatMark size={30} tone="dark" />}
                 <div
                   className={`${
                     compact ? "max-w-[min(85%,32rem)]" : "max-w-[78%]"

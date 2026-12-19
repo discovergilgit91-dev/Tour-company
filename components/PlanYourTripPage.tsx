@@ -9,6 +9,7 @@ import { clearPendingSubmission, readPendingSubmission, savePendingSubmission } 
 import type { SessionProfile } from "@/lib/supabase/session";
 import { notifyN8n } from "@/lib/notifyN8n";
 import { DESTINATIONS, GROUP_SIZES, DURATIONS } from "@/lib/tripPlanningOptions";
+import { CONTACT_PHONE_DISPLAY } from "@/lib/site";
 import {
   ArrowIcon,
   CheckIcon,
@@ -215,7 +216,7 @@ const TRUST_POINTS = [
 
 const CONTACT_DETAILS = [
   { label: "Email", value: "hello@discovergilgit.com", Icon: MailIcon },
-  { label: "Phone", value: "+92 355 123 4567", Icon: PhoneIcon },
+  { label: "Phone", value: CONTACT_PHONE_DISPLAY, Icon: PhoneIcon },
   { label: "Office", value: "Jutial Road, Gilgit, Gilgit-Baltistan", Icon: PinIcon },
 ];
 

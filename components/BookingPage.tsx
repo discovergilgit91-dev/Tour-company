@@ -22,6 +22,7 @@ import { notifyN8nReservation } from "@/lib/notifyN8nReservation";
 import type { SessionProfile } from "@/lib/supabase/session";
 import type { TourDetail } from "@/lib/tourDetails";
 import { TOUR_HERO_IMAGES, GENERIC_BOOKING_HERO_IMAGE } from "@/lib/tourDetails";
+import { CONTACT_PHONE_DISPLAY } from "@/lib/site";
 
 function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const { ref, visible } = useRevealOnScroll<HTMLDivElement>();
@@ -83,7 +84,7 @@ const BOOKING_FAQS = [
 
 const CONTACT_DETAILS = [
   { label: "Email", value: "hello@discovergilgit.com", Icon: MailIcon },
-  { label: "Phone", value: "+92 355 123 4567", Icon: PhoneIcon },
+  { label: "Phone", value: CONTACT_PHONE_DISPLAY, Icon: PhoneIcon },
   { label: "Office", value: "Jutial Road, Gilgit, Gilgit-Baltistan", Icon: PinIcon },
 ];
 

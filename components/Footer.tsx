@@ -11,6 +11,7 @@ import { BLOG_POSTS } from "@/lib/blog";
 import { NAV_LINKS, navHref } from "@/lib/nav";
 import { getNavMenus, type NavMenu } from "@/lib/navMenus";
 import FooterMenuGroup from "./FooterMenuGroup";
+import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, SOCIAL_URLS, WHATSAPP_URL } from "@/lib/site";
 
 type FooterLinkItem = { href: string; label: string };
 
@@ -29,8 +30,8 @@ const CONTACT_DETAILS = [
   },
   {
     label: "Phone",
-    value: "+92 355 123 4567",
-    href: "tel:+923551234567",
+    value: CONTACT_PHONE_DISPLAY,
+    href: CONTACT_PHONE_HREF,
     Icon: PhoneIcon,
   },
   {
@@ -41,10 +42,9 @@ const CONTACT_DETAILS = [
   },
 ];
 
-// Paste the full profile URLs here (e.g. "https://instagram.com/<handle>") and the
-// icons appear; while a value is empty the icon is left out, because an icon
-// that goes nowhere is worse than none.
-const INSTAGRAM_URL = "";
+// Instagram, TikTok and YouTube come from SOCIAL_URLS in lib/site.ts. Paste a
+// full profile URL here to show the Facebook icon; while it is empty the icon
+// is left out, because an icon that goes nowhere is worse than none.
 const FACEBOOK_URL = "";
 
 function InstagramIcon() {
@@ -88,6 +88,48 @@ function FacebookIcon() {
   );
 }
 
+function TikTokIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M14.2 3.5c.4 2.6 2.1 4.3 4.8 4.6v2.7c-1.7 0-3.2-.5-4.6-1.4v5.8a5.3 5.3 0 1 1-5.3-5.3c.3 0 .6 0 .9.1v2.8a2.6 2.6 0 1 0 1.7 2.4V3.5h2.5Z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function YouTubeIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect
+        x="2.5"
+        y="5.5"
+        width="19"
+        height="13"
+        rx="4"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path d="M10.3 9.3v5.4l4.6-2.7-4.6-2.7Z" fill="currentColor" />
+    </svg>
+  );
+}
+
 function WhatsAppIcon() {
   return (
     <svg
@@ -115,10 +157,12 @@ const SOCIAL_LINKS: {
   label: string;
   Icon: () => React.JSX.Element;
 }[] = [
-  { href: INSTAGRAM_URL, label: "Instagram", Icon: InstagramIcon },
+  { href: SOCIAL_URLS.instagram, label: "VortexTours on Instagram", Icon: InstagramIcon },
+  { href: SOCIAL_URLS.tiktok, label: "VortexTours on TikTok", Icon: TikTokIcon },
+  { href: SOCIAL_URLS.youtube, label: "VortexTours on YouTube", Icon: YouTubeIcon },
   { href: FACEBOOK_URL, label: "Facebook", Icon: FacebookIcon },
   // wa.me opens a WhatsApp chat with the same number shown under Contact.
-  { href: "https://wa.me/923551234567", label: "WhatsApp", Icon: WhatsAppIcon },
+  { href: WHATSAPP_URL, label: "WhatsApp", Icon: WhatsAppIcon },
 ].filter((link) => link.href);
 
 function SocialIcon({
