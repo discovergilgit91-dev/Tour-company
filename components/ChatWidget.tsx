@@ -314,7 +314,11 @@ export default function ChatWidget() {
         className={`chat-window fixed z-[90] flex flex-col overflow-hidden bg-white shadow-[0_1.75rem_4.375rem_-0.75rem_rgba(7,23,25,0.5)] ring-1 ring-black/5 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
           compact
             ? "inset-x-0 top-0 h-dvh rounded-none"
-            : "bottom-[calc(env(safe-area-inset-bottom)+6rem)] right-[calc(env(safe-area-inset-right)+1.5rem)] h-[37.5rem] max-h-[calc(100svh-7.5rem)] w-[23.75rem] rounded-bl-[1.625rem] rounded-br-[0.5rem] rounded-tl-[1.625rem] rounded-tr-[1.625rem]"
+            : // Anchored 6rem up (just above the launcher). The cap leaves 7rem
+              // clear at the top: the site header is at most ~6.2rem tall
+              // (logo + padding), so the panel never slides under the nav on
+              // shorter screens; the message list scrolls inside instead.
+              "bottom-[calc(env(safe-area-inset-bottom)+6rem)] right-[calc(env(safe-area-inset-right)+1.5rem)] h-[37.5rem] max-h-[calc(100dvh-13rem-env(safe-area-inset-bottom))] w-[23.75rem] rounded-bl-[1.625rem] rounded-br-[0.5rem] rounded-tl-[1.625rem] rounded-tr-[1.625rem]"
         } ${isOpen ? "pointer-events-auto scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"}`}
       >
         {/* Thin gold trim along the top edge — a quiet "premium" cue
@@ -361,12 +365,9 @@ export default function ChatWidget() {
           </div>
         </div>
 
-        {/* Ticket-stub seam — two punched notches and a dashed
-            perforation line where the header meets the conversation,
-            echoing a boarding pass rather than a generic panel divider. */}
+        {/* A faint dashed perforation line where the header meets the
+            conversation. The header itself ends in a clean straight edge. */}
         <div className="relative z-10 h-0" aria-hidden="true">
-          <span className="absolute -top-[0.4375rem] left-0 h-[0.875rem] w-[0.875rem] -translate-x-1/2 rounded-full bg-white" />
-          <span className="absolute -top-[0.4375rem] right-0 h-[0.875rem] w-[0.875rem] translate-x-1/2 rounded-full bg-white" />
           <span className="absolute inset-x-3 top-0 border-t border-dashed border-forest/15" />
         </div>
 
