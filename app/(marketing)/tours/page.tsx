@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Hero from "@/components/Hero";
 import ToursExplorer, { type Tour } from "@/components/ToursExplorer";
+import JsonLd from "@/components/JsonLd";
+import { itemListJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Upcoming Tours & Events — Discover Gilgit",
+export const metadata: Metadata = pageMetadata({
+  title: "Upcoming Tours & Events",
   description:
     "Browse every upcoming guided tour and seasonal event across Gilgit-Baltistan — filter by region, duration, or budget to find your next journey.",
-};
+  path: "/tours",
+});
 
 const TOURS: Tour[] = [
   {
@@ -188,6 +191,12 @@ const CONTOURS = Array.from({ length: 8 }, (_, i) => ring(560, 260, 30 + (260 * 
 export default function ToursPage() {
   return (
     <main className="min-h-screen bg-cream">
+      <JsonLd
+        data={itemListJsonLd(
+          "Upcoming tours and events in Gilgit-Baltistan",
+          TOURS.map(({ title, href }) => ({ name: title, path: href }))
+        )}
+      />
       <Hero
         eyebrow="UPCOMING JOURNEYS"
         title="Every trip, mapped and ready to book."

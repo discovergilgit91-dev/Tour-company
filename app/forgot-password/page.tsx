@@ -4,8 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import ForgotPasswordForm from "@/components/auth/ForgotPasswordForm";
 
 export const metadata: Metadata = {
-  title: "Forgot Password — Discover Gilgit",
-  description: "Request a link to reset your Discover Gilgit password.",
+  title: "Forgot Password | Vortex Tours",
+  description: "Request a link to reset your Vortex Tours password.",
   robots: { index: false },
 };
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BookingPage from "@/components/BookingPage";
 import { getTourDetail, TOUR_DETAILS } from "@/lib/tourDetails";
+import { pageMetadata } from "@/lib/seo";
 import { getSessionProfile } from "@/lib/supabase/session";
 
 export function generateMetadata({
@@ -10,12 +11,14 @@ export function generateMetadata({
 }): Promise<Metadata> {
   return searchParams.then(({ tour: slug }) => {
     const tour = slug ? getTourDetail(slug) : undefined;
-    return {
-      title: tour ? `Reserve ${tour.title} — Discover Gilgit` : "Reserve Your Spot — Discover Gilgit",
+    // Every /book?tour=… variant is the same form, so they share one canonical.
+    return pageMetadata({
+      title: tour ? `Reserve ${tour.title}` : "Reserve Your Spot",
       description: tour
         ? `Reserve your place on ${tour.title}, ${tour.dateRange} — ${tour.duration}.`
         : "Reserve your place on a guided tour or seasonal event across Gilgit-Baltistan.",
-    };
+      path: "/book",
+    });
   });
 }
 

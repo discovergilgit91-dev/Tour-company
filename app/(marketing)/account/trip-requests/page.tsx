@@ -7,7 +7,7 @@ import TripRequestList from "@/components/TripRequestList";
 import { getMyTripRequests } from "@/lib/getMyTripRequests";
 
 export const metadata: Metadata = {
-  title: "My Trip Requests — Discover Gilgit",
+  title: "My Trip Requests | Vortex Tours",
   description: "Track the custom trip requests and reservations you've sent us.",
   robots: { index: false },
 };

@@ -250,7 +250,7 @@ export default function AboutStory() {
             className={`mt-6 max-w-xl text-[0.9375rem] leading-[1.55] text-cream/70 sm:text-base lg:mt-[2vh] ${reveal(450).className}`}
             style={reveal(450).style}
           >
-            Discover Gilgit started with a simple belief: the best way to see
+            Vortex Tours started with a simple belief: the best way to see
             Gilgit-Baltistan is with the people who grew up in it. Every route we run
             is scouted, hosted, and driven by local guides who know each pass, orchard,
             and fort by name — so your journey feels less like a tour and more like

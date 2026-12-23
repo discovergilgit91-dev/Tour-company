@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Work_Sans } from "next/font/google";
 import ChatWidget from "@/components/ChatWidget";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -16,10 +17,12 @@ const workSans = Work_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Discover Gilgit",
+  // Relative metadata URLs (share images) resolve against this on every page.
+  metadataBase: new URL(SITE_URL),
+  title: SITE_NAME,
   description: "Guided journeys through Gilgit-Baltistan",
   // Defaults for link previews; individual pages inherit these.
-  openGraph: { siteName: "Discover Gilgit", type: "website", locale: "en_US" },
+  openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US" },
 };
 
 // viewportFit: "cover" lets the launcher/chat window's safe-area-inset-*

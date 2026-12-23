@@ -3,7 +3,7 @@ import type { Destination } from "@/components/DestinationCard";
 import { districtHref, type District } from "./districts";
 import type { Crumb, JsonLdObject } from "./seo";
 import { organizationJsonLd } from "./seo";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "./site";
+import { SITE_NAME, absoluteUrl } from "./site";
 
 /** SEO for district pages, all filled from the district's own data. */
 
@@ -18,7 +18,6 @@ export function districtMetadata(district: District): Metadata {
   };
 
   return {
-    metadataBase: new URL(SITE_URL),
     title,
     description: district.seo.description,
     keywords: district.seo.keywords,
@@ -66,5 +65,32 @@ export function districtJsonLd(district: District, places: Destination[]): JsonL
       url: absoluteUrl(place.href),
     })),
     publisher: organizationJsonLd(),
+  };
+}
+
+export function destinationCrumbs(destination: Destination, district?: District): Crumb[] {
+  return [
+    { name: "Home", path: "/" },
+    { name: "Destinations", path: "/lands" },
+    ...(district ? [{ name: district.name, path: districtHref(district) }] : []),
+    { name: destination.name, path: destination.href },
+  ];
+}
+
+/** schema.org TouristAttraction for a single place, linked to the district it sits in. */
+export function destinationJsonLd(destination: Destination, description: string, district?: District): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: destination.name,
+    description,
+    url: absoluteUrl(destination.href),
+    ...(destination.image ? { image: [absoluteUrl(destination.image)] } : {}),
+    containedInPlace: {
+      "@type": "AdministrativeArea",
+      name: district?.name ?? "Gilgit-Baltistan",
+      ...(district ? { url: absoluteUrl(districtHref(district)) } : {}),
+      containedInPlace: { "@type": "Country", name: "Pakistan" },
+    },
   };
 }

@@ -102,7 +102,7 @@ export default function SignInForm({
       imageAlt="Terraced orchards and peaks of Hunza Valley"
       quote={{
         text: "Every valley we send you to, one of us has walked first.",
-        author: "The Discover Gilgit Team",
+        author: "The Vortex Tours Team",
         role: "Local guides, Gilgit-Baltistan",
       }}
       stats={[
@@ -120,7 +120,7 @@ export default function SignInForm({
         Sign in to your <span className="text-green">account</span>
       </h2>
       <p className="mt-3 text-sm leading-relaxed text-muted">
-        New to Discover Gilgit?{" "}
+        New to Vortex Tours?{" "}
         <Link href="/sign-up" className="font-semibold text-green hover:text-green-dark">
           Create an account
         </Link>{" "}
@@ -213,7 +213,7 @@ export default function SignInForm({
       </Button>
 
       <p className="mt-8 text-center text-xs text-muted">
-        By continuing you agree to Discover Gilgit&apos;s{" "}
+        By continuing you agree to Vortex Tours&apos;s{" "}
         <Link href="/terms" target="_blank" rel="noopener noreferrer" className="underline hover:text-forest">
           Terms
         </Link>{" "}

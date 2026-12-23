@@ -108,7 +108,7 @@ export type District = {
   cta: { heading: string; text: string; image: DistrictImage };
 
   seo: {
-    /** Without the site name — it is added ("… | Discover Gilgit"). Keep under ~45 characters. */
+    /** Without the site name — it is added ("… | Vortex Tours"). Keep under ~45 characters. */
     title: string;
     /** Under 160 characters. */
     description: string;

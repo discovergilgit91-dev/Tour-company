@@ -200,7 +200,7 @@ function EventDetailsCard() {
     const ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Discover Gilgit//Cultural Festival//EN",
+      "PRODID:-//Vortex Tours//Cultural Festival//EN",
       "BEGIN:VEVENT",
       "UID:gilgit-cultural-festival-2027@discovergilgit.com",
       `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").split(".")[0]}Z`,

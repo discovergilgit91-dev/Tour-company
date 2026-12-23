@@ -4,8 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import AccountPage from "@/components/AccountPage";
 
 export const metadata: Metadata = {
-  title: "My Account — Discover Gilgit",
-  description: "Manage your Discover Gilgit account details.",
+  title: "My Account | Vortex Tours",
+  description: "Manage your Vortex Tours account details.",
   robots: { index: false },
 };
 

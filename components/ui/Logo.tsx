@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 /**
- * VortexTours brand artwork, all in /public/Images/brand:
+ * Vortex Tours brand artwork, all in /public/Images/brand:
  *
- *  - lockup: emblem + "VortexTours" wordmark (960×403, transparent).
+ *  - lockup: emblem + "Vortex Tours" wordmark (960×403, transparent).
  *  - emblem: the square compass-and-peaks mark on its own (512×512, transparent).
  *
  * `light` is the silver-and-gold artwork, for dark or photographic
@@ -65,7 +65,7 @@ export function Logo({
   return (
     <Link
       href="/"
-      aria-label="VortexTours — home"
+      aria-label="Vortex Tours — home"
       className={`group relative inline-block shrink-0 transition-[width] duration-300 ${width} ${className}`}
     >
       {/* Both tones are stacked and cross-faded, so the switch when the header
@@ -74,7 +74,7 @@ export function Logo({
       <span className="relative block transition-transform duration-300 group-hover:scale-105">
         <Image
           src={LOCKUP.light}
-          alt={tone === "light" ? "VortexTours" : ""}
+          alt={tone === "light" ? "Vortex Tours" : ""}
           aria-hidden={tone !== "light"}
           width={LOCKUP_WIDTH}
           height={LOCKUP_HEIGHT}
@@ -87,7 +87,7 @@ export function Logo({
         />
         <Image
           src={LOCKUP.dark}
-          alt={tone === "dark" ? "VortexTours" : ""}
+          alt={tone === "dark" ? "Vortex Tours" : ""}
           aria-hidden={tone !== "dark"}
           width={LOCKUP_WIDTH}
           height={LOCKUP_HEIGHT}

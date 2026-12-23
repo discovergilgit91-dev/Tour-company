@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms of Service — Discover Gilgit",
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Service",
   description:
-    "The terms for using the Discover Gilgit website, creating an account, and sending trip, reservation and custom-trip requests.",
-};
+    "The terms for using the Vortex Tours website, creating an account, and sending trip, reservation and custom-trip requests.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
     <LegalPage
       eyebrow="LEGAL"
       title="Terms of Service"
-      intro="The plain-language rules for using Discover Gilgit — our website, your account, and the requests you send us."
+      intro="The plain-language rules for using Vortex Tours — our website, your account, and the requests you send us."
       updated="October 2026"
       image="/Images/tours/skardu-kaptana(3).png"
       imageAlt="Sunlight breaking over a still mountain lake near Skardu, with a boat on the water"
@@ -21,7 +23,7 @@ export default function TermsPage() {
           heading: "Who we are and what this site does",
           body: (
             <p>
-              Discover Gilgit (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a guided-travel company based in Gilgit,
+              Vortex Tours (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a guided-travel company based in Gilgit,
               Gilgit-Baltistan, Pakistan. This website lets you explore destinations, tours and events, and send us trip
               requests, reservation requests and custom-trip requests. By using the site or creating an account you
               agree to these terms.
@@ -76,7 +78,7 @@ export default function TermsPage() {
           heading: "Content and ownership",
           body: (
             <p>
-              The text, photographs, logos and design on this site belong to Discover Gilgit or its contributors and may
+              The text, photographs, logos and design on this site belong to Vortex Tours or its contributors and may
               not be copied or reused without permission. Links to third-party sites are provided for convenience; we
               are not responsible for their content.
             </p>

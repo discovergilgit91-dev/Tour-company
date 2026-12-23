@@ -61,7 +61,7 @@ export default function ForgotPasswordForm() {
       imageAlt="Nanga Parbat reflected in a still pond at Fairy Meadows"
       quote={{
         text: "Every valley we send you to, one of us has walked first.",
-        author: "The Discover Gilgit Team",
+        author: "The Vortex Tours Team",
         role: "Local guides, Gilgit-Baltistan",
       }}
       stats={[

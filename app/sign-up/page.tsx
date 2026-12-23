@@ -4,8 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import SignUpForm from "@/components/auth/SignUpForm";
 
 export const metadata: Metadata = {
-  title: "Sign Up — Discover Gilgit",
-  description: "Create a free Discover Gilgit account to plan and save your journeys through Gilgit-Baltistan.",
+  title: "Sign Up | Vortex Tours",
+  description: "Create a free Vortex Tours account to plan and save your journeys through Gilgit-Baltistan.",
 };
 
 export default async function SignUpPage() {

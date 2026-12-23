@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import FestivalGallery from "@/components/FestivalGallery";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Festival Gallery — Discover Gilgit",
+export const metadata: Metadata = pageMetadata({
+  title: "Festival Gallery",
   description:
     "Browse every moment of the Gilgit-Baltistan Cultural Festival — traditional dance, local cuisine, handicrafts, live performances, cultural exhibitions, and community spirit.",
-};
+  path: "/tours/gilgit-cultural-festival/gallery",
+});
 
 export default function FestivalGalleryPage() {
   return (

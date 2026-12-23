@@ -1,17 +1,69 @@
 import type { Metadata } from "next";
 import { BLOG_POSTS, type BlogPost } from "@/lib/blog";
-import { SITE_LEGAL_NAME, SITE_LOGO_PATH, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site";
+import type { SiteEvent } from "@/lib/events";
+import { 
+  CONTACT_PHONE_HREF,
+  SITE_ALTERNATE_NAMES,
+  SITE_LOGO_PATH,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_URLS,
+  absoluteUrl,
+ } from "@/lib/site";
 
 /* ------------------------------------------------------------------ *
  * Metadata
  *
  * A page's own `openGraph` replaces the root layout's wholesale (Next only
  * shallow-merges), so siteName and locale are repeated here on purpose.
- * `metadataBase` is set per blog page so relative URLs resolve to the real
- * origin without changing how any other page's metadata is resolved.
+ * `metadataBase` is set once, in app/layout.tsx.
  * ------------------------------------------------------------------ */
 
 const OPEN_GRAPH_BASE = { siteName: SITE_NAME, locale: "en_US" } as const;
+
+/** app/opengraph-image.jpg — the share image for pages without a photo of their own. */
+const DEFAULT_SHARE_IMAGE = {
+  url: "/opengraph-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: `${SITE_NAME} — guided journeys through Gilgit-Baltistan`,
+};
+
+/**
+ * Metadata for an indexable page: "<title> | Vortex Tours", a canonical link to
+ * `path`, and matching share tags. Pass `absoluteTitle` for a title that
+ * already names the brand.
+ */
+export function pageMetadata({
+  title,
+  description,
+  path,
+  image,
+  absoluteTitle = false,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  image?: { src: string; alt: string };
+  absoluteTitle?: boolean;
+}): Metadata {
+  const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
+  const url = absoluteUrl(path);
+  const shareImage = image ? { url: absoluteUrl(image.src), alt: image.alt } : DEFAULT_SHARE_IMAGE;
+
+  return {
+    title: fullTitle,
+    description,
+    alternates: { canonical: url },
+    openGraph: { ...OPEN_GRAPH_BASE, type: "website", url, title: fullTitle, description, images: [shareImage] },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [{ url: shareImage.url, alt: shareImage.alt }],
+    },
+  };
+}
 
 export const BLOG_LISTING_PATH = "/blog";
 
@@ -19,7 +71,7 @@ export function blogPostPath(post: Pick<BlogPost, "slug">): string {
   return `${BLOG_LISTING_PATH}/${post.slug}`;
 }
 
-/** "<title> | Discover Gilgit" — uses the post's shorter `seoTitle` when the full title would run past ~60 characters. */
+/** "<title> | Vortex Tours" — uses the post's shorter `seoTitle` when the full title would run past ~60 characters. */
 export function blogPostTitle(post: BlogPost): string {
   return `${post.seoTitle ?? post.title} | ${SITE_NAME}`;
 }
@@ -35,7 +87,6 @@ export function blogPostMetadata(post: BlogPost): Metadata {
   };
 
   return {
-    metadataBase: new URL(SITE_URL),
     title,
     description: post.seoDescription,
     keywords: post.keywords,
@@ -88,7 +139,6 @@ export function blogListingMetadata(): Metadata {
     : undefined;
 
   return {
-    metadataBase: new URL(SITE_URL),
     title: LISTING_TITLE,
     description: LISTING_DESCRIPTION,
     keywords: LISTING_KEYWORDS,
@@ -117,13 +167,97 @@ export function blogListingMetadata(): Metadata {
 
 export type JsonLdObject = Record<string, unknown>;
 
+/** One id for the company, so every mention across the site is read as the same business. */
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
 export function organizationJsonLd({ withLogo = true }: { withLogo?: boolean } = {}): JsonLdObject {
   return {
-    "@type": "Organization",
+    "@type": "TravelAgency",
+    "@id": ORGANIZATION_ID,
     name: SITE_NAME,
-    alternateName: SITE_LEGAL_NAME,
+    alternateName: SITE_ALTERNATE_NAMES,
     url: SITE_URL,
     ...(withLogo ? { logo: { "@type": "ImageObject", url: absoluteUrl(SITE_LOGO_PATH) } } : {}),
+  };
+}
+
+/**
+ * The homepage's full company record plus the site itself. Only details shown
+ * on the site belong here. The contact email is left out until its domain works.
+ */
+export function homeJsonLd(description: string): JsonLdObject[] {
+  return [
+    {
+      "@context": "https://schema.org",
+      ...organizationJsonLd(),
+      description,
+      image: absoluteUrl(DEFAULT_SHARE_IMAGE.url),
+      telephone: CONTACT_PHONE_HREF.replace("tel:", ""),
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Jutial Road",
+        addressLocality: "Gilgit",
+        addressRegion: "Gilgit-Baltistan",
+        addressCountry: "PK",
+      },
+      areaServed: { "@type": "AdministrativeArea", name: "Gilgit-Baltistan, Pakistan" },
+      sameAs: Object.values(SOCIAL_URLS),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: SITE_NAME,
+      alternateName: SITE_ALTERNATE_NAMES,
+      url: SITE_URL,
+      inLanguage: "en",
+      publisher: { "@id": ORGANIZATION_ID },
+    },
+  ];
+}
+
+/** A listing page's entries, in the order the page shows them. */
+export function itemListJsonLd(name: string, items: Crumb[]): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(item.path),
+    })),
+  };
+}
+
+/** No organiser, price or attendance figures: the site doesn't state who runs the event or what it costs. */
+export function eventJsonLd(event: SiteEvent, { description, image }: { description: string; image: string }): JsonLdObject {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Festival",
+    name: event.title,
+    description,
+    url: absoluteUrl(event.href),
+    image: [absoluteUrl(image)],
+    startDate: event.startDate,
+    endDate: event.endDate ?? event.startDate,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    ...(event.location
+      ? {
+          location: {
+            "@type": "Place",
+            name: event.location,
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Gilgit",
+              addressRegion: "Gilgit-Baltistan",
+              addressCountry: "PK",
+            },
+          },
+        }
+      : {}),
   };
 }
 

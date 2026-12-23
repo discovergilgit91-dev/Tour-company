@@ -466,7 +466,7 @@ function WhyTravelWithUs() {
 
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeader
-          eyebrow="The Discover Gilgit advantage"
+          eyebrow="The Vortex Tours advantage"
           heading={
             <>
               Why travel <span className="text-green">with us</span>

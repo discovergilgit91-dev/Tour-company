@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import { LinkButton } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
-  title: "Page not found — Discover Gilgit",
+  title: "Page not found | Vortex Tours",
   description: "That page doesn't exist — head back to the destinations, tours or the homepage.",
 };
 

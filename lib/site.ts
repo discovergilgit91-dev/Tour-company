@@ -1,19 +1,22 @@
 /**
- * Site-wide constants for absolute URLs and structured data. The canonical
- * origin comes from the SITE_URL environment variable (server-only — set it
- * to the production origin, e.g. https://discovergilgit.com); the fallback is
- * used when it isn't set, so local builds still produce well-formed URLs.
+ * Site-wide constants for absolute URLs and structured data.
+ *
+ * SITE_URL is the one place the site's public address is set: the sitemap,
+ * robots.txt, canonical links, share images and structured data all use it.
+ * To move to a new domain, set the SITE_URL environment variable (server-only)
+ * in Vercel, e.g. https://vortextours.pk, and redeploy — or change the fallback
+ * below. Only switch once the domain actually opens the site.
  */
-export const SITE_URL = (process.env.SITE_URL ?? "https://discovergilgit.com").replace(/\/+$/, "");
+export const SITE_URL = (process.env.SITE_URL || "https://tour-company-zeta.vercel.app").replace(/\/+$/, "");
 
-/** The name used in page titles and Open Graph `siteName` (matches app/layout.tsx). */
-export const SITE_NAME = "Discover Gilgit";
+/** The name used in page titles and Open Graph `siteName` (also used by app/layout.tsx). */
+export const SITE_NAME = "Vortex Tours";
 
-/** The longer brand name shown in the logo wordmark. */
-export const SITE_LEGAL_NAME = "Discover Gilgit-Baltistan";
+/** Other spellings of the brand people may search for: the logo's one-word form and the singular. */
+export const SITE_ALTERNATE_NAMES = ["VortexTours", "Vortex Tour"];
 
 /** Publisher logo for structured data (the same artwork the header uses). */
-export const SITE_LOGO_PATH = "/Images/tours/logo-dark.png";
+export const SITE_LOGO_PATH = "/Images/brand/vortextours-lockup-dark.png";
 
 /** Company phone: as shown on the page, and as a tel: link. */
 export const CONTACT_PHONE_DISPLAY = "0342 5166403";

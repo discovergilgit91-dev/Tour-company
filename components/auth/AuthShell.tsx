@@ -30,7 +30,7 @@ function RotatingBadge() {
         </defs>
         <text fontSize="9" fontWeight="600" fill="currentColor">
           <textPath href="#auth-ring" textLength="270" lengthAdjust="spacing">
-            DISCOVER GILGIT • LOCAL GUIDES •
+            VORTEX TOURS • LOCAL GUIDES •
           </textPath>
         </text>
       </svg>

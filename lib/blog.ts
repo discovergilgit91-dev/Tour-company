@@ -344,7 +344,7 @@ const RAW_POSTS: RawPost[] = [
   /* ------------------------------------------------------------------ */
   {
     slug: "whats-included-on-a-discover-gilgit-trip",
-    title: "What's included on a Discover Gilgit trip",
+    title: "What's included on a Vortex Tours trip",
     excerpt:
       "Guides, drivers, stays, meals, transfers, permits and park fees — plus what to arrange yourself, how our trip levels work, and how reserving a place works.",
     category: "Good to Know",
@@ -354,7 +354,7 @@ const RAW_POSTS: RawPost[] = [
     featuredImageAlt: "A group sharing a meal on the floor of a timber-beamed room",
     seoTitle: "What's Included on a Guided Trip",
     seoDescription:
-      "What a Discover Gilgit guided trip includes — guide, driver, stays, meals, transfers, permits — what's not, trip levels and how reserving works.",
+      "What a Vortex Tours guided trip includes — guide, driver, stays, meals, transfers, permits — what's not, trip levels and how reserving works.",
     keywords: [
       "Gilgit-Baltistan tour inclusions",
       "guided tour Gilgit what is included",

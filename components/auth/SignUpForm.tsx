@@ -117,7 +117,7 @@ export default function SignUpForm() {
       imageAlt="Passu Cones along the ancient Silk Road"
       quote={{
         text: "We don't just show you Gilgit-Baltistan. We hand you the version we grew up in.",
-        author: "The Discover Gilgit Team",
+        author: "The Vortex Tours Team",
         role: "Local guides, Gilgit-Baltistan",
       }}
       stats={[

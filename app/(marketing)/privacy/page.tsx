@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy — Discover Gilgit",
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy",
   description:
-    "What personal information Discover Gilgit collects through its website, accounts, forms and chat assistant, how it is used, and your choices.",
-};
+    "What personal information Vortex Tours collects through its website, accounts, forms and chat assistant, how it is used, and your choices.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
     <LegalPage
       eyebrow="LEGAL"
       title="Privacy Policy"
-      intro="What we collect when you use Discover Gilgit, why we collect it, and the choices you have."
+      intro="What we collect when you use Vortex Tours, why we collect it, and the choices you have."
       updated="October 2026"
       image="/Images/tours/rush-lake-2.png"
       imageAlt="Aerial view of Rush Lake ringed by autumn forest in Gilgit-Baltistan"
