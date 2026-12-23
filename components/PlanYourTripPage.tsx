@@ -3,11 +3,10 @@
 import SectionHeader from "./ui/SectionHeader";
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { LinkButton } from "./ui/Button";
-import { clearPendingSubmission, readPendingSubmission, savePendingSubmission } from "@/lib/pendingSubmission";
-import type { SessionProfile } from "@/lib/supabase/session";
-import { notifyN8n } from "@/lib/notifyN8n";
+import { HoneypotField, SubmitErrorNotice } from "./FormSpamGuard";
+import { clearPendingSubmission, readPendingSubmission } from "@/lib/pendingSubmission";
+import { submitTripRequest } from "@/lib/submissions/actions";
 import { DESTINATIONS, GROUP_SIZES, DURATIONS } from "@/lib/tripPlanningOptions";
 import { CONTACT_PHONE_DISPLAY } from "@/lib/site";
 import {
@@ -306,14 +305,10 @@ function formatDateRange(start: string, end: string) {
 }
 
 const FORM_ID = "plan-your-trip" as const;
-const RETURN_TO = "/plan-your-trip";
 
-export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: SessionProfile | null }) {
-  const router = useRouter();
-  const isSignedIn = sessionProfile !== null;
-
-  const [name, setName] = useState(sessionProfile?.fullName ?? "");
-  const [email, setEmail] = useState(sessionProfile?.email ?? "");
+export default function PlanYourTripPage() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [interests, setInterests] = useState<string[]>([]);
   const [destinations, setDestinations] = useState<string[]>([]);
@@ -329,12 +324,14 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
   const [attempted, setAttempted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [website, setWebsite] = useState("");
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [serverErrors, setServerErrors] = useState<FormErrors>({});
 
-  // Restore whatever was typed before a signed-out submit attempt sent this
-  // visitor off to sign up/sign in — or whatever was entered into the
-  // homepage hero search bar, which only ever sends a subset of these
-  // fields (destination/dates/travelers), so every key here is optional
-  // and falls back to this form's own current value when absent.
+  // Prefill whatever was entered into the homepage hero search bar, which
+  // only ever sends a subset of these fields (destination/dates/travelers),
+  // so every key here is optional and falls back to this form's own current
+  // value when absent.
   useEffect(() => {
     const pending = readPendingSubmission<
       Partial<{
@@ -373,7 +370,7 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
     // Restoring is a one-time thing on mount, deliberately not re-run.
   }, []);
 
-  const errors = useMemo<FormErrors>(
+  const clientErrors = useMemo<FormErrors>(
     () =>
       attempted
         ? computeErrors({
@@ -391,6 +388,8 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
         : {},
     [attempted, name, email, phone, interests, destinations, flexibleDestination, dateMode, startDate, endDate, consent]
   );
+  // The server re-checks name/email/phone; its verdict shows until resubmitting.
+  const errors: FormErrors = { ...serverErrors, ...clientErrors };
 
   function toggleInterest(id: string) {
     setInterests((prev) => (prev.includes(id) ? prev.filter((v) => v !== id) : [...prev, id]));
@@ -456,39 +455,15 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
       consent,
     });
     setAttempted(true);
-    if (Object.keys(result).length > 0) return;
+    setServerErrors({});
+    if (Object.keys(result).length > 0 || submitting) return;
 
-    if (!isSignedIn) {
-      savePendingSubmission({
-        formId: FORM_ID,
-        returnTo: RETURN_TO,
-        values: {
-          name,
-          email,
-          phone,
-          interests,
-          destinations,
-          flexibleDestination,
-          dateMode,
-          startDate,
-          endDate,
-          groupSize,
-          duration,
-          budget,
-          notes,
-        },
-      });
-      router.push("/sign-up");
-      return;
-    }
-
-    // The n8n webhook is the only place this form's data goes (no
-    // Supabase). A failed/timed-out call is logged server-side inside
-    // notifyN8n and never blocks the success state below — from the
-    // visitor's side, submitting always looks the same.
+    // Saved to Supabase and forwarded to n8n by the server action, which
+    // also re-validates everything and rate-limits.
     setSubmitting(true);
+    setSubmitError(null);
     try {
-      await notifyN8n({
+      const response = await submitTripRequest({
         name,
         email,
         phone,
@@ -502,14 +477,23 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
         duration,
         budget,
         notes,
+        consent,
+        website,
       });
+      if (response.ok) {
+        setSubmitted(true);
+        requestAnimationFrame(() =>
+          document.getElementById("request-success")?.scrollIntoView({ behavior: "smooth", block: "center" })
+        );
+      } else {
+        setServerErrors(response.fieldErrors ?? {});
+        setSubmitError(response.error);
+      }
     } catch {
-      // Already logged inside notifyN8n — nothing more to do here.
+      setSubmitError("We couldn't send your request just now. Please check your connection and try again.");
     } finally {
       setSubmitting(false);
     }
-
-    setSubmitted(true);
   }
 
   return (
@@ -561,7 +545,7 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
             <div>
               <Reveal>
                 {submitted ? (
-                  <div className="flex flex-col items-center justify-center rounded-[1.375rem] border border-forest/10 bg-white text-center shadow-[0_0.125rem_1.125rem_rgba(18,36,28,0.06)] p-5 sm:p-6">
+                  <div id="request-success" role="status" className="flex flex-col items-center justify-center rounded-[1.375rem] border border-forest/10 bg-white text-center shadow-[0_0.125rem_1.125rem_rgba(18,36,28,0.06)] p-5 sm:p-6">
                     <span className="flex h-16 w-16 items-center justify-center rounded-full bg-green/10 text-green">
                       <CheckIcon size={28} />
                     </span>
@@ -597,7 +581,7 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
                   <form
                     onSubmit={handleSubmit}
                     noValidate
-                    className="rounded-[1.375rem] border border-forest/10 bg-white shadow-[0_0.125rem_1.125rem_rgba(18,36,28,0.06)] p-5 sm:p-6"
+                    className="relative rounded-[1.375rem] border border-forest/10 bg-white shadow-[0_0.125rem_1.125rem_rgba(18,36,28,0.06)] p-5 sm:p-6"
                   >
                     <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-muted">
                       Trip planning request
@@ -957,12 +941,17 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
                         </label>
                         <FieldError message={errors.consent} />
 
+                        <HoneypotField value={website} onChange={setWebsite} />
+                        <div className="mt-5 empty:hidden">
+                          <SubmitErrorNotice message={submitError} />
+                        </div>
+
                         <button
                           type="submit"
                           disabled={submitting}
                           className="group mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-green px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-dark hover:shadow-[0_0.75rem_1.75rem_-0.375rem_rgba(31,106,76,0.5)] active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60"
                         >
-                          {isSignedIn ? "Start Planning My Trip" : "Sign Up to Start Planning"}
+                          {submitting ? "Sending…" : "Start Planning My Trip"}
                           <span className="transition-transform duration-300 ease-out group-hover:translate-x-1">
                             <ArrowIcon size={14} />
                           </span>

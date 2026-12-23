@@ -15,12 +15,6 @@ import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, SOCIAL_URLS, WHATSAPP_URL } 
 
 type FooterLinkItem = { href: string; label: string };
 
-const ACCOUNT_LINKS: FooterLinkItem[] = [
-  { href: "/sign-in", label: "Sign In" },
-  { href: "/sign-up", label: "Sign Up" },
-  { href: "/book", label: "Book a Trip" },
-];
-
 const CONTACT_DETAILS = [
   {
     label: "Email",
@@ -327,10 +321,10 @@ function FooterMenu({
 export default function Footer() {
   // Same helper the header uses: section links ("#reviews") become "/#reviews"
   // so they work from any page, real page links ("/lands") pass through.
-  const exploreLinks: FooterLinkItem[] = NAV_LINKS.map((link) => ({
-    ...link,
-    href: navHref(link.href),
-  }));
+  const exploreLinks: FooterLinkItem[] = [
+    ...NAV_LINKS.map((link) => ({ ...link, href: navHref(link.href) })),
+    { href: "/book", label: "Book a Trip" },
+  ];
 
   // The same destinations and tours/events as the header dropdowns — both are
   // built from lib/navMenus.ts, so the two can never drift apart.
@@ -407,7 +401,6 @@ export default function Footer() {
             className="lg:border-r lg:border-cream/[0.08] lg:pr-8"
           />
           <div className="space-y-7 lg:border-r lg:border-cream/[0.08] lg:pr-8">
-            <FooterColumn title="Account" links={ACCOUNT_LINKS} />
             {latestPosts.length > 0 && (
               <FooterColumn
                 title="Latest from the blog"

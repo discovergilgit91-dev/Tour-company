@@ -37,10 +37,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="bg-cream font-sans text-forest">
         {children}
         {/* Mounted once at the true app root (not the (marketing) route
-            group's layout) so it renders on every route — including
-            /sign-in and /sign-up, which live outside that group — and so
-            its message/open state survives client-side navigation
-            instead of unmounting each time the route changes. */}
+            group's layout) so it also shows on the 404 and error pages,
+            and so its message/open state survives client-side navigation
+            instead of unmounting each time the route changes. It hides
+            itself on /admin. */}
         <ChatWidget />
       </body>
     </html>

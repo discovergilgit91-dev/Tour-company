@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { PeaksMotif } from "./tours/motifs";
 import { LogoIcon } from "./ui/Logo";
@@ -126,7 +127,14 @@ function TypingBubble() {
   );
 }
 
+/** Visitors only: the private /admin area has no chat. */
 export default function ChatWidget() {
+  const pathname = usePathname();
+  if (pathname === "/admin" || pathname?.startsWith("/admin/")) return null;
+  return <VisitorChatWidget />;
+}
+
+function VisitorChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [hasOpenedOnce, setHasOpenedOnce] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -441,7 +449,7 @@ export default function ChatWidget() {
         {/* INPUT BAR */}
         <form
           onSubmit={handleSubmit}
-          className={`flex shrink-0 items-center gap-2 border-t border-forest/10 bg-white pt-3 ${
+          className={`flex shrink-0 flex-col gap-2 border-t border-forest/10 bg-white pt-3 ${
             compact
               ? `pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] ${
                   // The home-indicator inset only applies while the keyboard is down.
@@ -450,27 +458,32 @@ export default function ChatWidget() {
               : "px-3 pb-3"
           }`}
         >
-          <input
-            ref={inputRef}
-            type="text"
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            placeholder="Type your message…"
-            aria-label="Type your message"
-            autoComplete="off"
-            enterKeyHint="send"
-            className="min-w-0 w-full rounded-full border border-forest/15 bg-cream/40 px-4 py-2.5 font-sans text-sm pointer-coarse:text-base text-forest placeholder:text-muted/60 outline-none transition-colors focus:border-green/50 focus:ring-4 focus:ring-green/10"
-          />
-          <button
-            type="submit"
-            aria-label="Send message"
-            disabled={!draft.trim()}
-            className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-green to-green-dark text-cream pointer-coarse:h-11 pointer-coarse:w-11 shadow-[0_0.25rem_0.75rem_-0.125rem_rgba(31,106,76,0.4)] transition-all duration-200 hover:scale-105 hover:shadow-[0_0.375rem_1rem_-0.125rem_rgba(31,106,76,0.5)] active:scale-95 disabled:pointer-events-none disabled:opacity-40 disabled:shadow-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-          >
-            <span className="inline-flex transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:-rotate-12 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:rotate-0">
-              <SendIcon size={16} />
-            </span>
-          </button>
+          <div className="flex items-center gap-2">
+            <input
+              ref={inputRef}
+              type="text"
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+              placeholder="Type your message…"
+              aria-label="Type your message"
+              autoComplete="off"
+              enterKeyHint="send"
+              className="min-w-0 w-full rounded-full border border-forest/15 bg-cream/40 px-4 py-2.5 font-sans text-sm pointer-coarse:text-base text-forest placeholder:text-muted/60 outline-none transition-colors focus:border-green/50 focus:ring-4 focus:ring-green/10"
+            />
+            <button
+              type="submit"
+              aria-label="Send message"
+              disabled={!draft.trim()}
+              className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-green to-green-dark text-cream pointer-coarse:h-11 pointer-coarse:w-11 shadow-[0_0.25rem_0.75rem_-0.125rem_rgba(31,106,76,0.4)] transition-all duration-200 hover:scale-105 hover:shadow-[0_0.375rem_1rem_-0.125rem_rgba(31,106,76,0.5)] active:scale-95 disabled:pointer-events-none disabled:opacity-40 disabled:shadow-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              <span className="inline-flex transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:-rotate-12 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 motion-reduce:group-hover:rotate-0">
+                <SendIcon size={16} />
+              </span>
+            </button>
+          </div>
+          <p className="text-center text-[0.6875rem] leading-snug text-muted/80">
+            Conversations may be saved to improve our service.
+          </p>
         </form>
       </div>
     </>

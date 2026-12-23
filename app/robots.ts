@@ -6,8 +6,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Signed-in and API-only areas have nothing for a search engine to index.
-      disallow: ["/api/", "/account", "/auth/", "/reset-password"],
+      // API routes have nothing for a search engine to index. /admin is not
+      // listed here on purpose: naming it would advertise it, and crawlers
+      // need to fetch it to see its noindex/nofollow meta tag and header.
+      disallow: ["/api/"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

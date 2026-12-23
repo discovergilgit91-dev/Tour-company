@@ -87,9 +87,6 @@ function Row({
  * region opens its flyout and a second tap goes to the region page. Arrow Up /
  * Down move within a list, Left arrow or Escape closes the flyout. (Phones use
  * an accordion instead — see HeaderClient.)
- *
- * Panel styling mirrors AccountMenu (rounded-2xl white card, same shadow/ring
- * and item hover) so the header's two menu styles stay consistent.
  */
 export default function NavDropdown({
   menu,
@@ -192,7 +189,7 @@ export default function NavDropdown({
     return () => cancelAnimationFrame(frame);
   }, [activeRegion]);
 
-  // Outside click / Escape — only listening while open, like AccountMenu.
+  // Outside click / Escape — only listening while open.
   useEffect(() => {
     if (!open) return;
 

@@ -1,21 +1,13 @@
 /**
- * Preserves a gated form's in-progress values across a sign-up/sign-in
- * detour. A signed-out visitor who tries to submit a trip request or
- * reservation gets redirected to /sign-up with their input stashed here;
- * the auth pages read it (without clearing it) to show a contextual
- * notice and to know where to send them back, and the original form page
- * reads + restores + clears it once it's back on screen.
- *
- * One shared key is enough — only one gated form can plausibly be "in
- * flight" per browser tab at a time.
+ * Carries the homepage hero search (destination, dates, travellers) over to
+ * /plan-your-trip, which reads + restores + clears it once it's on screen so
+ * the visitor doesn't have to pick the same things twice.
  */
 
-export type PendingFormId = "book" | "plan-your-trip" | "build-your-trip";
+export type PendingFormId = "plan-your-trip";
 
 export type PendingSubmission<T = Record<string, unknown>> = {
   formId: PendingFormId;
-  /** Path (with query string, if any) to send the visitor back to once signed in. */
-  returnTo: string;
   values: T;
   savedAt: number;
 };
@@ -28,7 +20,7 @@ export function savePendingSubmission<T>(submission: Omit<PendingSubmission<T>, 
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ ...submission, savedAt: Date.now() }));
   } catch {
     // sessionStorage unavailable (private browsing, quota, etc.) — the
-    // redirect still happens, the visitor just retypes the form.
+    // navigation still happens, the visitor just picks again.
   }
 }
 
@@ -55,9 +47,3 @@ export function clearPendingSubmission() {
     // ignore
   }
 }
-
-export const PENDING_FORM_LABEL: Record<PendingFormId, string> = {
-  book: "reservation",
-  "plan-your-trip": "trip request",
-  "build-your-trip": "custom trip request",
-};

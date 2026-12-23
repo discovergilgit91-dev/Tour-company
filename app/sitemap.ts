@@ -6,8 +6,8 @@ import { blogPostPath, BLOG_LISTING_PATH } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 import { getAllTourSlugs } from "@/lib/tourDetails";
 
-// Public pages that aren't generated from a data file. Sign-in/sign-up,
-// password reset and /account are left out on purpose (see app/robots.ts).
+// Public pages that aren't generated from a data file. The private /admin
+// area is left out on purpose and must never be added here.
 const STATIC_PATHS = [
   "/",
   "/lands",

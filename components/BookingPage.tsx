@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { LinkButton } from "./ui/Button";
@@ -17,9 +17,9 @@ import {
 } from "./ui/icons";
 import { PeaksMotif, MOTIF_COMPONENTS } from "./tours/motifs";
 import { useRevealOnScroll } from "./DestinationCard";
-import { clearPendingSubmission, readPendingSubmission, savePendingSubmission } from "@/lib/pendingSubmission";
-import { notifyN8nReservation } from "@/lib/notifyN8nReservation";
-import type { SessionProfile } from "@/lib/supabase/session";
+import { HoneypotField, SubmitErrorNotice } from "./FormSpamGuard";
+import { submitReservation } from "@/lib/submissions/actions";
+import type { ContactField } from "@/lib/submissions/types";
 import type { TourDetail } from "@/lib/tourDetails";
 import { TOUR_HERO_IMAGES, GENERIC_BOOKING_HERO_IMAGE } from "@/lib/tourDetails";
 import { CONTACT_PHONE_DISPLAY } from "@/lib/site";
@@ -43,6 +43,11 @@ const FIELD_CLASS =
   "w-full rounded-xl border border-forest/12 bg-white px-4 py-3 font-sans text-sm text-forest placeholder:text-muted/50 outline-none transition-colors focus:border-green/50";
 
 const LABEL_CLASS = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-muted";
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null;
+  return <p className="mt-1.5 text-[0.6875rem] font-medium text-red-600">{message}</p>;
+}
 
 const INCLUDED = [
   "Local guide and driver throughout",
@@ -118,52 +123,21 @@ function extractMaxTravelers(groupSize: string): number {
 
 type SimpleTour = { slug: string; title: string };
 
-const FORM_ID = "book" as const;
-
-export default function BookingPage({
-  tour,
-  allTours,
-  sessionProfile,
-}: {
-  tour: TourDetail | null;
-  allTours: SimpleTour[];
-  sessionProfile: SessionProfile | null;
-}) {
+export default function BookingPage({ tour, allTours }: { tour: TourDetail | null; allTours: SimpleTour[] }) {
   const router = useRouter();
-  const isSignedIn = sessionProfile !== null;
-  const returnTo = tour ? `/book?tour=${tour.slug}` : "/book";
 
-  const [name, setName] = useState(sessionProfile?.fullName ?? "");
-  const [email, setEmail] = useState(sessionProfile?.email ?? "");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [requests, setRequests] = useState("");
   const [travelers, setTravelers] = useState(2);
   const [consent, setConsent] = useState(false);
+  const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<ContactField, string>>>({});
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  // Restore whatever was typed before a signed-out submit attempt sent
-  // this visitor off to sign up/sign in.
-  useEffect(() => {
-    const pending = readPendingSubmission<{
-      name: string;
-      email: string;
-      phone: string;
-      requests: string;
-      travelers: number;
-    }>();
-    if (!pending || pending.formId !== FORM_ID) return;
-
-    const v = pending.values;
-    setName(v.name);
-    setEmail(v.email);
-    setPhone(v.phone);
-    setRequests(v.requests);
-    setTravelers(v.travelers);
-    clearPendingSubmission();
-    // Restoring is a one-time thing on mount, deliberately not re-run.
-  }, []);
 
   const maxTravelers = tour ? extractMaxTravelers(tour.groupSize) : 10;
   const pricePerPerson = tour ? extractPrice(tour.price) : 0;
@@ -254,7 +228,7 @@ export default function BookingPage({
             <div>
               <Reveal>
               {submitted ? (
-                <div className="flex flex-col items-center justify-center rounded-[1.375rem] border border-forest/10 bg-white text-center shadow-[0_0.125rem_1.125rem_rgba(18,36,28,0.06)] p-5 sm:p-6">
+                <div id="request-success" role="status" className="flex flex-col items-center justify-center rounded-[1.375rem] border border-forest/10 bg-white text-center shadow-[0_0.125rem_1.125rem_rgba(18,36,28,0.06)] p-5 sm:p-6">
                   <span className="flex h-16 w-16 items-center justify-center rounded-full bg-green/10 text-green">
                     <CheckIcon size={28} />
                   </span>
@@ -293,29 +267,19 @@ export default function BookingPage({
                     event.preventDefault();
                     if (submitting) return;
 
-                    if (!isSignedIn) {
-                      savePendingSubmission({
-                        formId: FORM_ID,
-                        returnTo,
-                        values: { name, email, phone, requests, travelers },
-                      });
-                      router.push("/sign-up");
-                      return;
-                    }
-
-                    // The n8n webhook is the only place this form's data goes (no
-                    // Supabase). A failed/timed-out call is logged server-side inside
-                    // notifyN8nReservation and never blocks the success state below —
-                    // from the visitor's side, submitting always looks the same.
+                    // Saved to Supabase and forwarded to n8n by the server action,
+                    // which also re-validates everything and rate-limits.
                     setSubmitting(true);
+                    setSubmitError(null);
                     try {
-                      await notifyN8nReservation({
+                      const result = await submitReservation({
                         fullName: name,
                         email,
                         phone,
                         travellers: travelers,
                         specialRequests: requests,
                         consent,
+                        website,
                         tour: tour
                           ? {
                               slug: tour.slug,
@@ -332,15 +296,22 @@ export default function BookingPage({
                             }
                           : null,
                       });
+                      if (result.ok) {
+                        setSubmitted(true);
+                        requestAnimationFrame(() =>
+                          document.getElementById("request-success")?.scrollIntoView({ behavior: "smooth", block: "center" })
+                        );
+                      } else {
+                        setFieldErrors(result.fieldErrors ?? {});
+                        setSubmitError(result.error);
+                      }
                     } catch {
-                      // Already logged inside notifyN8nReservation — nothing more to do here.
+                      setSubmitError("We couldn't send your request just now. Please check your connection and try again.");
                     } finally {
                       setSubmitting(false);
                     }
-
-                    setSubmitted(true);
                   }}
-                  className="rounded-[1.375rem] border border-forest/10 bg-white shadow-[0_0.125rem_1.125rem_rgba(18,36,28,0.06)] p-5 sm:p-6"
+                  className="relative rounded-[1.375rem] border border-forest/10 bg-white shadow-[0_0.125rem_1.125rem_rgba(18,36,28,0.06)] p-5 sm:p-6"
                 >
                   <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-muted">
                     Traveller details
@@ -390,6 +361,7 @@ export default function BookingPage({
                           placeholder="Your full name"
                           className={FIELD_CLASS}
                         />
+                        <FieldError message={fieldErrors.name} />
                       </div>
                       <div>
                         <label htmlFor="email" className={LABEL_CLASS}>
@@ -407,6 +379,7 @@ export default function BookingPage({
                           placeholder="you@example.com"
                           className={FIELD_CLASS}
                         />
+                        <FieldError message={fieldErrors.email} />
                       </div>
                     </div>
 
@@ -427,6 +400,7 @@ export default function BookingPage({
                           placeholder="+92 300 1234567"
                           className={FIELD_CLASS}
                         />
+                        <FieldError message={fieldErrors.phone} />
                       </div>
                       <div>
                         <label htmlFor="travelers" className={LABEL_CLASS}>
@@ -473,12 +447,15 @@ export default function BookingPage({
                       I agree to be contacted about this reservation request. No payment is taken now.
                     </label>
 
+                    <HoneypotField value={website} onChange={setWebsite} />
+                    <SubmitErrorNotice message={submitError} />
+
                     <button
                       type="submit"
                       disabled={submitting}
                       className="group flex w-full disabled:cursor-wait disabled:opacity-70 items-center justify-center gap-2 rounded-full bg-green px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-dark hover:shadow-[0_0.75rem_1.75rem_-0.375rem_rgba(31,106,76,0.5)] active:translate-y-0 active:scale-[0.97]"
                     >
-                      {isSignedIn ? "Submit Reservation Request" : "Sign Up to Reserve"}
+                      {submitting ? "Sending…" : "Submit Reservation Request"}
                       <span className="transition-transform duration-300 ease-out group-hover:translate-x-1">
                         <ArrowIcon size={14} />
                       </span>

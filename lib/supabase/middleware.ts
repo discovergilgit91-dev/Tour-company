@@ -2,10 +2,11 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 /**
- * Refreshes the Supabase auth session on every matched request, per
- * Supabase's documented Next.js SSR middleware pattern. This keeps
- * server-rendered pages (Header, sign-in/up guards, etc.) from ever
- * reading a stale/expired session.
+ * Refreshes the Supabase auth session on every matched public request, per
+ * Supabase's documented Next.js SSR middleware pattern. Visitors no longer
+ * have accounts; this only keeps a staff session (used by /admin, which has
+ * its own fail-closed gate in middleware.ts) fresh while staff browse the
+ * public site.
  */
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });

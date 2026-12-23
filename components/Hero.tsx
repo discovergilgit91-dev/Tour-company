@@ -182,7 +182,7 @@ function formatDateRange(start: string, end: string) {
   return `${s.toLocaleDateString("en-US", opts)} – ${e.toLocaleDateString("en-US", opts)}`;
 }
 
-/** Closes a popover on outside click or Escape — same pattern as AccountMenu. */
+/** Closes a popover on outside click or Escape — same pattern as NavDropdown. */
 function usePopoverClose(open: boolean, onClose: () => void, ref: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     if (!open) return;
@@ -238,7 +238,6 @@ export function SearchBar() {
 
     savePendingSubmission({
       formId: "plan-your-trip",
-      returnTo: "/plan-your-trip",
       values: {
         destinations: matched ? [matched] : [],
         flexibleDestination: !matched,
