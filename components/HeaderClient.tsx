@@ -3,10 +3,16 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Logo } from "./ui/Logo";
+import { LinkButton } from "./ui/Button";
 import { ArrowIcon, ChevronDownIcon, MenuIcon } from "./ui/icons";
 import { NAV_LINKS, navHref } from "@/lib/nav";
 import NavDropdown from "./NavDropdown";
 import type { NavMenu } from "@/lib/navMenus";
+
+// "Plan Your Trip" is the header's call to action, so it is shown as a button
+// instead of a plain link. The footer still lists it from NAV_LINKS.
+const PLAN_TRIP_HREF = "/plan-your-trip";
+const HEADER_LINKS = NAV_LINKS.filter((link) => link.href !== PLAN_TRIP_HREF);
 
 export default function HeaderClient({ menus }: { menus: NavMenu[] }) {
   const [open, setOpen] = useState(false);
@@ -47,10 +53,10 @@ export default function HeaderClient({ menus }: { menus: NavMenu[] }) {
       >
         <Logo compact={scrolled} tone={solid ? "dark" : "light"} />
 
-        <nav className="hidden items-center gap-3 lg:flex xl:gap-7">
-          {NAV_LINKS.map((link) => {
+        <nav className="hidden flex-1 items-center justify-evenly lg:flex">
+          {HEADER_LINKS.map((link) => {
             const menu = menuFor(link.label);
-            const toneClassName = solid ? "text-forest/75 hover:text-forest" : "text-cream/75 hover:text-cream";
+            const toneClassName = solid ? "text-forest hover:text-green" : "text-cream/90 hover:text-cream";
 
             if (menu) {
               return (
@@ -61,8 +67,9 @@ export default function HeaderClient({ menus }: { menus: NavMenu[] }) {
                   onOpenChange={(next) =>
                     setOpenMenu((current) => (next ? menu.label : current === menu.label ? null : current))
                   }
-                  toneClassName={toneClassName}
-                  activeClassName={solid ? "text-forest" : "text-cream"}
+                  // NavDropdown's trigger is font-medium by default; match the plain links.
+                  toneClassName={`font-semibold! ${toneClassName}`}
+                  activeClassName={`font-semibold! ${solid ? "text-green" : "text-cream"}`}
                 />
               );
             }
@@ -71,13 +78,19 @@ export default function HeaderClient({ menus }: { menus: NavMenu[] }) {
               <Link
                 key={link.href}
                 href={navHref(link.href)}
-                className={`whitespace-nowrap font-sans text-[0.75rem] font-medium xl:text-[0.8125rem] transition-colors ${toneClassName}`}
+                className={`whitespace-nowrap font-sans text-[0.75rem] font-semibold xl:text-[0.8125rem] transition-colors ${toneClassName}`}
               >
                 {link.label}
               </Link>
             );
           })}
         </nav>
+
+        <div className="hidden shrink-0 lg:block">
+          <LinkButton href={PLAN_TRIP_HREF} className="whitespace-nowrap px-5 py-2.5 text-xs">
+            Plan Your Trip
+          </LinkButton>
+        </div>
 
         <button
           type="button"
@@ -95,10 +108,11 @@ export default function HeaderClient({ menus }: { menus: NavMenu[] }) {
 
       {/* The mobile menu scrolls on its own when taller than the screen (e.g. a
           section expanded on a short phone) — the header is fixed, so the page
-          itself can't scroll to reveal the rest. */}
+          itself can't scroll to reveal the rest. Its height also stops short of the
+          floating chat button, which would otherwise cover Plan Your Trip. */}
       {open && (
-        <nav className="flex max-h-[calc(100svh-8rem)] flex-col gap-1 overflow-y-auto overscroll-contain border-t border-forest/10 bg-cream px-5 py-4 lg:hidden">
-          {NAV_LINKS.map((link) => {
+        <nav className="flex max-h-[calc(100svh-11rem)] flex-col gap-1 overflow-y-auto overscroll-contain border-t border-forest/10 bg-cream px-5 py-4 lg:hidden">
+          {HEADER_LINKS.map((link) => {
             const menu = menuFor(link.label);
 
             if (menu) {
@@ -242,6 +256,16 @@ export default function HeaderClient({ menus }: { menus: NavMenu[] }) {
               </Link>
             );
           })}
+
+          <div className="mt-2 border-t border-forest/10 pt-3">
+            <LinkButton
+              href={PLAN_TRIP_HREF}
+              onClick={() => setOpen(false)}
+              className="w-full whitespace-nowrap px-5 py-2.5 text-xs"
+            >
+              Plan Your Trip
+            </LinkButton>
+          </div>
         </nav>
       )}
     </header>
