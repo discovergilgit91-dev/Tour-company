@@ -4,8 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import SignInForm from "@/components/auth/SignInForm";
 
 export const metadata: Metadata = {
-  title: "Sign In — Discover Gilgit",
-  description: "Sign in to your Discover Gilgit account to manage your bookings and saved trips.",
+  title: "Sign In | Vortex Tours",
+  description: "Sign in to your Vortex Tours account to manage your bookings and saved trips.",
 };
 
 export default async function SignInPage({

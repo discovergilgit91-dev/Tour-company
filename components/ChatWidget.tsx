@@ -95,7 +95,7 @@ function ChipArrowIcon() {
   );
 }
 
-/* The VortexTours emblem (the shared LogoIcon) on its own, with no badge
+/* The Vortex Tours emblem (the shared LogoIcon) on its own, with no badge
    behind it, so the mark gets the full space instead of shrinking inside a
    circle. "light" (silver/gold) for the green launcher and the dark chat
    header; "dark" (navy/gold) beside messages, where the panel is light.
@@ -306,7 +306,7 @@ export default function ChatWidget() {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Chat with VortexTours"
+        aria-label="Chat with Vortex Tours"
         aria-hidden={!isOpen}
         // A closed chat must not be reachable with Tab either.
         inert={!isOpen}
@@ -343,7 +343,7 @@ export default function ChatWidget() {
                   Your travel concierge
                 </p>
                 <p className="truncate font-serif text-[0.9375rem] leading-tight text-cream">
-                  VortexTours
+                  Vortex Tours
                 </p>
                 <p className="mt-1 flex items-center gap-1.5 text-[0.6875rem] text-cream/60">
                   <span className="relative flex h-1.5 w-1.5" aria-hidden="true">

@@ -9,6 +9,8 @@ import FeaturedEvent from "@/components/FeaturedEvent";
 import TravelerReviewsSection, { DEFAULT_REVIEWS } from "@/components/TravelerReviewsSection";
 import PartnerSection from "@/components/PartnerSection";
 import ClosingCTA from "@/components/ClosingCTA";
+import JsonLd from "@/components/JsonLd";
+import { homeJsonLd, pageMetadata } from "@/lib/seo";
 
 type Tour = {
   id: number;
@@ -20,13 +22,15 @@ type Tour = {
   image_url: string | null;
 };
 
-export const metadata: Metadata = {
-  // Absolute: the homepage gets a full descriptive title rather than the bare
-  // site name inherited from the root layout.
-  title: { absolute: "Discover Gilgit — Guided Journeys Through Gilgit-Baltistan" },
-  description:
-    "Locally guided tours, treks and cultural events across Hunza, Skardu, Deosai, Fairy Meadows and the rest of Gilgit-Baltistan — plan a trip or build your own with a local planner.",
-};
+const DESCRIPTION =
+  "Locally guided tours, treks and cultural events across Hunza, Skardu, Deosai, Fairy Meadows and the rest of Gilgit-Baltistan — plan a trip or build your own with a local planner.";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Vortex Tours — Guided Journeys Through Gilgit-Baltistan",
+  absoluteTitle: true,
+  description: DESCRIPTION,
+  path: "/",
+});
 
 export default async function Home() {
   let tours: Tour[] | null = null;
@@ -43,6 +47,7 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-cream">
+      <JsonLd data={homeJsonLd(DESCRIPTION)} />
       <Hero />
       <WhyChooseUs />
       <FeaturedDestinations />

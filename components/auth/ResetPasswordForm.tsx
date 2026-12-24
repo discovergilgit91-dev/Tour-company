@@ -117,12 +117,12 @@ export default function ResetPasswordForm() {
       eyebrow="ALMOST THERE"
       title="A fresh start,"
       titleAccent="same great journeys."
-      tagline="Choose a new password for your Discover Gilgit account. Once it's saved, sign in and pick up right where you left off."
+      tagline="Choose a new password for your Vortex Tours account. Once it's saved, sign in and pick up right where you left off."
       image="/Images/tours/attabads-signature-colour.jpg"
       imageAlt="Turquoise Attabad Lake between steep canyon walls in Hunza"
       quote={{
         text: "We don't just show you Gilgit-Baltistan. We hand you the version we grew up in.",
-        author: "The Discover Gilgit Team",
+        author: "The Vortex Tours Team",
         role: "Local guides, Gilgit-Baltistan",
       }}
       stats={[

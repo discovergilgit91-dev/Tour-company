@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import ResetPasswordForm from "@/components/auth/ResetPasswordForm";
 
 export const metadata: Metadata = {
-  title: "Reset Password — Discover Gilgit",
-  description: "Choose a new password for your Discover Gilgit account.",
+  title: "Reset Password | Vortex Tours",
+  description: "Choose a new password for your Vortex Tours account.",
   robots: { index: false },
 };
 

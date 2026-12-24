@@ -5,13 +5,14 @@ import PhotoGallery from "./PhotoGallery";
 import jsPDF from "jspdf";
 import Image from "next/image";
 import { LinkButton } from "./ui/Button";
-import { ArrowIcon, ClockIcon, PinIcon, UsersIcon, GaugeIcon, DownloadIcon } from "./ui/icons";
+import { ArrowIcon, ChevronDownIcon, ClockIcon, PinIcon, UsersIcon, GaugeIcon, DownloadIcon } from "./ui/icons";
 import { useRevealOnScroll } from "./DestinationCard";
 import { PeaksMotif, PeakZigzagMotif, MOTIF_COMPONENTS } from "./tours/motifs";
 import { STAT_ICON_COMPONENTS } from "./tours/statIcons";
 import CompleteExperience from "./CompleteExperience";
 import TestimonialSection from "./TestimonialSection";
 import type { TourDetail } from "@/lib/tourDetails";
+import type { Faq } from "@/lib/tourSeo";
 import { TOUR_HERO_IMAGES } from "@/lib/tourDetails";
 
 function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
@@ -333,7 +334,7 @@ function TripOverviewCard({ tour }: { tour: TourDetail }) {
       setColor("setTextColor", PDF_COLORS.muted);
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8);
-      doc.text(`Discover Gilgit — ${tour.title}`, marginX, pageHeight - 10);
+      doc.text(`Vortex Tours — ${tour.title}`, marginX, pageHeight - 10);
       doc.text(`Page ${p} of ${pageCount}`, pageWidth - marginX, pageHeight - 10, { align: "right" });
     }
 
@@ -410,7 +411,7 @@ function TripOverviewCard({ tour }: { tour: TourDetail }) {
   );
 }
 
-export default function TourDetailPage({ tour }: { tour: TourDetail }) {
+export default function TourDetailPage({ tour, faqs }: { tour: TourDetail; faqs: Faq[] }) {
   const AccentMotif = MOTIF_COMPONENTS[tour.theme.motif];
 
   return (
@@ -623,6 +624,37 @@ export default function TourDetailPage({ tour }: { tour: TourDetail }) {
       </section>
 
       <CompleteExperience />
+
+      {/* ---------------- FAQ ----------------
+           Native <details>, so every answer is in the page's HTML even while
+           closed. Keep the text in lib/tourSeo.ts: the structured data on
+           this page repeats it and the two must match. */}
+      <section className="relative w-full bg-cream section-y">
+        <div className="mx-auto w-full max-w-3xl px-5 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="mb-5 flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-muted">
+              <span className="h-px w-8 bg-muted/60" />
+              Common questions
+            </div>
+            <h2 className="font-serif text-3xl leading-[1.1] tracking-tight text-forest sm:text-4xl">
+              {tour.title}: <span className="text-green">good to know</span>
+            </h2>
+            <div className="mt-8 divide-y divide-forest/8 border-y border-forest/8">
+              {faqs.map((faq, index) => (
+                <details key={faq.question} open={index === 0} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-serif text-base text-forest sm:text-lg">{faq.question}</h3>
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest/[0.06] text-forest transition-all duration-300 group-open:rotate-180 group-open:bg-forest group-open:text-cream">
+                      <ChevronDownIcon size={14} />
+                    </span>
+                  </summary>
+                  <p className="pb-5 pr-10 text-[0.9375rem] leading-[1.55] text-muted">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       {/* ---------------- Pull quote ---------------- */}
       <TestimonialSection testimonials={[{ quote: tour.quote, author: tour.quoteAuthor }]} />

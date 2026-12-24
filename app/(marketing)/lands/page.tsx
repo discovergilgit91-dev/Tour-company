@@ -6,6 +6,8 @@ import LandsExplorer from "@/components/LandsExplorer";
 import { DESTINATIONS, REGIONS } from "@/lib/destinations";
 import { DISTRICTS, districtHref } from "@/lib/districts";
 import { getAltitudeRange, getDistrictPlaces } from "@/lib/districtQueries";
+import JsonLd from "@/components/JsonLd";
+import { itemListJsonLd, pageMetadata } from "@/lib/seo";
 
 // Each district guide shown as a destination card, so it sits in the same grid
 // style as every other card on this page.
@@ -22,15 +24,22 @@ const DISTRICT_CARDS: Destination[] = DISTRICTS.map((district) => ({
   badge: "District guide",
 }));
 
-export const metadata: Metadata = {
-  title: "All Lands — Discover Gilgit",
+export const metadata: Metadata = pageMetadata({
+  title: "All Lands",
   description:
     "Explore every destination across Gilgit-Baltistan, region by region — from the orchards of Hunza to the quiet valleys of Ghizer.",
-};
+  path: "/lands",
+});
 
 export default function LandsPage() {
   return (
     <main className="min-h-screen bg-cream">
+      <JsonLd
+        data={itemListJsonLd(
+          "Gilgit-Baltistan destinations",
+          [...DISTRICT_CARDS, ...DESTINATIONS].map(({ name, href }) => ({ name, path: href }))
+        )}
+      />
       <Hero
         eyebrow="EXPLORE THE NORTH"
         title="Every journey begins somewhere extraordinary."

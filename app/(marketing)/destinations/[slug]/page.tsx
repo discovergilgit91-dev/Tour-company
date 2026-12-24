@@ -6,7 +6,9 @@ import { DESTINATIONS, getDestination, getRegionFor } from "@/lib/destinations";
 import { DESTINATION_DETAILS } from "@/lib/destinationDetails";
 import { DISTRICTS, districtHref, getDistrict } from "@/lib/districts";
 import { getDistrictForDestination } from "@/lib/districtQueries";
-import { districtMetadata } from "@/lib/districtSeo";
+import JsonLd from "@/components/JsonLd";
+import { destinationCrumbs, destinationJsonLd, districtMetadata } from "@/lib/districtSeo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 // One route serves both kinds of page: a district guide (/destinations/hunza,
 // from lib/districts.ts) or a single destination (/destinations/karimabad).
@@ -24,10 +26,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const content = destination ? DESTINATION_DETAILS[destination.id] : undefined;
   if (!destination || !content) return {};
 
-  return {
-    title: `${destination.name} — Discover Gilgit`,
-    description: content.tagline,
-  };
+  return pageMetadata({
+    title: `${destination.name}, Gilgit-Baltistan`,
+    description: destination.blurb,
+    path: destination.href,
+    image: destination.image ? { src: destination.image, alt: `${destination.name}, Gilgit-Baltistan` } : undefined,
+  });
 }
 
 export default async function DestinationPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -49,12 +53,20 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   const partOf = getDistrictForDestination(destination.id);
 
   return (
-    <DestinationDetailPage
-      destination={destination}
-      content={content}
-      region={region}
-      nearby={nearby}
-      district={partOf ? { name: partOf.name, href: districtHref(partOf) } : undefined}
-    />
+    <>
+      <JsonLd
+        data={[
+          destinationJsonLd(destination, content.intro, partOf),
+          breadcrumbJsonLd(destinationCrumbs(destination, partOf)),
+        ]}
+      />
+      <DestinationDetailPage
+        destination={destination}
+        content={content}
+        region={region}
+        nearby={nearby}
+        district={partOf ? { name: partOf.name, href: districtHref(partOf) } : undefined}
+      />
+    </>
   );
 }

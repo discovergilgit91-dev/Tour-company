@@ -33,6 +33,11 @@ export type TourDetail = {
   heroAccentLine: string;
   heroDescription: string;
   dateRange: string;
+  /**
+   * Set while the dates still need checking. The page keeps showing them, but
+   * they stay out of the FAQ and the structured data search engines read.
+   */
+  datesToConfirm?: boolean;
   duration: string;
   route: string;
   groupSize: string;
@@ -254,6 +259,8 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     heroDescription:
       "Walk beneath pink almond and cherry blossoms as they bloom against snow-capped peaks — five unforgettable days through Hunza Valley's most beautiful season.",
     dateRange: "25 May – 29 May, 2027",
+    // Hunza usually blossoms mid-March to April, so late May looks wrong. Remove once the dates are settled.
+    datesToConfirm: true,
     duration: "5 Days / 4 Nights",
     route: "Gilgit → Karimabad",
     groupSize: "Max 12 People",

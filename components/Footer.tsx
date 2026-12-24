@@ -155,9 +155,9 @@ const SOCIAL_LINKS: {
   label: string;
   Icon: () => React.JSX.Element;
 }[] = [
-  { href: SOCIAL_URLS.instagram, label: "VortexTours on Instagram", Icon: InstagramIcon },
-  { href: SOCIAL_URLS.tiktok, label: "VortexTours on TikTok", Icon: TikTokIcon },
-  { href: SOCIAL_URLS.youtube, label: "VortexTours on YouTube", Icon: YouTubeIcon },
+  { href: SOCIAL_URLS.instagram, label: "Vortex Tours on Instagram", Icon: InstagramIcon },
+  { href: SOCIAL_URLS.tiktok, label: "Vortex Tours on TikTok", Icon: TikTokIcon },
+  { href: SOCIAL_URLS.youtube, label: "Vortex Tours on YouTube", Icon: YouTubeIcon },
   { href: FACEBOOK_URL, label: "Facebook", Icon: FacebookIcon },
   // wa.me opens a WhatsApp chat with the same number shown under Contact.
   { href: WHATSAPP_URL, label: "WhatsApp", Icon: WhatsAppIcon },
@@ -388,7 +388,7 @@ export default function Footer() {
                 Privacy
               </Link>
               <p>
-                © {new Date().getFullYear()} Discover Gilgit. All rights
+                © {new Date().getFullYear()} Vortex Tours. All rights
                 reserved.
               </p>
             </div>

@@ -22,6 +22,7 @@ import { notifyN8nReservation } from "@/lib/notifyN8nReservation";
 import type { SessionProfile } from "@/lib/supabase/session";
 import type { TourDetail } from "@/lib/tourDetails";
 import { TOUR_HERO_IMAGES, GENERIC_BOOKING_HERO_IMAGE } from "@/lib/tourDetails";
+import { CANCELLATION_POLICY, INCLUDED, NOT_INCLUDED } from "@/lib/bookingFacts";
 import { CONTACT_PHONE_DISPLAY } from "@/lib/site";
 
 function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
@@ -44,16 +45,6 @@ const FIELD_CLASS =
 
 const LABEL_CLASS = "mb-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-muted";
 
-const INCLUDED = [
-  "Local guide and driver throughout",
-  "Accommodation per the itinerary",
-  "All meals listed in the itinerary",
-  "Airport and city transfers",
-  "Permits and park entry fees",
-];
-
-const NOT_INCLUDED = ["International flights", "Travel insurance", "Personal expenses & souvenirs"];
-
 const BOOKING_FAQS = [
   {
     question: "When will I hear back?",
@@ -72,8 +63,7 @@ const BOOKING_FAQS = [
   },
   {
     question: "What's the cancellation policy?",
-    answer:
-      "Full terms are shared once your booking is confirmed, but most departures allow free cancellation up to 30 days before the trip starts.",
+    answer: CANCELLATION_POLICY,
   },
   {
     question: "Can I request a different departure date?",
