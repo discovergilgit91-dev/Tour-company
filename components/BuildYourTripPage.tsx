@@ -2,15 +2,14 @@
 
 import SectionHeader from "./ui/SectionHeader";
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useMemo, useState } from "react";
 import { LinkButton } from "./ui/Button";
 import { ArrowIcon, CheckIcon, ClockIcon, ShieldCheckIcon, UsersIcon } from "./ui/icons";
 import { PeaksMotif } from "./tours/motifs";
 import { useRevealOnScroll } from "./DestinationCard";
-import { clearPendingSubmission, readPendingSubmission, savePendingSubmission } from "@/lib/pendingSubmission";
-import { notifyN8nCustomTrip } from "@/lib/notifyN8nCustomTrip";
-import type { SessionProfile } from "@/lib/supabase/session";
+import HoneypotField, { readHoneypot } from "./HoneypotField";
+import { submitTripRequest } from "@/app/actions/submissions";
+import { SUBMISSION_FAILED_MESSAGE } from "@/lib/submissionMessages";
 
 /* ---------------------------------------------------------------------
    "Build Your Own Trip" — the destination for the "Design Your Own
@@ -220,13 +219,7 @@ function DestinationPickCard({
   );
 }
 
-const FORM_ID = "build-your-trip" as const;
-const RETURN_TO = "/build-your-trip";
-
-export default function BuildYourTripPage({ sessionProfile }: { sessionProfile: SessionProfile | null }) {
-  const router = useRouter();
-  const isSignedIn = sessionProfile !== null;
-
+export default function BuildYourTripPage() {
   const [destinations, setDestinations] = useState<string[]>([]);
   const [dateMode, setDateMode] = useState<DateMode>("flexible");
   const [startDate, setStartDate] = useState("");
@@ -234,47 +227,15 @@ export default function BuildYourTripPage({ sessionProfile }: { sessionProfile: 
   const [groupSize, setGroupSize] = useState(GROUP_SIZES[1]);
   const [pace, setPace] = useState<Pace | "">("");
   const [budget, setBudget] = useState(BUDGETS[BUDGETS.length - 1]);
-  const [name, setName] = useState(sessionProfile?.fullName ?? "");
-  const [email, setEmail] = useState(sessionProfile?.email ?? "");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
   const [consent, setConsent] = useState(false);
   const [attempted, setAttempted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-
-  // Restore whatever was typed before a signed-out submit attempt sent
-  // this visitor off to sign up/sign in.
-  useEffect(() => {
-    const pending = readPendingSubmission<{
-      destinations: string[];
-      dateMode: DateMode;
-      startDate: string;
-      endDate: string;
-      groupSize: string;
-      pace: Pace | "";
-      budget: string;
-      name: string;
-      email: string;
-      phone: string;
-      notes: string;
-    }>();
-    if (!pending || pending.formId !== FORM_ID) return;
-
-    const v = pending.values;
-    setDestinations(v.destinations);
-    setDateMode(v.dateMode);
-    setStartDate(v.startDate);
-    setEndDate(v.endDate);
-    setGroupSize(v.groupSize);
-    setPace(v.pace);
-    setBudget(v.budget);
-    setName(v.name);
-    setEmail(v.email);
-    setPhone(v.phone);
-    setNotes(v.notes);
-    clearPendingSubmission();
-    // Restoring is a one-time thing on mount, deliberately not re-run.
-  }, []);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const errors = useMemo<FormErrors>(
     () =>
@@ -308,44 +269,39 @@ export default function BuildYourTripPage({ sessionProfile }: { sessionProfile: 
     return parts.join(" · ");
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const result = computeErrors({ destinations, dateMode, startDate, endDate, groupSize, pace, budget, name, email, phone, consent });
     setAttempted(true);
     if (Object.keys(result).length > 0) return;
 
-    if (!isSignedIn) {
-      savePendingSubmission({
-        formId: FORM_ID,
-        returnTo: RETURN_TO,
-        values: { destinations, dateMode, startDate, endDate, groupSize, pace, budget, name, email, phone, notes },
+    const honeypot = readHoneypot(event.currentTarget);
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      const response = await submitTripRequest({
+        type: "custom",
+        fullName: name,
+        email,
+        phone,
+        destinations: destinations.map((id) => DESTINATIONS.find((d) => d.id === id)?.name ?? id),
+        dateMode,
+        startDate,
+        endDate,
+        groupSize,
+        pace,
+        budget,
+        message: notes,
+        consent,
+        honeypot,
       });
-      router.push("/sign-up");
-      return;
+      if (response.ok) setSubmitted(true);
+      else setSubmitError(response.error);
+    } catch {
+      setSubmitError(SUBMISSION_FAILED_MESSAGE);
+    } finally {
+      setSubmitting(false);
     }
-
-    setSubmitted(true);
-
-    // The n8n webhook is the only place this form's data goes (no Supabase).
-    // Its workflow can take a while (the helper allows 45s), so the success
-    // state above never waits on it — it's fired in the background, and a
-    // failure or timeout is logged server-side inside notifyN8nCustomTrip.
-    notifyN8nCustomTrip({
-      name,
-      email,
-      phone,
-      destinations: destinations.map((id) => DESTINATIONS.find((d) => d.id === id)?.name ?? id),
-      dateMode,
-      startDate: dateMode === "exact" ? startDate : null,
-      endDate: dateMode === "exact" ? endDate : null,
-      groupSize,
-      pace: pace as Pace, // computeErrors above guarantees a pace is picked
-      budget,
-      notes,
-      consent,
-    }).catch(() => {
-      // Nothing to show the visitor — already logged server-side where it can be.
-    });
   }
 
   return (
@@ -694,11 +650,20 @@ export default function BuildYourTripPage({ sessionProfile }: { sessionProfile: 
                     </label>
                     <FieldError message={errors.consent} />
 
+                    <HoneypotField />
+
+                    {submitError && (
+                      <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-700">
+                        {submitError}
+                      </p>
+                    )}
+
                     <button
                       type="submit"
-                      className="group flex w-full items-center justify-center gap-2 rounded-full bg-green px-6 py-3.5 text-sm lg:py-3 font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-dark hover:shadow-[0_0.75rem_1.75rem_-0.375rem_rgba(31,106,76,0.5)] active:translate-y-0 active:scale-[0.97]"
+                      disabled={submitting}
+                      className="group flex w-full disabled:pointer-events-none disabled:opacity-60 items-center justify-center gap-2 rounded-full bg-green px-6 py-3.5 text-sm lg:py-3 font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-dark hover:shadow-[0_0.75rem_1.75rem_-0.375rem_rgba(31,106,76,0.5)] active:translate-y-0 active:scale-[0.97]"
                     >
-                      {isSignedIn ? "Send My Custom Trip Request" : "Sign Up to Send Request"}
+                      {submitting ? "Sending…" : "Send My Custom Trip Request"}
                       <span className="transition-transform duration-300 ease-out group-hover:translate-x-1">
                         <ArrowIcon size={14} />
                       </span>

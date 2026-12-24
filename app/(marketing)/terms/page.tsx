@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
   description:
-    "The terms for using the Vortex Tours website, creating an account, and sending trip, reservation and custom-trip requests.",
+    "The terms for using the Vortex Tours website and sending trip, reservation and custom-trip requests.",
   path: "/terms",
 });
 
@@ -14,8 +14,8 @@ export default function TermsPage() {
     <LegalPage
       eyebrow="LEGAL"
       title="Terms of Service"
-      intro="The plain-language rules for using Vortex Tours — our website, your account, and the requests you send us."
-      updated="October 2026"
+      intro="The plain-language rules for using Vortex Tours — our website and the requests you send us."
+      updated="December 2026"
       image="/Images/tours/skardu-kaptana(3).png"
       imageAlt="Sunlight breaking over a still mountain lake near Skardu, with a boat on the water"
       sections={[
@@ -25,8 +25,7 @@ export default function TermsPage() {
             <p>
               Vortex Tours (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a guided-travel company based in Gilgit,
               Gilgit-Baltistan, Pakistan. This website lets you explore destinations, tours and events, and send us trip
-              requests, reservation requests and custom-trip requests. By using the site or creating an account you
-              agree to these terms.
+              requests, reservation requests and custom-trip requests. By using the site you agree to these terms.
             </p>
           ),
         },
@@ -46,12 +45,11 @@ export default function TermsPage() {
           ),
         },
         {
-          heading: "Your account",
+          heading: "Your details",
           body: (
             <p>
-              You are responsible for keeping your password secure and for activity under your account. Give us accurate
-              details, and tell us if you think someone else has accessed your account. We may suspend accounts that are
-              used abusively or unlawfully.
+              You don&apos;t need an account to use this site. Give us accurate contact details when you send a request, so
+              our team can reach you.
             </p>
           ),
         },

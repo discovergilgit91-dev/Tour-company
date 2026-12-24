@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { LinkButton } from "./ui/Button";
@@ -17,9 +17,10 @@ import {
 } from "./ui/icons";
 import { PeaksMotif, MOTIF_COMPONENTS } from "./tours/motifs";
 import { useRevealOnScroll } from "./DestinationCard";
-import { clearPendingSubmission, readPendingSubmission, savePendingSubmission } from "@/lib/pendingSubmission";
-import { notifyN8nReservation } from "@/lib/notifyN8nReservation";
-import type { SessionProfile } from "@/lib/supabase/session";
+import HoneypotField, { readHoneypot } from "./HoneypotField";
+import { submitBooking } from "@/app/actions/submissions";
+import { extractPrice } from "@/lib/bookingFacts";
+import { SUBMISSION_FAILED_MESSAGE } from "@/lib/submissionMessages";
 import type { TourDetail } from "@/lib/tourDetails";
 import { TOUR_HERO_IMAGES, GENERIC_BOOKING_HERO_IMAGE } from "@/lib/tourDetails";
 import { CANCELLATION_POLICY, INCLUDED, NOT_INCLUDED } from "@/lib/bookingFacts";
@@ -96,11 +97,6 @@ const TRUST_POINTS = [
   },
 ];
 
-function extractPrice(price: string): number {
-  const match = price.replace(/,/g, "").match(/\d+(\.\d+)?/);
-  return match ? Number(match[0]) : 0;
-}
-
 function extractMaxTravelers(groupSize: string): number {
   const match = groupSize.match(/\d+/);
   return match ? Math.min(Number(match[0]), 16) : 10;
@@ -108,52 +104,25 @@ function extractMaxTravelers(groupSize: string): number {
 
 type SimpleTour = { slug: string; title: string };
 
-const FORM_ID = "book" as const;
-
 export default function BookingPage({
   tour,
   allTours,
-  sessionProfile,
 }: {
   tour: TourDetail | null;
   allTours: SimpleTour[];
-  sessionProfile: SessionProfile | null;
 }) {
   const router = useRouter();
-  const isSignedIn = sessionProfile !== null;
-  const returnTo = tour ? `/book?tour=${tour.slug}` : "/book";
 
-  const [name, setName] = useState(sessionProfile?.fullName ?? "");
-  const [email, setEmail] = useState(sessionProfile?.email ?? "");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [requests, setRequests] = useState("");
   const [travelers, setTravelers] = useState(2);
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  // Restore whatever was typed before a signed-out submit attempt sent
-  // this visitor off to sign up/sign in.
-  useEffect(() => {
-    const pending = readPendingSubmission<{
-      name: string;
-      email: string;
-      phone: string;
-      requests: string;
-      travelers: number;
-    }>();
-    if (!pending || pending.formId !== FORM_ID) return;
-
-    const v = pending.values;
-    setName(v.name);
-    setEmail(v.email);
-    setPhone(v.phone);
-    setRequests(v.requests);
-    setTravelers(v.travelers);
-    clearPendingSubmission();
-    // Restoring is a one-time thing on mount, deliberately not re-run.
-  }, []);
 
   const maxTravelers = tour ? extractMaxTravelers(tour.groupSize) : 10;
   const pricePerPerson = tour ? extractPrice(tour.price) : 0;
@@ -283,52 +252,29 @@ export default function BookingPage({
                     event.preventDefault();
                     if (submitting) return;
 
-                    if (!isSignedIn) {
-                      savePendingSubmission({
-                        formId: FORM_ID,
-                        returnTo,
-                        values: { name, email, phone, requests, travelers },
-                      });
-                      router.push("/sign-up");
-                      return;
-                    }
-
-                    // The n8n webhook is the only place this form's data goes (no
-                    // Supabase). A failed/timed-out call is logged server-side inside
-                    // notifyN8nReservation and never blocks the success state below —
-                    // from the visitor's side, submitting always looks the same.
+                    const honeypot = readHoneypot(event.currentTarget);
                     setSubmitting(true);
+                    setSubmitError(null);
                     try {
-                      await notifyN8nReservation({
+                      // Tour name, dates and price are looked up on the server from
+                      // the slug, so only the visitor's own answers are sent.
+                      const result = await submitBooking({
                         fullName: name,
                         email,
                         phone,
                         travellers: travelers,
-                        specialRequests: requests,
+                        message: requests,
                         consent,
-                        tour: tour
-                          ? {
-                              slug: tour.slug,
-                              name: tour.title,
-                              dates: tour.dateRange,
-                              duration: tour.duration,
-                              route: tour.route,
-                              physicalLevel: tour.level,
-                              pricePerTraveller: pricePerPerson,
-                              totalPrice: total,
-                              currency: "USD",
-                              included: INCLUDED,
-                              notIncluded: NOT_INCLUDED,
-                            }
-                          : null,
+                        tourSlug: tour?.slug ?? null,
+                        honeypot,
                       });
+                      if (result.ok) setSubmitted(true);
+                      else setSubmitError(result.error);
                     } catch {
-                      // Already logged inside notifyN8nReservation — nothing more to do here.
+                      setSubmitError(SUBMISSION_FAILED_MESSAGE);
                     } finally {
                       setSubmitting(false);
                     }
-
-                    setSubmitted(true);
                   }}
                   className="rounded-[1.375rem] border border-forest/10 bg-white shadow-[0_0.125rem_1.125rem_rgba(18,36,28,0.06)] p-5 sm:p-6"
                 >
@@ -463,12 +409,20 @@ export default function BookingPage({
                       I agree to be contacted about this reservation request. No payment is taken now.
                     </label>
 
+                    <HoneypotField />
+
+                    {submitError && (
+                      <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-700">
+                        {submitError}
+                      </p>
+                    )}
+
                     <button
                       type="submit"
                       disabled={submitting}
                       className="group flex w-full disabled:cursor-wait disabled:opacity-70 items-center justify-center gap-2 rounded-full bg-green px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-dark hover:shadow-[0_0.75rem_1.75rem_-0.375rem_rgba(31,106,76,0.5)] active:translate-y-0 active:scale-[0.97]"
                     >
-                      {isSignedIn ? "Submit Reservation Request" : "Sign Up to Reserve"}
+                      {submitting ? "Sending…" : "Submit Reservation Request"}
                       <span className="transition-transform duration-300 ease-out group-hover:translate-x-1">
                         <ArrowIcon size={14} />
                       </span>

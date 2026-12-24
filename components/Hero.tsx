@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { LinkButton } from "./ui/Button";
-import { savePendingSubmission } from "@/lib/pendingSubmission";
+import { saveTripSearch } from "@/lib/tripSearch";
 import { DESTINATIONS, GROUP_SIZES } from "@/lib/tripPlanningOptions";
 
 export type HeroSlide = {
@@ -236,17 +236,13 @@ export function SearchBar() {
       ? DESTINATIONS.find((place) => place.toLowerCase() === trimmed.toLowerCase())
       : undefined;
 
-    savePendingSubmission({
-      formId: "plan-your-trip",
-      returnTo: "/plan-your-trip",
-      values: {
-        destinations: matched ? [matched] : [],
-        flexibleDestination: !matched,
-        dateMode,
-        startDate: dateMode === "exact" ? startDate : "",
-        endDate: dateMode === "exact" ? endDate : "",
-        groupSize: TRAVELER_TO_GROUP_SIZE[travelers] ?? GROUP_SIZES[1],
-      },
+    saveTripSearch({
+      destinations: matched ? [matched] : [],
+      flexibleDestination: !matched,
+      dateMode,
+      startDate: dateMode === "exact" ? startDate : "",
+      endDate: dateMode === "exact" ? endDate : "",
+      groupSize: TRAVELER_TO_GROUP_SIZE[travelers] ?? GROUP_SIZES[1],
     });
     router.push("/plan-your-trip");
   }

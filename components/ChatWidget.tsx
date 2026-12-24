@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { PeaksMotif } from "./tours/motifs";
 import { LogoIcon } from "./ui/Logo";
@@ -126,7 +127,14 @@ function TypingBubble() {
   );
 }
 
+/** Hidden in the private staff area; everywhere else it is always mounted. */
 export default function ChatWidget() {
+  const pathname = usePathname();
+  if (pathname === "/admin" || pathname?.startsWith("/admin/")) return null;
+  return <ChatWidgetPanel />;
+}
+
+function ChatWidgetPanel() {
   const [isOpen, setIsOpen] = useState(false);
   const [hasOpenedOnce, setHasOpenedOnce] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -439,9 +447,12 @@ export default function ChatWidget() {
         </div>
 
         {/* INPUT BAR */}
+        <p className="shrink-0 border-t border-forest/10 bg-white px-4 pt-2 text-center text-[0.6875rem] leading-snug text-muted">
+          Conversations may be saved to improve our service.
+        </p>
         <form
           onSubmit={handleSubmit}
-          className={`flex shrink-0 items-center gap-2 border-t border-forest/10 bg-white pt-3 ${
+          className={`flex shrink-0 items-center gap-2 bg-white pt-2 ${
             compact
               ? `pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] ${
                   // The home-indicator inset only applies while the keyboard is down.

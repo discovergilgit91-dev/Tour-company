@@ -3,11 +3,11 @@
 import SectionHeader from "./ui/SectionHeader";
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { LinkButton } from "./ui/Button";
-import { clearPendingSubmission, readPendingSubmission, savePendingSubmission } from "@/lib/pendingSubmission";
-import type { SessionProfile } from "@/lib/supabase/session";
-import { notifyN8n } from "@/lib/notifyN8n";
+import HoneypotField, { readHoneypot } from "./HoneypotField";
+import { submitTripRequest } from "@/app/actions/submissions";
+import { clearTripSearch, readTripSearch } from "@/lib/tripSearch";
+import { SUBMISSION_FAILED_MESSAGE } from "@/lib/submissionMessages";
 import { DESTINATIONS, GROUP_SIZES, DURATIONS } from "@/lib/tripPlanningOptions";
 import { CONTACT_PHONE_DISPLAY } from "@/lib/site";
 import {
@@ -257,7 +257,6 @@ type FormValues = {
   name: string;
   email: string;
   phone: string;
-  interests: string[];
   destinations: string[];
   flexibleDestination: boolean;
   dateMode: DateMode;
@@ -266,7 +265,7 @@ type FormValues = {
   consent: boolean;
 };
 
-type FormErrors = Partial<Record<"name" | "email" | "phone" | "interests" | "destinations" | "dates" | "consent", string>>;
+type FormErrors = Partial<Record<"name" | "email" | "phone" | "destinations" | "dates" | "consent", string>>;
 
 function computeErrors(v: FormValues): FormErrors {
   const errors: FormErrors = {};
@@ -278,8 +277,6 @@ function computeErrors(v: FormValues): FormErrors {
 
   if (!v.phone.trim()) errors.phone = "Please enter a phone or WhatsApp number.";
   else if (!PHONE_RE.test(v.phone.trim())) errors.phone = "Enter a valid phone number.";
-
-  if (v.interests.length === 0) errors.interests = "Pick at least one interest, or “Not Sure Yet.”";
 
   if (!v.flexibleDestination && v.destinations.length === 0) {
     errors.destinations = "Pick at least one destination, or choose “I’m flexible.”";
@@ -305,15 +302,9 @@ function formatDateRange(start: string, end: string) {
   return `${s.toLocaleDateString("en-US", opts)} – ${e.toLocaleDateString("en-US", opts)}`;
 }
 
-const FORM_ID = "plan-your-trip" as const;
-const RETURN_TO = "/plan-your-trip";
-
-export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: SessionProfile | null }) {
-  const router = useRouter();
-  const isSignedIn = sessionProfile !== null;
-
-  const [name, setName] = useState(sessionProfile?.fullName ?? "");
-  const [email, setEmail] = useState(sessionProfile?.email ?? "");
+export default function PlanYourTripPage() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [interests, setInterests] = useState<string[]>([]);
   const [destinations, setDestinations] = useState<string[]>([]);
@@ -329,47 +320,20 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
   const [attempted, setAttempted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  // Restore whatever was typed before a signed-out submit attempt sent this
-  // visitor off to sign up/sign in — or whatever was entered into the
-  // homepage hero search bar, which only ever sends a subset of these
-  // fields (destination/dates/travelers), so every key here is optional
-  // and falls back to this form's own current value when absent.
+  // Pre-fill whatever was entered into the homepage hero search bar.
   useEffect(() => {
-    const pending = readPendingSubmission<
-      Partial<{
-        name: string;
-        email: string;
-        phone: string;
-        interests: string[];
-        destinations: string[];
-        flexibleDestination: boolean;
-        dateMode: DateMode;
-        startDate: string;
-        endDate: string;
-        groupSize: string;
-        duration: string;
-        budget: string;
-        notes: string;
-      }>
-    >();
-    if (!pending || pending.formId !== FORM_ID) return;
+    const search = readTripSearch();
+    if (!search) return;
 
-    const v = pending.values;
-    if (v.name !== undefined) setName(v.name);
-    if (v.email !== undefined) setEmail(v.email);
-    if (v.phone !== undefined) setPhone(v.phone);
-    if (v.interests !== undefined) setInterests(v.interests);
-    if (v.destinations !== undefined) setDestinations(v.destinations);
-    if (v.flexibleDestination !== undefined) setFlexibleDestination(v.flexibleDestination);
-    if (v.dateMode !== undefined) setDateMode(v.dateMode);
-    if (v.startDate !== undefined) setStartDate(v.startDate);
-    if (v.endDate !== undefined) setEndDate(v.endDate);
-    if (v.groupSize !== undefined) setGroupSize(v.groupSize);
-    if (v.duration !== undefined) setDuration(v.duration);
-    if (v.budget !== undefined) setBudget(v.budget);
-    if (v.notes !== undefined) setNotes(v.notes);
-    clearPendingSubmission();
+    setDestinations(search.destinations);
+    setFlexibleDestination(search.flexibleDestination);
+    setDateMode(search.dateMode);
+    setStartDate(search.startDate);
+    setEndDate(search.endDate);
+    setGroupSize(search.groupSize);
+    clearTripSearch();
     // Restoring is a one-time thing on mount, deliberately not re-run.
   }, []);
 
@@ -380,7 +344,6 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
             name,
             email,
             phone,
-            interests,
             destinations,
             flexibleDestination,
             dateMode,
@@ -389,7 +352,7 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
             consent,
           })
         : {},
-    [attempted, name, email, phone, interests, destinations, flexibleDestination, dateMode, startDate, endDate, consent]
+    [attempted, name, email, phone, destinations, flexibleDestination, dateMode, startDate, endDate, consent]
   );
 
   function toggleInterest(id: string) {
@@ -447,7 +410,6 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
       name,
       email,
       phone,
-      interests,
       destinations,
       flexibleDestination,
       dateMode,
@@ -458,58 +420,35 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
     setAttempted(true);
     if (Object.keys(result).length > 0) return;
 
-    if (!isSignedIn) {
-      savePendingSubmission({
-        formId: FORM_ID,
-        returnTo: RETURN_TO,
-        values: {
-          name,
-          email,
-          phone,
-          interests,
-          destinations,
-          flexibleDestination,
-          dateMode,
-          startDate,
-          endDate,
-          groupSize,
-          duration,
-          budget,
-          notes,
-        },
-      });
-      router.push("/sign-up");
-      return;
-    }
-
-    // The n8n webhook is the only place this form's data goes (no
-    // Supabase). A failed/timed-out call is logged server-side inside
-    // notifyN8n and never blocks the success state below — from the
-    // visitor's side, submitting always looks the same.
+    const honeypot = readHoneypot(event.currentTarget);
     setSubmitting(true);
+    setSubmitError(null);
     try {
-      await notifyN8n({
-        name,
+      const response = await submitTripRequest({
+        type: "plan",
+        fullName: name,
         email,
         phone,
         interests: interests.map((id) => INTERESTS.find((i) => i.id === id)?.label ?? id),
         destinations,
         flexibleDestination,
         dateMode,
-        startDate: dateMode === "exact" ? startDate : null,
-        endDate: dateMode === "exact" ? endDate : null,
+        startDate,
+        endDate,
         groupSize,
         duration,
         budget,
-        notes,
+        message: notes,
+        consent,
+        honeypot,
       });
+      if (response.ok) setSubmitted(true);
+      else setSubmitError(response.error);
     } catch {
-      // Already logged inside notifyN8n — nothing more to do here.
+      setSubmitError(SUBMISSION_FAILED_MESSAGE);
     } finally {
       setSubmitting(false);
     }
-
-    setSubmitted(true);
   }
 
   return (
@@ -666,7 +605,7 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
                         <div className="space-y-5">
                           {/* Interest chips — the distinctive centerpiece of this form */}
                           <div>
-                            <label className={LABEL_CLASS}>What excites you most? Pick all that apply.</label>
+                            <label className={LABEL_CLASS}>What excites you most? <span className="normal-case text-muted/70">(optional)</span></label>
                             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                               {INTERESTS.map(({ id, label, Icon }) => {
                                 const active = interests.includes(id);
@@ -694,7 +633,6 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
                                 );
                               })}
                             </div>
-                            <FieldError message={errors.interests} />
                           </div>
 
                           {/* Destination multi-select — same chip style as interests above,
@@ -957,12 +895,20 @@ export default function PlanYourTripPage({ sessionProfile }: { sessionProfile: S
                         </label>
                         <FieldError message={errors.consent} />
 
+                        <HoneypotField />
+
+                        {submitError && (
+                          <p role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-700">
+                            {submitError}
+                          </p>
+                        )}
+
                         <button
                           type="submit"
                           disabled={submitting}
                           className="group mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-green px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-green-dark hover:shadow-[0_0.75rem_1.75rem_-0.375rem_rgba(31,106,76,0.5)] active:translate-y-0 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60"
                         >
-                          {isSignedIn ? "Start Planning My Trip" : "Sign Up to Start Planning"}
+                          {submitting ? "Sending…" : "Start Planning My Trip"}
                           <span className="transition-transform duration-300 ease-out group-hover:translate-x-1">
                             <ArrowIcon size={14} />
                           </span>
