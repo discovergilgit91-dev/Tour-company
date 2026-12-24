@@ -7,8 +7,7 @@ import { cookies } from "next/headers";
  *
  * Server Components can't write cookies (there's no response to attach
  * them to), so `setAll` there is a no-op wrapped in try/catch — that's
- * fine as long as the middleware below is refreshing the session on
- * every request.
+ * fine because the middleware refreshes the session on every /admin request.
  */
 export async function createClient() {
   const cookieStore = await cookies();

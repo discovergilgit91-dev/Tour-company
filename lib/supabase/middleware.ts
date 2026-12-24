@@ -1,23 +1,40 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { isAdminEmail } from "@/lib/admin/allowlist";
+
+const LOGIN_PATH = "/admin/login";
 
 /**
- * Refreshes the Supabase auth session on every matched request, per
- * Supabase's documented Next.js SSR middleware pattern. This keeps
- * server-rendered pages (Header, sign-in/up guards, etc.) from ever
- * reading a stale/expired session.
+ * Guards /admin and /api/admin: refreshes the Supabase session, then lets the
+ * request through only for a signed-in email on ADMIN_EMAILS. It fails closed:
+ * if Supabase is misconfigured or unreachable, nobody gets in. Every admin
+ * page and action also runs its own check (lib/admin/auth.ts).
  */
-export async function updateSession(request: NextRequest) {
-  let supabaseResponse = NextResponse.next({ request });
+export async function guardAdmin(request: NextRequest) {
+  let response = NextResponse.next({ request });
+  const { pathname } = request.nextUrl;
+  const isLogin = pathname === LOGIN_PATH;
+  const isApi = pathname.startsWith("/api/");
+
+  const deny = (reason: "signed-out" | "not-allowed") => {
+    if (isLogin) return response;
+
+    let denied: NextResponse;
+    if (isApi) {
+      denied = NextResponse.json({ error: "Access denied" }, { status: reason === "signed-out" ? 401 : 403 });
+    } else {
+      const url = new URL(LOGIN_PATH, request.url);
+      if (reason === "not-allowed") url.searchParams.set("error", "denied");
+      denied = NextResponse.redirect(url);
+    }
+    // Carry over cookie changes (e.g. the cleared session after a sign-out).
+    response.cookies.getAll().forEach((cookie) => denied.cookies.set(cookie));
+    return denied;
+  };
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-  // Fail open rather than crash every page if Supabase is misconfigured
-  // or briefly unreachable — the rest of the site still needs to load.
-  if (!supabaseUrl || !supabaseAnonKey) {
-    return supabaseResponse;
-  }
+  if (!supabaseUrl || !supabaseAnonKey) return deny("signed-out");
 
   const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {
@@ -26,22 +43,26 @@ export async function updateSession(request: NextRequest) {
       },
       setAll(cookiesToSet) {
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-        supabaseResponse = NextResponse.next({ request });
-        cookiesToSet.forEach(({ name, value, options }) => supabaseResponse.cookies.set(name, value, options));
+        response = NextResponse.next({ request });
+        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
       },
     },
   });
 
-  // Do not run code between createServerClient and supabase.auth.getUser().
-  // A simple mistake here can make it very hard to debug users being
-  // randomly logged out.
   try {
-    await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) return deny("signed-out");
+
+    if (!isAdminEmail(user.email)) {
+      await supabase.auth.signOut({ scope: "local" });
+      return deny("not-allowed");
+    }
   } catch {
-    // Supabase unreachable — let the request through with whatever
-    // session state cookies already reflect, instead of failing the page.
+    return deny("signed-out");
   }
 
-  // IMPORTANT: return the supabaseResponse object as-is.
-  return supabaseResponse;
+  return response;
 }

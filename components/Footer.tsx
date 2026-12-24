@@ -13,12 +13,6 @@ import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, SOCIAL_URLS, WHATSAPP_URL } 
 
 type FooterLinkItem = { href: string; label: string };
 
-const ACCOUNT_LINKS: FooterLinkItem[] = [
-  { href: "/sign-in", label: "Sign In" },
-  { href: "/sign-up", label: "Sign Up" },
-  { href: "/book", label: "Book a Trip" },
-];
-
 const CONTACT_DETAILS = [
   {
     label: "Email",
@@ -249,8 +243,7 @@ export default function Footer() {
     href: navHref(link.href),
   }));
 
-  // The two newest articles, shown under Account (the shortest column) so the
-  // footer doesn't grow a row for them.
+  // The two newest articles.
   const latestPosts: FooterLinkItem[] = BLOG_POSTS.slice(0, 2).map((post) => ({
     href: `/blog/${post.slug}`,
     label: post.title,
@@ -272,7 +265,7 @@ export default function Footer() {
           the rest of the page at every width. */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-8 pb-[calc(env(safe-area-inset-bottom)+5rem)] sm:px-6 sm:pt-9 lg:px-8 lg:pt-10">
         {/* Brand gets its own full-width row at every breakpoint below
-            desktop (sm:grid-cols-3 + sm:col-span-3), with Explore/Account/
+            desktop (sm:grid-cols-3 + sm:col-span-3), with Explore/Blog/
             Contact sharing the row below it — two rows instead of the four
             stacking one-per-row the way a plain sm:grid-cols-2 would leave
             Brand and Contact (the two widest blocks) each alone on a row. */}
@@ -312,8 +305,7 @@ export default function Footer() {
             links={exploreLinks}
             className="lg:border-r lg:border-cream/[0.08] lg:pr-8"
           />
-          <div className="space-y-7 lg:border-r lg:border-cream/[0.08] lg:pr-8">
-            <FooterColumn title="Account" links={ACCOUNT_LINKS} />
+          <div className="lg:border-r lg:border-cream/[0.08] lg:pr-8">
             {latestPosts.length > 0 && (
               <FooterColumn
                 title="Latest from the blog"

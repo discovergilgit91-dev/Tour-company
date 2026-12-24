@@ -3,19 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Logo } from "./ui/Logo";
-import { LinkButton } from "./ui/Button";
 import { ArrowIcon, ChevronDownIcon, MenuIcon } from "./ui/icons";
 import { NAV_LINKS, navHref } from "@/lib/nav";
-import { signOut } from "@/app/auth/actions";
-import { getDisplayName, getInitials } from "@/lib/account";
-import type { SessionProfile } from "@/lib/supabase/session";
-import AccountMenu from "./AccountMenu";
 import NavDropdown from "./NavDropdown";
 import type { NavMenu } from "@/lib/navMenus";
 
-export type HeaderUser = SessionProfile;
-
-export default function HeaderClient({ user, menus }: { user: HeaderUser | null; menus: NavMenu[] }) {
+export default function HeaderClient({ menus }: { menus: NavMenu[] }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // Only one dropdown is ever open: desktop tracks it here, and the mobile
@@ -38,8 +31,6 @@ export default function HeaderClient({ user, menus }: { user: HeaderUser | null;
   // (see WhyChooseUs), instead of staying on the transparent-over-photo
   // cream-text look from the top of the page.
   const solid = scrolled || open;
-  const displayName = user ? getDisplayName(user.fullName, user.email) : "";
-  const initials = user ? getInitials(displayName) : "";
 
   return (
     <header
@@ -87,31 +78,6 @@ export default function HeaderClient({ user, menus }: { user: HeaderUser | null;
             );
           })}
         </nav>
-
-        <div className="hidden items-center gap-4 lg:flex xl:gap-5">
-          {user ? (
-            <AccountMenu
-              displayName={displayName}
-              email={user.email}
-              initials={initials}
-              toneClassName={solid ? "text-forest/75" : "text-cream/75"}
-            />
-          ) : (
-            <>
-              <Link
-                href="/sign-in"
-                className={`whitespace-nowrap font-sans text-[0.75rem] font-medium xl:text-[0.8125rem] transition-colors ${
-                  solid ? "text-forest/75 hover:text-forest" : "text-cream/75 hover:text-cream"
-                }`}
-              >
-                Sign In
-              </Link>
-              <LinkButton href="/sign-up" className="whitespace-nowrap px-5 py-2.5 text-xs">
-                Sign Up
-              </LinkButton>
-            </>
-          )}
-        </div>
 
         <button
           type="button"
@@ -276,55 +242,6 @@ export default function HeaderClient({ user, menus }: { user: HeaderUser | null;
               </Link>
             );
           })}
-
-          <div className="mt-2 border-t border-forest/10 pt-3">
-            {user ? (
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-3 px-2 pb-2">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-forest to-night text-xs font-semibold uppercase tracking-wide text-gold ring-1 ring-gold/30">
-                    {initials}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="truncate font-serif text-sm leading-tight text-forest">{displayName}</p>
-                    <p className="truncate text-xs text-muted">{user.email}</p>
-                  </div>
-                </div>
-
-                <Link
-                  href="/account"
-                  onClick={() => setOpen(false)}
-                  className="rounded-lg px-2 py-2.5 font-sans text-sm text-forest/80 hover:bg-forest/5 hover:text-forest"
-                >
-                  My Account
-                </Link>
-                <Link
-                  href="/account/trip-requests"
-                  onClick={() => setOpen(false)}
-                  className="rounded-lg px-2 py-2.5 font-sans text-sm text-forest/80 hover:bg-forest/5 hover:text-forest"
-                >
-                  My Trip Requests
-                </Link>
-
-                <form action={signOut} className="mt-1 border-t border-forest/10 pt-1">
-                  <button
-                    type="submit"
-                    className="w-full rounded-lg px-2 py-2.5 text-left font-sans text-sm text-forest/80 hover:bg-forest/5 hover:text-forest"
-                  >
-                    Sign Out
-                  </button>
-                </form>
-              </div>
-            ) : (
-              <div className="flex items-center gap-4 px-2">
-                <Link href="/sign-in" className="font-sans text-sm text-forest/80 hover:text-forest">
-                  Sign In
-                </Link>
-                <LinkButton href="/sign-up" className="whitespace-nowrap px-5 py-2.5 text-xs">
-                  Sign Up
-                </LinkButton>
-              </div>
-            )}
-          </div>
         </nav>
       )}
     </header>
