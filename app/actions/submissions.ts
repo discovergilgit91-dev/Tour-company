@@ -96,23 +96,39 @@ async function tooManyRequests(): Promise<boolean> {
 
 const RATE_LIMIT_ERROR = "You've sent several requests in a short time. Please wait a few minutes and try again.";
 
+/** What a request with the hidden field filled in is marked with. */
+const SPAM_FLAG = {
+  notes: "Possible spam: the hidden anti-spam field was filled in. Check before replying.",
+  notify_error: "Held back as possible spam",
+};
+
 /**
  * Saves the row; the visitor sees success only if that worked. The email goes
  * out after the response, so it can neither delay nor fail the request.
+ *
+ * Possible spam is saved too, with a note and without an email. It must never
+ * be dropped: browser autofill can fill in the hidden field for a real customer.
  */
 async function save(
   table: Notification["table"],
   row: Record<string, unknown>,
-  notification: Omit<Notification, "table" | "id" | "createdAt">
+  notification: Omit<Notification, "table" | "id" | "createdAt">,
+  possibleSpam: boolean
 ): Promise<SubmissionResult> {
   try {
-    const { data, error } = await createServiceClient().from(table).insert(row).select("id, created_at").single();
+    const { data, error } = await createServiceClient()
+      .from(table)
+      .insert(possibleSpam ? { ...row, ...SPAM_FLAG } : row)
+      .select("id, created_at")
+      .single();
     if (error) {
       console.error(`[submissions] could not save to ${table}: ${error.message}`);
       return { ok: false, error: SUBMISSION_FAILED_MESSAGE };
     }
 
-    after(() => notifyTeam({ ...notification, table, id: String(data.id), createdAt: data.created_at }));
+    if (!possibleSpam) {
+      after(() => notifyTeam({ ...notification, table, id: String(data.id), createdAt: data.created_at }));
+    }
     return { ok: true };
   } catch (error) {
     console.error(`[submissions] could not save to ${table}: ${error instanceof Error ? error.message : "unknown error"}`);
@@ -122,8 +138,6 @@ async function save(
 
 export async function submitBooking(input: BookingInput): Promise<SubmissionResult> {
   if (!input || typeof input !== "object") return { ok: false, error: SUBMISSION_FAILED_MESSAGE };
-  // A bot filled in the hidden field: look successful, save nothing.
-  if (input.honeypot) return { ok: true };
 
   const parsed = parseContact(input);
   if ("error" in parsed) return { ok: false, error: parsed.error };
@@ -167,13 +181,13 @@ export async function submitBooking(input: BookingInput): Promise<SubmissionResu
       dates: tour?.dateRange ?? "Not chosen yet",
       travelers: String(travellers),
       message,
-    }
+    },
+    Boolean(input.honeypot)
   );
 }
 
 export async function submitTripRequest(input: TripRequestInput): Promise<SubmissionResult> {
   if (!input || typeof input !== "object") return { ok: false, error: SUBMISSION_FAILED_MESSAGE };
-  if (input.honeypot) return { ok: true };
 
   const parsed = parseContact(input);
   if ("error" in parsed) return { ok: false, error: parsed.error };
@@ -238,6 +252,7 @@ export async function submitTripRequest(input: TripRequestInput): Promise<Submis
         ...(interests.length > 0 ? [["Interests", interests.join(", ")] as [string, string]] : []),
         ["Budget", budget || "Not given"],
       ],
-    }
+    },
+    Boolean(input.honeypot)
   );
 }
