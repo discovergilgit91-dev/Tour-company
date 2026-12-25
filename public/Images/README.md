@@ -12,6 +12,9 @@ public/Images/
 │   ├── ayesha-khan.jpg          Traveler stories — Ayesha Khan
 │   ├── daniel-reyes.jpg         Traveler stories — Daniel Reyes
 │   └── meera-nair.jpg           Traveler stories — Meera Nair
+├── email/
+│   ├── header.jpg               Request alert email, photo under the logo
+│   └── logo.png                 Request alert email, logo on forest green
 ├── hero/
 │   ├── upcoming-hero.jpg        used by UpcomingTours.tsx
 │   ├── closing-cta.jpg          ClosingCTA — homepage closing banner
