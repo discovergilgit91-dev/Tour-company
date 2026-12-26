@@ -9,8 +9,6 @@ import {
 } from "./ui/icons";
 import { BLOG_POSTS } from "@/lib/blog";
 import { NAV_LINKS, navHref } from "@/lib/nav";
-import { getNavMenus, type NavMenu } from "@/lib/navMenus";
-import FooterMenuGroup from "./FooterMenuGroup";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, SOCIAL_URLS, WHATSAPP_URL } from "@/lib/site";
 
 type FooterLinkItem = { href: string; label: string };
@@ -203,14 +201,11 @@ function FooterColumn({
   title,
   links,
   className = "",
-  listClassName = "space-y-0 lg:space-y-2.5",
   viewAll,
 }: {
   title: string;
   links: FooterLinkItem[];
   className?: string;
-  /** Layout of the link list — e.g. a two-column grid for the wide Destinations / Tours & Events groups. */
-  listClassName?: string;
   /** Closing link under the list, in the same gold style as "Plan your journey". */
   viewAll?: FooterLinkItem;
 }) {
@@ -219,7 +214,7 @@ function FooterColumn({
       <h3 className="inline-block border-b border-gold/40 pb-2 font-serif text-[0.8125rem] font-semibold text-gold">
         {title}
       </h3>
-      <ul className={`mt-4 ${listClassName}`}>
+      <ul className="mt-4 space-y-0 lg:space-y-2.5">
         {links.map((link) => (
           <li key={link.href}>
             <FooterLink href={link.href}>{link.label}</FooterLink>
@@ -240,84 +235,6 @@ function FooterColumn({
   );
 }
 
-/** A header dropdown, laid out for the footer: every section (with its small heading) and every group, in the dropdown's own order. */
-function FooterMenu({
-  title,
-  menu,
-  showDetail = false,
-}: {
-  title: string;
-  menu: NavMenu;
-  showDetail?: boolean;
-}) {
-  const sections = menu.sections ?? [];
-
-  return (
-    <div>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <h3 className="inline-block border-b border-gold/40 pb-2 font-serif text-[0.8125rem] font-semibold text-gold">
-          {title}
-        </h3>
-        <Link
-          href={menu.viewAll.href}
-          className="inline-flex min-h-11 items-center gap-2.5 text-[0.8125rem] font-medium text-gold transition-colors hover:text-gold/80 lg:min-h-0"
-        >
-          <span>{menu.viewAll.label}</span>
-          <ArrowIcon />
-        </Link>
-      </div>
-
-      <div className="mt-4 grid gap-x-8 gap-y-6 lg:grid-cols-[repeat(4,minmax(0,1fr))]">
-        {sections.map((section, index) => {
-          // A lone section takes the full width; with two, the long first one gets three columns and the second one.
-          const wide = sections.length === 1;
-          return (
-            <div
-              key={section.eyebrow ?? index}
-              className={
-                wide
-                  ? "lg:col-span-4"
-                  : index === 0
-                    ? "lg:col-span-3"
-                    : "lg:col-span-1"
-              }
-            >
-              {section.eyebrow && (
-                <p className="mb-2 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-cream/45">
-                  {section.eyebrow}
-                </p>
-              )}
-              {section.groups.length === 0 ? (
-                <p className="text-[0.8125rem] text-cream/50">
-                  {section.emptyText}
-                </p>
-              ) : (
-                <div
-                  className={
-                    wide
-                      ? "gap-x-8 lg:columns-4"
-                      : index === 0
-                        ? "gap-x-8 lg:columns-3"
-                        : ""
-                  }
-                >
-                  {section.groups.map((group) => (
-                    <FooterMenuGroup
-                      key={group.id}
-                      group={group}
-                      showDetail={showDetail}
-                    />
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
 export default function Footer() {
   // Same helper the header uses: section links ("#reviews") become "/#reviews"
   // so they work from any page, real page links ("/lands") pass through.
@@ -326,20 +243,12 @@ export default function Footer() {
     { href: "/book", label: "Book a Trip" },
   ];
 
-  // The same destinations and tours/events as the header dropdowns — both are
-  // built from lib/navMenus.ts, so the two can never drift apart.
-  const menus = getNavMenus();
-
   // The two newest articles, shown under Account (the shortest column) so the
   // footer doesn't grow a row for them.
   const latestPosts: FooterLinkItem[] = BLOG_POSTS.slice(0, 2).map((post) => ({
     href: `/blog/${post.slug}`,
     label: post.title,
   }));
-  const destinationsMenu = menus.find((menu) => menu.label === "Destinations");
-  const toursMenu = menus.find(
-    (menu) => menu.label === "Upcoming Tours & Events",
-  );
 
   return (
     <footer className="relative overflow-hidden bg-night text-cream">
@@ -361,9 +270,6 @@ export default function Footer() {
             Contact sharing the row below it — two rows instead of the four
             stacking one-per-row the way a plain sm:grid-cols-2 would leave
             Brand and Contact (the two widest blocks) each alone on a row. */}
-        {/* Both link rows below sit on this same grid (1 → 3 → 4 columns, same
-            gap-8, same lg:pr-8 padding inside each column), so every column
-            and divider lines up with the one above or below it. */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-7 lg:grid-cols-4">
           {/* BRAND */}
           <div className="border-b border-cream/[0.08] pb-6 col-span-2 sm:col-span-3 sm:pb-7 lg:col-span-1 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-8">
@@ -453,16 +359,6 @@ export default function Footer() {
             </Link>
           </div>
         </div>
-
-        {/* Second row: the same two menus as the header dropdowns, group for
-            group (regions and their places; tours by region; events by month),
-            read from the same getNavMenus() data. */}
-        {destinationsMenu && toursMenu && (
-          <div className="mt-7 space-y-7 border-t border-cream/[0.08] pt-7 sm:mt-8 sm:space-y-8 sm:pt-8">
-            <FooterMenu title="Destinations" menu={destinationsMenu} />
-            <FooterMenu title="Tours & Events" menu={toursMenu} showDetail />
-          </div>
-        )}
 
         <div className="mt-7 border-t border-cream/[0.08] pt-4 sm:mt-8">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
