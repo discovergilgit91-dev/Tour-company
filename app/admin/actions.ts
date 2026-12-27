@@ -55,7 +55,7 @@ export async function signOut() {
   redirect("/admin/login");
 }
 
-/** Saves the private notes of one record and, except for chats, its status. */
+/** Saves the status and private notes of one record. */
 export async function updateRecord(_previous: SaveState, formData: FormData): Promise<SaveState> {
   await requireAdmin();
 
@@ -64,8 +64,7 @@ export async function updateRecord(_previous: SaveState, formData: FormData): Pr
   const status = formData.get("status");
   const notes = String(formData.get("notes") ?? "").trim();
 
-  const isChat = table === "chat_conversations";
-  if ((table !== "bookings" && table !== "trip_requests" && !isChat) || !id || (!isChat && !isStatus(status))) {
+  if ((table !== "bookings" && table !== "trip_requests") || !id || !isStatus(status)) {
     return { error: "That change isn't valid. Reload the page and try again.", saved: false };
   }
   if (notes.length > NOTES_MAX_LENGTH) {
@@ -75,7 +74,7 @@ export async function updateRecord(_previous: SaveState, formData: FormData): Pr
   try {
     const { data, error } = await createServiceClient()
       .from(table)
-      .update(isChat ? { notes } : { status, notes })
+      .update({ status, notes })
       .eq("id", id)
       .select("id");
     if (error || data.length === 0) {

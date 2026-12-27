@@ -7,7 +7,6 @@ const LINKS = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/bookings", label: "Bookings" },
   { href: "/admin/trip-requests", label: "Trip requests" },
-  { href: "/admin/chats", label: "Chats" },
 ];
 
 /** `newCounts`: how many records still have the status New, by link. */
