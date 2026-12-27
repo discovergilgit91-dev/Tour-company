@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Work_Sans } from "next/font/google";
-import ChatWidget from "@/components/ChatWidget";
+import HalixWidget from "@/components/HalixWidget";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -25,9 +25,9 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US" },
 };
 
-// viewportFit: "cover" lets the launcher/chat window's safe-area-inset-*
-// padding (see ChatWidget.tsx) actually account for the iOS home
-// indicator instead of being clamped to 0.
+// viewportFit: "cover" lets fixed elements (such as a chat widget's
+// launcher) use safe-area-inset-* padding to clear the iOS home indicator
+// instead of having it clamped to 0.
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -39,12 +39,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${fraunces.variable} ${workSans.variable}`}>
       <body className="bg-cream font-sans text-forest">
         {children}
-        {/* Mounted once at the true app root (not the (marketing) route
-            group's layout) so it also shows on the 404 page and so its
-            message/open state survives client-side navigation instead of
-            unmounting each time the route changes. It hides itself in the
-            private staff area. */}
-        <ChatWidget />
+        {/* Halix AI chat widget. Mounted at the app root (not the
+            (marketing) layout) so it also loads on the 404 page; it skips
+            /admin and loads nothing unless both NEXT_PUBLIC_HALIX_* are set. */}
+        <HalixWidget />
       </body>
     </html>
   );

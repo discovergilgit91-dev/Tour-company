@@ -16,7 +16,7 @@ export default async function AdminLoginPage({
       <Logo />
       <div className="mt-8 w-full max-w-sm rounded-[1.375rem] border-t-4 border-gold bg-cream p-6 shadow-xl sm:p-8">
         <h1 className="font-serif text-2xl text-forest">Staff login</h1>
-        <p className="mt-1.5 text-sm text-muted">Bookings, trip requests and chats.</p>
+        <p className="mt-1.5 text-sm text-muted">Bookings and trip requests.</p>
         <LoginForm initialError={error === "denied" ? "Access denied" : null} />
       </div>
     </main>

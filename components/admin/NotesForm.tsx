@@ -8,16 +8,16 @@ import { FIELD_CLASS, LABEL_CLASS } from "./styles";
 
 const INITIAL: SaveState = { error: null, saved: false };
 
-/** Status and private notes. Chats have no status, so theirs leaves it out. */
+/** Status and private notes. */
 export default function NotesForm({
   table,
   id,
   status,
   notes,
 }: {
-  table: "bookings" | "trip_requests" | "chat_conversations";
+  table: "bookings" | "trip_requests";
   id: string;
-  status?: Status;
+  status: Status;
   notes: string;
 }) {
   const [state, action, pending] = useActionState(updateRecord, INITIAL);
@@ -38,24 +38,22 @@ export default function NotesForm({
     >
       <input type="hidden" name="table" value={table} />
       <input type="hidden" name="id" value={id} />
-      {draftStatus && (
-        <div>
-          <label htmlFor="status" className={LABEL_CLASS}>
-            Status
-          </label>
-          <select
-            id="status"
-            name="status"
-            value={draftStatus}
-            onChange={(event) => setDraftStatus(event.target.value as Status)}
-            className={`${FIELD_CLASS} cursor-pointer`}
-          >
-            {STATUSES.map((option) => (
-              <option key={option}>{option}</option>
-            ))}
-          </select>
-        </div>
-      )}
+      <div>
+        <label htmlFor="status" className={LABEL_CLASS}>
+          Status
+        </label>
+        <select
+          id="status"
+          name="status"
+          value={draftStatus}
+          onChange={(event) => setDraftStatus(event.target.value as Status)}
+          className={`${FIELD_CLASS} cursor-pointer`}
+        >
+          {STATUSES.map((option) => (
+            <option key={option}>{option}</option>
+          ))}
+        </select>
+      </div>
       <div>
         <label htmlFor="notes" className={LABEL_CLASS}>
           Private notes (only staff can see these)

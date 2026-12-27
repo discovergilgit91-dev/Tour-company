@@ -57,7 +57,7 @@ export type ListFilters = { query: string; status: Status | null; page: number }
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
-export function parsePage(value: string | string[] | undefined): number {
+function parsePage(value: string | string[] | undefined): number {
   const page = Number(value);
   return Number.isInteger(page) && page > 0 && page < 100_000 ? page : 1;
 }
@@ -135,42 +135,4 @@ export async function getLatestBookings(limit: number): Promise<Booking[]> {
     .limit(limit);
   if (error) logged("latest bookings", error.message);
   return (data ?? []) as Booking[];
-}
-
-export type ChatMessage = { role: "user" | "bot"; text: string; at: string };
-export type Conversation = {
-  id: string;
-  session_id: string;
-  created_at: string;
-  updated_at: string;
-  messages: ChatMessage[];
-  notes: string;
-};
-
-/** Two messages sent in quick succession can be stored out of order, so sort by when they were sent. */
-function inOrder(chat: Conversation): Conversation {
-  return { ...chat, messages: [...chat.messages].sort((a, b) => Date.parse(a.at) - Date.parse(b.at)) };
-}
-
-export async function listConversations(page: number): Promise<{ rows: Conversation[]; total: number }> {
-  const from = (page - 1) * PAGE_SIZE;
-  const { data, count, error, status } = await createServiceClient()
-    .from("chat_conversations")
-    .select("*", { count: "exact" })
-    .order("updated_at", { ascending: false })
-    .range(from, from + PAGE_SIZE - 1);
-  if (error && status === 416) return { rows: [], total: 0 };
-  if (error) logged("chats", error.message);
-  return { rows: ((data ?? []) as Conversation[]).map(inOrder), total: count ?? 0 };
-}
-
-export async function getConversation(id: string): Promise<Conversation | null> {
-  const { data, error } = await createServiceClient()
-    .from("chat_conversations")
-    .select("*")
-    .eq("id", id)
-    .maybeSingle();
-  if (error?.code === "22P02") return null;
-  if (error) logged("chat", error.message);
-  return data ? inOrder(data as Conversation) : null;
 }

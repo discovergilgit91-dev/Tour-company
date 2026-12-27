@@ -108,8 +108,9 @@ export default function HeaderClient({ menus }: { menus: NavMenu[] }) {
 
       {/* The mobile menu scrolls on its own when taller than the screen (e.g. a
           section expanded on a short phone) — the header is fixed, so the page
-          itself can't scroll to reveal the rest. Its height also stops short of the
-          floating chat button, which would otherwise cover Plan Your Trip. */}
+          itself can't scroll to reveal the rest. Its height also leaves room at the
+          bottom for a floating chat widget button (see HalixWidget.tsx), which
+          could otherwise cover Plan Your Trip. */}
       {open && (
         <nav className="flex max-h-[calc(100svh-11rem)] flex-col gap-1 overflow-y-auto overscroll-contain border-t border-forest/10 bg-cream px-5 py-4 lg:hidden">
           {HEADER_LINKS.map((link) => {
