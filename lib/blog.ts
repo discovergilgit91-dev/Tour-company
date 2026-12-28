@@ -6,10 +6,12 @@
  *
  * Every factual statement here is taken from content already on the site
  * (destination guide notes, tour pages, the booking page FAQs) — keep it that
- * way, and update the post if the underlying page changes.
+ * way, and update the post if the underlying page changes. A fact from outside
+ * the site links to its source.
  *
  * Body text supports one piece of inline markup: [label](/internal/path) renders
- * as a real link to a page on this site (see BlogPostPage). Link the first
+ * as a real link to a page on this site, and [label](https://…) as a link to an
+ * outside source (see BlogPostPage). Link the first
  * natural mention of a destination or tour, not every mention.
  */
 
@@ -68,12 +70,121 @@ type RawPost = Omit<BlogPost, "readTime" | "readMinutes" | "wordCount">;
 const RAW_POSTS: RawPost[] = [
   /* ------------------------------------------------------------------ */
   {
+    slug: "hunza-blossom-season",
+    districts: ["hunza"],
+    title: "Hunza blossom season 2027: when and where to see it",
+    excerpt:
+      "Blossom climbs the valley from mid-March to late April. Which villages flower first, how to choose your dates, and what to do if the bloom is early or late.",
+    category: "Planning",
+    publishDate: "2026-12-28",
+    featuredImage: "/Images/tours/hunza-blossom.png",
+    featuredImageSize: { width: 1537, height: 1023 },
+    featuredImageAlt: "Pink blossom on green terraces below Altit Fort, with steep mountains behind",
+    seoTitle: "Hunza Blossom Season 2027: Dates by Village",
+    seoDescription:
+      "Hunza blossom usually starts in mid-March in the lower valley, peaks around Karimabad in late March to early April, and reaches Gulmit and Passu in April.",
+    keywords: [
+      "Hunza blossom season 2027",
+      "Hunza cherry blossom dates",
+      "Hunza apricot blossom",
+      "Karimabad blossom",
+      "Gulmit blossom",
+    ],
+    body: [
+      {
+        type: "p",
+        text: "Hunza's blossom usually runs from mid-March to late April. It starts in the lower valley, reaches Karimabad and Altit in late March and early April, and arrives in Gulmit and Passu in April. For one trip in 2027, the last week of March to the first ten days of April is the safest choice.",
+      },
+      {
+        type: "callout",
+        title: "These dates are a forecast",
+        text: "Nobody can promise bloom dates months ahead. A warm or cold spring moves them, so treat every date here as a guide and check again in early March.",
+      },
+      { type: "h2", text: "When does each village bloom?" },
+      {
+        type: "p",
+        text: "Height decides the order. Low, sunny slopes flower first and higher villages follow. These are the usual windows:",
+      },
+      {
+        type: "list",
+        items: [
+          "Lower Hunza: Aliabad and below, from mid-March",
+          "Central Hunza: Karimabad, Altit and Ganish, late March to early April",
+          "Upper Hunza: Gulmit and Passu, from early or mid-April, sometimes to late April",
+        ],
+      },
+      {
+        type: "p",
+        text: "Two recent springs fit this pattern. In 2026, [The Express Tribune](https://tribune.com.pk/story/2600480/hunza-valley-gears-up-for-breathtaking-cherry-blossom-season) gave the main season as mid-March to mid-April, with higher places near [Attabad Lake](/destinations/attabad-lake) flowering later. In 2025, [Dawn](https://www.dawn.com/news/1904046) reported on 14 April that the blossom in Gulmit was at its peak.",
+      },
+      { type: "h2", text: "How long does the blossom last?" },
+      {
+        type: "p",
+        text: "The full display lasts about two to three weeks, and a single orchard is at its best for less time than that. Wind and rain can bring the petals down early. Because the bloom moves uphill, you can often find fresh blossom by driving to a higher or lower village.",
+      },
+      { type: "h2", text: "Is it cherry or apricot blossom?" },
+      {
+        type: "p",
+        text: "Many people search for cherry blossom, but most of what you see in Hunza is apricot. The flowers are white to pale pink. Cherry, almond, apple and pear trees flower in the valley too.",
+      },
+      { type: "h2", text: "Where are the best places to see it?" },
+      {
+        type: "list",
+        items: [
+          "Karimabad: terraced orchards below [Baltit Fort](/destinations/baltit-fort), with Rakaposhi across the valley",
+          "Altit: orchards beside [Altit Fort](/destinations/altit-fort) and the old village",
+          "Duikar: a high viewpoint where you look down on the flowering terraces at sunrise",
+          "Gulmit and Passu: a good choice from mid-April, close to the [Passu Cones](/destinations/passu-cones)",
+        ],
+      },
+      { type: "h2", text: "Which dates should I choose?" },
+      {
+        type: "list",
+        items: [
+          "Mid to late March: stay in lower Hunza, and expect some trees to be bare",
+          "Late March to 10 April: base yourself in [Karimabad](/destinations/karimabad)",
+          "Mid to late April: spend more nights in Gulmit and Passu",
+          "May: the blossom is usually over, so come for green orchards instead",
+        ],
+      },
+      { type: "h2", text: "What is the weather like?" },
+      {
+        type: "p",
+        text: "Days are often between 10 and 20°C, and nights are cold. Bring warm layers and a rain jacket. Flights between Islamabad and Gilgit depend on the weather, so keep a spare day at each end of your trip.",
+      },
+      {
+        type: "p",
+        text: "Want help matching your dates to the bloom? [Send us your plans](/plan-your-trip) and a local planner will suggest the right villages.",
+      },
+    ],
+    related: [
+      {
+        label: "Plan your trip",
+        href: "/plan-your-trip",
+        description: "Share your dates, and a local planner matches them to the right villages.",
+      },
+      {
+        label: "Hunza Valley travel guide",
+        href: "/destinations/hunza",
+        description: "Forts, lakes, food and how to get there.",
+      },
+      {
+        label: "Karimabad",
+        href: "/destinations/karimabad",
+        description: "The best base for the late March and early April bloom.",
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  {
     slug: "best-time-to-visit-gilgit-baltistan",
     title: "The best time to visit Gilgit-Baltistan",
     excerpt:
       "Spring blossom, summer high country, autumn gold and winter skiing — which months open which valleys, from our guides' notes on every destination.",
     category: "Planning",
     publishDate: "2026-10-06",
+    modifiedDate: "2026-12-28",
     featuredImage: "/Images/tours/borith-seabuckthorn-october.png",
     featuredImageSize: { width: 1248, height: 832 },
     featuredImageAlt: "Orange sea-buckthorn berries in October with snow-capped peaks beyond",
@@ -91,10 +202,10 @@ const RAW_POSTS: RawPost[] = [
         type: "p",
         text: "There is no single best month for Gilgit-Baltistan. The north changes character with the seasons, and every valley has its own window. Here is how the year breaks down, using the notes our guides keep for each destination.",
       },
-      { type: "h2", text: "Spring (March–May): blossom in Hunza" },
+      { type: "h2", text: "Spring (March–April): blossom in Hunza" },
       {
         type: "p",
-        text: "[Karimabad](/destinations/karimabad)'s blossom season runs from March to May, when the valley's orchards flower beneath the peaks — it's the reason our [Blossoms of Hunza](/tours/hunza-spring) tour departs in late May. The lower valleys open up from April, too: [Altit Fort](/destinations/altit-fort), Passu Cones, Skardu & Katpana, Shigar Valley and Kachura Lake all list April–October as their window.",
+        text: "[Karimabad](/destinations/karimabad)'s orchards usually flower from late March to early April, and the bloom reaches upper Hunza later in April. Our [blossom season guide](/blog/hunza-blossom-season) covers it village by village. The lower valleys open up from April, too: [Altit Fort](/destinations/altit-fort), Passu Cones, Skardu & Katpana, Shigar Valley and Kachura Lake all list April–October as their window.",
       },
       { type: "h2", text: "Summer (June–September): the high country opens" },
       {
@@ -120,7 +231,7 @@ const RAW_POSTS: RawPost[] = [
       {
         type: "list",
         items: [
-          "Hunza blossom: March–May",
+          "Hunza blossom: mid-March to late April",
           "Hunza autumn orchards: September–October",
           "Khunjerab Pass: May–September",
           "Fairy Meadows: June–September",
@@ -141,9 +252,9 @@ const RAW_POSTS: RawPost[] = [
         description: "Share your dates or stay flexible — a local planner matches them to the right valleys.",
       },
       {
-        label: "Blossoms of Hunza",
-        href: "/tours/hunza-spring",
-        description: "Our spring tour, timed for the Karimabad blossom.",
+        label: "Hunza blossom season 2027",
+        href: "/blog/hunza-blossom-season",
+        description: "When each village flowers, and how to choose your dates.",
       },
       {
         label: "Browse all destinations",
@@ -440,9 +551,9 @@ const RAW_POSTS: RawPost[] = [
   },
 ];
 
-/** Drops the [label](/path) link markup, leaving just the label. */
+/** Drops the [label](/path) or [label](https://…) link markup, leaving just the label. */
 export function stripInlineMarkup(text: string): string {
-  return text.replace(/\[([^\]]+)\]\((?:\/[^)\s]*)\)/g, "$1");
+  return text.replace(/\[([^\]]+)\]\((?:\/|https:\/\/)[^)\s]*\)/g, "$1");
 }
 
 /** The article body as plain text — for word counts and structured data. */

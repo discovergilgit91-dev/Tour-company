@@ -38,7 +38,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
         text: "Thick wholewheat chapati served with walnut-apricot oil and a warming apricot soup called harissa — the valley's signature home-cooked meal.",
       },
     ],
-    bestTime: "March–May for blossom season, September–October for golden autumn orchards",
+    bestTime: "Late March to early April for blossom, September–October for golden autumn orchards",
     howToReach: "About 2.5 hours by road from Gilgit, or roughly 10–12 hours from Islamabad along the Karakoram Highway.",
     quote: "Karimabad felt like stepping into a painting — every rooftop had orchards, every corner had a view of Rakaposhi.",
     quoteAuthor: "A traveler from Lahore",
