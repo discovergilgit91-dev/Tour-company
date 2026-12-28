@@ -5,7 +5,7 @@ import { DestinationCard, RouteMapSection, type Destination } from "@/components
 import LandsExplorer from "@/components/LandsExplorer";
 import { DESTINATIONS, REGIONS } from "@/lib/destinations";
 import { DISTRICTS, districtHref } from "@/lib/districts";
-import { getAltitudeRange, getDistrictPlaces } from "@/lib/districtQueries";
+import { getDistrictAltitude } from "@/lib/districtQueries";
 import JsonLd from "@/components/JsonLd";
 import { itemListJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -20,7 +20,7 @@ const DISTRICT_CARDS: Destination[] = DISTRICTS.map((district) => ({
   focus: district.hero.focus,
   tag: `Explore ${district.shortName}`,
   href: districtHref(district),
-  altitude: getAltitudeRange(getDistrictPlaces(district)) ?? "",
+  altitude: getDistrictAltitude(district) ?? "",
   badge: "District guide",
 }));
 

@@ -710,43 +710,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
   },
 
-  "ghizer-valley": {
-    tagline: "Turquoise rivers and quiet mountain villages",
-    intro:
-      "Ghizer is one of the north's least-crowded valleys, a peaceful landscape of turquoise rivers, mountain villages, and quiet farmland shaped by the waters flowing down from Shandur and beyond — a genuine, unhurried alternative to the busier Hunza road.",
-    highlights: [
-      "Turquoise rivers running through open farmland",
-      "A quieter, less-visited alternative to Hunza's main tourist route",
-      "Traditional villages with a distinct local Khowar and Shina culture",
-      "A gateway toward Yasin, Phander, and the Shandur plateau",
-    ],
-    famousFor: [
-      {
-        title: "The Ghizer River's Colour",
-        text: "Glacial melt gives the Ghizer River a striking turquoise tone that runs the length of the valley, visible from the road for much of the drive.",
-      },
-      {
-        title: "Local Music & Culture",
-        text: "Ghizer's villages retain a strong local musical tradition, particularly around the rubab and the region's distinct folk songs.",
-      },
-      {
-        title: "Trout Fishing",
-        text: "The valley's cold rivers are known locally for trout, a common feature of small roadside eateries along the route.",
-      },
-    ],
-    bestTime: "May–September for open roads and full river flow",
-    howToReach: "About 2–3 hours by road from Gilgit, heading northwest along the Ghizer River.",
-    quote:
-      "A peaceful landscape of turquoise rivers, mountain villages, and quiet valleys shaped by the waters of the north.",
-    quoteAuthor: "Vortex Tours guide notes",
-    gallery: [
-      { tag: "River", caption: "The turquoise Ghizer River", from: "from-cyan-600/30", to: "to-night", image: "/Images/tours/ghizer(1).png" },
-      { tag: "Farmland", caption: "Open valley farmland", from: "from-green-dark", to: "to-forest", image: "/Images/tours/ghizer(3).png" },
-      { tag: "Village", caption: "A quiet Ghizer settlement", from: "from-amber-700/30", to: "to-night", image: "/Images/tours/ghizer(2).png" },
-      { tag: "Mountains", caption: "Peaks framing the valley road", from: "from-slate-600/30", to: "to-night", image: "/Images/tours/ghizer(4).png" },
-    ],
-  },
-
   "yasin-valley": {
     tagline: "A secluded valley of fields, forts, and folklore",
     intro:
@@ -891,42 +854,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
   },
 
-  "shigar-valley": {
-    tagline: "Stone villages and gateways to Baltistan's giants",
-    intro:
-      "Shigar is a historic valley of stone villages, fertile fields, and centuries-old forts, serving as the traditional gateway to the high mountains of central Baltistan — the last stretch of settled valley before the road gives way to glacier and expedition trails.",
-    highlights: [
-      "Shigar Fort, a restored royal residence now operating as a heritage hotel",
-      "Fertile terraced fields against a backdrop of bare Karakoram peaks",
-      "Traditional stone-and-timber Balti village architecture",
-      "The last major settled valley before routes into the high Karakoram",
-    ],
-    famousFor: [
-      {
-        title: "Shigar Fort & Palace",
-        text: "A restored 400-year-old fort-palace, now a heritage guesthouse, considered one of the finest examples of traditional Balti royal architecture.",
-      },
-      {
-        title: "Apricot & Walnut Orchards",
-        text: "Shigar's fertile valley floor produces some of Baltistan's best apricots and walnuts, sold dried through the winter across the region.",
-      },
-      {
-        title: "Gateway to the Karakoram's Giants",
-        text: "Expeditions toward K2, Gasherbrum, and the Baltoro Glacier traditionally stage through Shigar, giving the valley a quiet mountaineering heritage.",
-      },
-    ],
-    bestTime: "April–October, with orchard harvest in late summer",
-    howToReach: "About 1.5–2 hours by road from Skardu, along the Shigar River valley.",
-    quote: "A historic valley of stone villages, fertile fields, and gateways to the high mountains of Baltistan.",
-    quoteAuthor: "Vortex Tours guide notes",
-    gallery: [
-      { tag: "Fort", caption: "Shigar Fort's restored architecture", from: "from-amber-700/40", to: "to-night", image: "/Images/tours/shigar(2).png" },
-      { tag: "Fields", caption: "Terraced farmland in the valley", from: "from-lime-700/30", to: "to-forest", image: "/Images/tours/shigar(1).png" },
-      { tag: "Village", caption: "Traditional Balti stone houses", from: "from-stone-600/30", to: "to-night", image: "/Images/tours/shigar(3).png" },
-      { tag: "Mountains", caption: "Peaks above Shigar's valley floor", from: "from-slate-600/30", to: "to-night", image: "/Images/tours/shigar(4).png" },
-    ],
-  },
-
   "deosai-plains": {
     tagline: "The Land of Giants — Pakistan's highest plateau",
     intro:
@@ -1004,7 +931,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     intro:
       "Fairy Meadows sits at the foot of Nanga Parbat, the world's ninth-highest peak, wrapped in pine forest and morning mist. Reached by jeep track and a final trek, it offers one of the most direct, uninterrupted views of an 8,000-metre peak anywhere in Pakistan.",
     highlights: [
-      "Uninterrupted views of Nanga Parbat's Rupal and Diamir faces",
+      "Uninterrupted views of Nanga Parbat's Rakhiot Face, the north side of the mountain",
       "Alpine meadows surrounded by dense pine forest",
       "A relatively short, accessible trek compared to other 8,000er base camps",
       "Simple mountain huts and camping right beneath the peak",
