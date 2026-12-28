@@ -11,7 +11,8 @@
  *                have a page are listed (every destination on the /lands page,
  *                under the region it sits in). To add a place, create its page
  *                first, then add it here with its slug. (An entry with no slug
- *                would link to its region's section on /lands.)
+ *                links to its region's district guide — used for Shigar Valley and
+ *                Ghizer Valley, which are covered by the guide itself.)
  *
  * Each region's `href` is where clicking the region name (and "View all in …")
  * goes: its district guide (lib/districts.ts + lib/districtsMore.ts).
@@ -74,7 +75,7 @@ export const DESTINATION_MENU_REGIONS: MenuRegion[] = [
     id: "shigar",
     label: "Shigar",
     href: "/destinations/shigar",
-    places: [{ name: "Shigar Valley", elevation: "2,290 m", slug: "shigar-valley" }],
+    places: [{ name: "Shigar Valley", elevation: "2,290 m" }],
   },
   {
     id: "diamer",
@@ -90,7 +91,7 @@ export const DESTINATION_MENU_REGIONS: MenuRegion[] = [
     label: "Ghizer",
     href: "/destinations/ghizer",
     places: [
-      { name: "Ghizer Valley", elevation: "2,150 m", slug: "ghizer-valley" },
+      { name: "Ghizer Valley", elevation: "2,150 m" },
       { name: "Yasin Valley", elevation: "2,500 m", slug: "yasin-valley" },
       { name: "Phander Lake", elevation: "2,900 m", slug: "phander-valley" },
     ],

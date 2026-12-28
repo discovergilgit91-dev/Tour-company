@@ -438,7 +438,8 @@ export const MORE_DISTRICTS: District[] = [
       1080,
       "50% 55%"
     ),
-    places: { ids: ["shigar-valley"] },
+    places: {},
+    altitude: "2,290 m",
 
     why: {
       intro: [
@@ -449,17 +450,17 @@ export const MORE_DISTRICTS: District[] = [
         {
           icon: "fort",
           title: "Shigar Fort",
-          text: "A restored fort and palace, now a heritage guesthouse, with carved wood and a peaceful garden.",
+          text: "A restored 400-year-old fort-palace, now a heritage guesthouse, with carved wood and a peaceful garden.",
         },
         {
           icon: "mountain",
           title: "Gateway to the peaks",
-          text: "The valley road leads on towards Askole, the last village on the classic trek towards K2.",
+          text: "The valley road leads on towards Askole, the last village on the classic trek towards K2. Expeditions to Gasherbrum and the Baltoro Glacier also pass through.",
         },
         {
           icon: "blossom",
           title: "Orchards and fields",
-          text: "Apricot and apple trees and small fields fill the valley floor.",
+          text: "Apricot, walnut and apple trees and small fields fill the valley floor. Dried apricots and walnuts are sold through the winter.",
         },
         {
           icon: "culture",
@@ -574,7 +575,7 @@ export const MORE_DISTRICTS: District[] = [
       gettingThere: {
         intro: "Shigar is reached by road from Skardu.",
         steps: [
-          "From Skardu: a short drive up the valley road.",
+          "From Skardu: about 1.5–2 hours by road, along the Shigar River valley.",
           "From Islamabad: fly to Skardu (weather permitting) or travel by road via Gilgit and the Skardu road.",
           "For treks beyond Shigar, check permits and conditions with your guide before you go.",
         ],
@@ -618,7 +619,8 @@ export const MORE_DISTRICTS: District[] = [
       896,
       "50% 45%"
     ),
-    places: { ids: ["ghizer-valley", "yasin-valley", "phander-valley"] },
+    places: { ids: ["yasin-valley", "phander-valley"] },
+    altitude: "2,150 m – 2,900 m",
 
     why: {
       intro: [
@@ -629,7 +631,7 @@ export const MORE_DISTRICTS: District[] = [
         {
           icon: "water",
           title: "Rivers and lakes",
-          text: "Clear streams and calm lakes, including the lake at Phander, are among the area's quiet highlights.",
+          text: "Glacial melt turns the Ghizer River turquoise, and you can see it from the road for much of the drive. The lake at Phander is another quiet highlight.",
         },
         {
           icon: "blossom",
@@ -707,6 +709,10 @@ export const MORE_DISTRICTS: District[] = [
           text: "Several languages are spoken in Ghizer, including Shina, Khowar and Burushaski (in Yasin). Urdu is understood almost everywhere.",
         },
         {
+          title: "Music",
+          text: "Ghizer's villages keep a strong musical tradition, with folk songs often played on the rubab.",
+        },
+        {
           title: "Valley by valley",
           text: "Each side valley — Yasin, Ishkoman, Phander — has its own character, and travelling between them shows how varied this district is.",
         },
@@ -758,7 +764,7 @@ export const MORE_DISTRICTS: District[] = [
       gettingThere: {
         intro: "Ghizer is reached by road from Gilgit, following the Gilgit River upstream.",
         steps: [
-          "From Gilgit: the valley road leads west towards Gupis, Yasin and Phander.",
+          "From Gilgit: about 2–3 hours by road into the Ghizer valley, then on west towards Gupis, Yasin and Phander.",
           "By air: flights run between Islamabad and Gilgit, but they depend on the weather, so keep your plans flexible.",
           "Roads in the side valleys can be rough; ask your guide about conditions before you go.",
         ],

@@ -167,20 +167,7 @@ export const DESTINATIONS: Destination[] = [
     category: "trekking",
     heroImage: "/Images/tours/minapin(1).png",
   },
-  // ---- Gilgit & Ghizer: four named places ----
-  {
-    id: "ghizer-valley",
-    slug: "ghizer-valley",
-    name: "Ghizer Valley",
-    blurb:
-      "A peaceful landscape of turquoise rivers, mountain villages, and quiet valleys shaped by the waters of the north.",
-    image: "/Images/tours/ghizer(2).png",
-    heroImage: "/Images/tours/ghizer(4).png",
-    tag: "Discover Ghizer Valley",
-    href: "/destinations/ghizer-valley",
-    altitude: "2,150 m",
-    category: "valleys",
-  },
+  // ---- Gilgit & Ghizer: three named places (Ghizer itself is a district guide) ----
   {
     id: "yasin-valley",
     slug: "yasin-valley",
@@ -216,7 +203,7 @@ export const DESTINATIONS: Destination[] = [
     category: "valleys",
     badge: "Seasonal",
   },
-  // ---- Baltistan: four named places ----
+  // ---- Baltistan: three named places (Shigar itself is a district guide) ----
   {
     id: "skardu-katpana",
     slug: "skardu-katpana",
@@ -227,18 +214,6 @@ export const DESTINATIONS: Destination[] = [
     href: "/destinations/skardu-katpana",
     altitude: "2,230 m",
     category: "mountains",
-  },
-  {
-    id: "shigar-valley",
-    slug: "shigar-valley",
-    name: "Shigar Valley",
-    blurb: "A historic valley of stone villages, fertile fields, and gateways to the high mountains of Baltistan.",
-    image: "/Images/tours/shigar(1).png",
-    heroImage: "/Images/tours/shigar(4).png",
-    tag: "Discover Shigar Valley",
-    href: "/destinations/shigar-valley",
-    altitude: "2,290 m",
-    category: "cultural",
   },
   {
     id: "deosai-plains",
@@ -341,13 +316,13 @@ export const REGIONS: Region[] = [
     id: "gilgit-ghizer",
     label: "Gilgit & Ghizer",
     note: "Rivers, lakes, and quiet villages",
-    ids: ["ghizer-valley", "yasin-valley", "phander-valley", "naltar-valley"],
+    ids: ["yasin-valley", "phander-valley", "naltar-valley"],
   },
   {
     id: "baltistan",
     label: "Baltistan",
     note: "Deserts, plains, and stone forts",
-    ids: ["skardu-katpana", "shigar-valley", "deosai-plains", "kachura-lake"],
+    ids: ["skardu-katpana", "deosai-plains", "kachura-lake"],
   },
   {
     id: "diamer-astore",

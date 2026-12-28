@@ -40,6 +40,11 @@ export function getAltitudeRange(places: Destination[]): string | undefined {
   return low === high ? format(low) : `${format(low)} – ${format(high)}`;
 }
 
+/** A district's elevation: its own figure when set, otherwise the range of its places. */
+export function getDistrictAltitude(district: District): string | undefined {
+  return district.altitude ?? getAltitudeRange(getDistrictPlaces(district));
+}
+
 export type DistrictTour = {
   tour: TourDetail;
   image?: { src: string; alt: string };

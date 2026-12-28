@@ -70,6 +70,8 @@ export type District = {
 
   /** Which destination pages belong here: a whole group from REGIONS in lib/destinations.ts, and/or listed ids. */
   places: { regionId?: string; ids?: string[] };
+  /** Hero elevation, e.g. "2,290 m". Leave out to use the lowest and highest of the listed places. */
+  altitude?: string;
 
   why: {
     /** One or two short paragraphs. */

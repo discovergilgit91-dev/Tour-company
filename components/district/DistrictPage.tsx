@@ -13,7 +13,7 @@ import { DISTRICT_ICONS } from "./icons";
 import Reveal from "./Reveal";
 import type { District, DistrictImage } from "@/lib/districts";
 import {
-  getAltitudeRange,
+  getDistrictAltitude,
   getDistrictEvents,
   getDistrictPlaces,
   getDistrictPosts,
@@ -109,7 +109,7 @@ function FramedPhoto({ image, className = "" }: { image: DistrictImage; classNam
 
 export default function DistrictPage({ district }: { district: District }) {
   const places = getDistrictPlaces(district);
-  const altitude = getAltitudeRange(places);
+  const altitude = getDistrictAltitude(district);
   const tours = getDistrictTours(district);
   const events = getDistrictEvents(district);
   const posts = getDistrictPosts(district);
@@ -198,9 +198,11 @@ export default function DistrictPage({ district }: { district: District }) {
                   <ArrowIcon size={14} />
                 </span>
               </LinkButton>
-              <LinkButton href="#spots" variant="outline">
-                See the best spots
-              </LinkButton>
+              {places.length > 0 && (
+                <LinkButton href="#spots" variant="outline">
+                  See the best spots
+                </LinkButton>
+              )}
             </div>
           </div>
 

@@ -188,7 +188,7 @@ const RAW_POSTS: RawPost[] = [
       {
         type: "list",
         items: [
-          "Uninterrupted views of Nanga Parbat's Rupal and Diamir faces",
+          "Uninterrupted views of Nanga Parbat's Rakhiot Face, the north side of the mountain",
           "Alpine meadows surrounded by dense pine forest",
           "A relatively short, accessible trek compared to other 8,000er base camps",
           "Simple mountain huts and camping right beneath the peak",
@@ -225,7 +225,7 @@ const RAW_POSTS: RawPost[] = [
       },
       {
         type: "p",
-        text: "Prefer to camp rather than push on to Base Camp? Our [Nanga Parbat Camping Experience](/tours/nanga-parbat-camping) is a 3-day, 2-night moderate trip for up to 10 people, running from Chilas to Fairy Meadows and on to a high meadow beneath the Rupal Face — no trekking or climbing experience required.",
+        text: "Prefer to camp rather than push on to Base Camp? Our [Nanga Parbat Camping Experience](/tours/nanga-parbat-camping) is a 3-day, 2-night moderate trip for up to 10 people, running from Chilas to Fairy Meadows and on to a high meadow beneath the Rakhiot Face — no trekking or climbing experience required.",
       },
       {
         type: "callout",
@@ -343,7 +343,7 @@ const RAW_POSTS: RawPost[] = [
 
   /* ------------------------------------------------------------------ */
   {
-    slug: "whats-included-on-a-discover-gilgit-trip",
+    slug: "whats-included-on-a-vortex-tours-trip",
     title: "What's included on a Vortex Tours trip",
     excerpt:
       "Guides, drivers, stays, meals, transfers, permits and park fees — plus what to arrange yourself, how our trip levels work, and how reserving a place works.",
