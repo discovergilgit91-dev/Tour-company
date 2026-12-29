@@ -29,7 +29,9 @@ export function tourFaqs(tour: TourDetail): Faq[] {
       answer: `${
         tour.groupPrices
           ? `It depends on how many travel together. Per person: ${tour.groupPrices.map((p) => `US$${p.dollars} for ${groupLabel(p)}`).join(", ")}. Pakistani guests pay ${tour.groupPrices.map((p) => `${formatRupees(p.rupees)} for ${groupLabel(p)}`).join(", ")}.`
-          : `It starts from US${tour.price} per person.`
+          : tour.rupees
+            ? `US${tour.price} per person for foreign guests, or ${formatRupees(tour.rupees)} per person for Pakistani guests.`
+            : `It starts from US${tour.price} per person.`
       } Prices on the site are indicative; your final price is confirmed in writing before you book.`,
     },
     {
@@ -111,13 +113,26 @@ export function tourJsonLd(tour: TourDetail): JsonLdObject {
             },
           ];
         })
-      : {
-          "@type": "Offer",
-          url,
-          priceCurrency: "USD",
-          price: tour.price.replace(/[^\d.]/g, ""),
-          description: "Starting price per person",
-        },
+      : [
+          {
+            "@type": "Offer",
+            url,
+            priceCurrency: "USD",
+            price: tour.price.replace(/[^\d.]/g, ""),
+            description: tour.rupees ? "Price per person" : "Starting price per person",
+          },
+          ...(tour.rupees
+            ? [
+                {
+                  "@type": "Offer",
+                  url,
+                  priceCurrency: "PKR",
+                  price: String(tour.rupees),
+                  description: "Price per person for Pakistani guests",
+                },
+              ]
+            : []),
+        ],
     itinerary: {
       "@type": "ItemList",
       numberOfItems: tour.itinerary.length,

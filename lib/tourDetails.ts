@@ -49,6 +49,8 @@ export type TourDetail = {
   season: string;
   /** Per person, in US dollars, e.g. "$450". */
   price: string;
+  /** Per person in rupees, for Pakistani guests. Tours with `groupPrices` list their rupee prices there instead. */
+  rupees?: number;
   /** Set where the price depends on group size. Ordered from one person, who pays `price`, to the largest group. */
   groupPrices?: GroupPrice[];
   aboutEyebrow: string;
@@ -262,8 +264,9 @@ export const formatRupees = (rupees: number) => `Rs ${rupees.toLocaleString("en-
 /** { min: 2, max: 4 } → "2 to 4 people" */
 export const groupLabel = ({ min, max }: GroupPrice) => (max === 1 ? "1 person" : `${min} to ${max} people`);
 
-/** "$73 to $110 per person, or Rs 20,000 to 30,000 for Pakistani guests", or "Starting from $450 per person". */
+/** "$73 to $110 per person, or Rs 20,000 to 30,000 for Pakistani guests", "$88 per person, or Rs 24,000 for Pakistani guests", or "Starting from $450 per person". */
 export function priceSummary(tour: TourDetail): string {
+  if (tour.rupees) return `${tour.price} per person, or ${formatRupees(tour.rupees)} for Pakistani guests`;
   if (!tour.groupPrices) return `Starting from ${tour.price} per person`;
   const dollars = tour.groupPrices.map((p) => p.dollars);
   const rupees = tour.groupPrices.map((p) => p.rupees);
@@ -277,6 +280,10 @@ export const groupPriceFor = (tour: TourDetail, travellers: number) =>
 /** Dollars per person for this many travellers. Shared by the booking page's estimate and the server's own calculation. */
 export const dollarsPerPerson = (tour: TourDetail, travellers: number): number =>
   groupPriceFor(tour, travellers)?.dollars ?? extractPrice(tour.price);
+
+/** Rupees per person for Pakistani guests, where the tour has a rupee price. */
+export const rupeesPerPerson = (tour: TourDetail, travellers: number): number | undefined =>
+  groupPriceFor(tour, travellers)?.rupees ?? tour.rupees;
 
 export const TOUR_DETAILS: Record<string, TourDetail> = {
   "hunza-spring": {
@@ -540,7 +547,8 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     groupSize: "Max 14 People",
     level: "Easy",
     season: "Year-Round",
-    price: "$360",
+    price: "$88",
+    rupees: 24000,
     aboutEyebrow: "About this journey",
     aboutHeadingLine1: "Eight centuries,",
     aboutHeadingLine2: "one valley",
@@ -942,7 +950,8 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     groupSize: "Max 10 People",
     level: "Easy",
     season: "Summer (Jul – Sep)",
-    price: "$340",
+    price: "$66",
+    rupees: 18000,
     aboutEyebrow: "About this journey",
     aboutHeadingLine1: "The roof of the world,",
     aboutHeadingLine2: "and its last bears",
@@ -1034,7 +1043,8 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     groupSize: "Max 12 People",
     level: "Moderate",
     season: "Autumn (Sep – Oct)",
-    price: "$500",
+    price: "$110",
+    rupees: 30000,
     aboutEyebrow: "About this journey",
     aboutHeadingLine1: "Where sand dunes",
     aboutHeadingLine2: "meet snow peaks",
@@ -1139,7 +1149,8 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     groupSize: "Max 14 People",
     level: "Easy",
     season: "Autumn (Sep – Oct)",
-    price: "$380",
+    price: "$88",
+    rupees: 24000,
     aboutEyebrow: "About this journey",
     aboutHeadingLine1: "Baltistan's best-kept",
     aboutHeadingLine2: "heritage valley",
@@ -1237,7 +1248,8 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     groupSize: "Max 14 People",
     level: "Easy",
     season: "Autumn (Sep – Oct)",
-    price: "$300",
+    price: "$66",
+    rupees: 18000,
     aboutEyebrow: "About this journey",
     aboutHeadingLine1: "Hunza Valley,",
     aboutHeadingLine2: "at its most relaxed",
@@ -1329,7 +1341,8 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     groupSize: "Max 14 People",
     level: "Easy",
     season: "Summer (May – Sep)",
-    price: "$260",
+    price: "$44",
+    rupees: 12000,
     aboutEyebrow: "About this journey",
     aboutHeadingLine1: "The highest border",
     aboutHeadingLine2: "on Earth",
@@ -1416,7 +1429,8 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     groupSize: "Max 12 People",
     level: "Easy",
     season: "Autumn (Oct)",
-    price: "$340",
+    price: "$88",
+    rupees: 24000,
     aboutEyebrow: "About this journey",
     aboutHeadingLine1: "Gilgit-Baltistan's",
     aboutHeadingLine2: "quieter blue valleys",

@@ -39,7 +39,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
       },
     ],
     bestTime: "Late March to early April for blossom, September–October for golden autumn orchards",
-    howToReach: "About 2.5 hours by road from Gilgit, or roughly 10–12 hours from Islamabad along the Karakoram Highway.",
+    howToReach: "About 2.5 hours by road from Gilgit, or 16 to 19 hours of driving from Islamabad along the Karakoram Highway, best split over two days.",
     quote: "Karimabad felt like stepping into a painting — every rooftop had orchards, every corner had a view of Rakaposhi.",
     quoteAuthor: "A traveler from Lahore",
     gallery: [

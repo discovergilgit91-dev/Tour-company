@@ -69,6 +69,324 @@ type RawPost = Omit<BlogPost, "readTime" | "readMinutes" | "wordCount">;
 
 const RAW_POSTS: RawPost[] = [
   {
+    slug: "islamabad-to-hunza",
+    districts: ["hunza", "gilgit"],
+    title: "Islamabad to Hunza: should you fly or go by road?",
+    excerpt:
+      "Flying to Gilgit and driving on is the quickest way, but flights are often cancelled. By road, allow two days. Here are the times, fares and seasonal closures for both.",
+    category: "Planning",
+    publishDate: "2026-12-29",
+    featuredImage: "/Images/tours/juction-point.png",
+    featuredImageSize: { width: 2172, height: 724 },
+    featuredImageAlt: "A mountain road curving above a turquoise river where it meets a grey one, with snowy peaks behind",
+    seoTitle: "Islamabad to Hunza: Flight or Road?",
+    seoDescription:
+      "Fly to Gilgit in about an hour, then drive about 2.5 hours to Hunza. By road from Islamabad, allow two days. Times, fares, Babusar Pass and safety.",
+    keywords: ["Islamabad to Hunza", "Islamabad to Hunza by road", "Islamabad to Gilgit flight", "Babusar Pass open", "Karakoram Highway"],
+    body: [
+      {
+        type: "p",
+        text: "Fly if you are short of time: Islamabad to Gilgit takes about an hour, and [Karimabad](/destinations/karimabad) in Hunza is about two and a half hours further by road. Go by road if your dates are fixed or your budget is small, and allow two days. Flights depend on the weather, so keep a spare day at each end if you fly.",
+      },
+      {
+        type: "callout",
+        title: "Checked on 29 December 2026",
+        text: "Fares, flight schedules and road conditions change quickly. Check them again in the week you travel.",
+      },
+      { type: "h2", text: "How do the two compare?" },
+      {
+        type: "list",
+        items: [
+          "Flight and car: about an hour in the air, then about two and a half hours by road from Gilgit",
+          "Car all the way: about 700 km and [16 to 19 hours of driving](https://gilgitbaltistandiscoveries.com/2026/10/29/karakoram-highway-road-trip-guide/) through Besham, best split over two days",
+          "Bus to Gilgit: [16 to 18 hours](https://sastaticketprice.com/islamabad-to-gilgit-ticket-price/), then the road to Hunza",
+        ],
+      },
+      { type: "h2", text: "How much does each one cost?" },
+      {
+        type: "p",
+        text: "A bus to Gilgit costs about [Rs 3,760 to 4,500 one way](https://sastaticketprice.com/islamabad-to-gilgit-ticket-price/). A flight costs about [Rs 23,000 to 35,000 one way](https://passagetopakistan.pk/hunza-tour-cost-2026/), by one operator's estimate. Our [Hunza trip cost guide](/blog/hunza-trip-cost) adds these to the price of a tour.",
+      },
+      { type: "h2", text: "How reliable are flights to Gilgit?" },
+      {
+        type: "p",
+        text: "Not very, so plan for a cancellation. Planes do not fly when cloud is low, and [cancellations are common in winter and the months either side of summer](https://exploreajk.com/blog/how-to-get-to-skardu-gilgit-flights-roads). Don't book your international flight home for the same day as your flight from Gilgit.",
+      },
+      { type: "h2", text: "Which road should you take?" },
+      { type: "h3", text: "Naran and Babusar Pass, in summer only" },
+      {
+        type: "p",
+        text: "This is the shorter road, and it saves about two to three hours on the way to Gilgit. The pass is 4,173 metres high. It usually opens in late May or June and closes with the first heavy snow. In 2026 it [closed on 11 October](https://gilgitbaltistandiscoveries.com/2026/10/29/karakoram-highway-road-trip-guide/).",
+      },
+      { type: "h3", text: "Besham and the Karakoram Highway, all year" },
+      {
+        type: "p",
+        text: "This road stays open in winter, though snow and landslides can hold you up. Before you choose it, read the safety advice below.",
+      },
+      { type: "h2", text: "Is the road from Islamabad safe?" },
+      {
+        type: "p",
+        text: "Governments warn about part of it. The UK [advises against all travel](https://gov.uk/foreign-travel-advice/pakistan/regional-risks) on the Karakoram Highway between Mansehra and Chilas, through Battagram, Besham and Dasu. The Babusar road joins the highway at Chilas, beyond that stretch. The UK also advises against using the highway at night.",
+      },
+      {
+        type: "p",
+        text: "Going against your government's advice can cancel your travel insurance. If this applies to you, fly to Gilgit, or ask your insurer before you book the road.",
+      },
+      { type: "h2", text: "Where should you stop for the night?" },
+      {
+        type: "p",
+        text: "Many travellers stop at Chilas, or at Naran when the Babusar road is open. Start early, and reach your hotel before dark. From Chilas, Gilgit is about three hours away.",
+      },
+      { type: "h2", text: "Which one suits our tours?" },
+      {
+        type: "p",
+        text: "Our [Blossoms of Hunza](/tours/hunza-spring) tour starts and ends in Gilgit, so either works. It runs in April, when Babusar Pass is normally closed. Not sure what to book? [Send us your dates](/plan-your-trip) and a local planner will help.",
+      },
+    ],
+    related: [
+      {
+        label: "How much does a Hunza trip cost?",
+        href: "/blog/hunza-trip-cost",
+        description: "Tour prices, fares and full totals from Islamabad.",
+      },
+      {
+        label: "Permits, visas and safety for foreigners",
+        href: "/blog/gilgit-baltistan-permits-safety",
+        description: "What you need before you travel, and what governments advise.",
+      },
+      {
+        label: "Hunza Valley travel guide",
+        href: "/destinations/hunza",
+        description: "Forts, lakes, food and how to get there.",
+      },
+    ],
+  },
+
+  {
+    slug: "hunza-or-skardu",
+    districts: ["hunza", "skardu"],
+    title: "Hunza or Skardu: which should you visit first?",
+    excerpt:
+      "Choose Hunza for old forts, villages and an easy first trip. Choose Skardu for lakes, cold deserts and the Deosai Plains. Here is how they differ, and how to see both.",
+    category: "Planning",
+    publishDate: "2026-12-29",
+    featuredImage: "/Images/tours/skardu.png",
+    featuredImageSize: { width: 1594, height: 986 },
+    featuredImageAlt: "Red-roofed cottages and golden poplars reflected in a still lake below a mountainside",
+    seoTitle: "Hunza or Skardu: Which to Visit First?",
+    seoDescription:
+      "Hunza suits a first trip, with forts, villages and spring blossom. Skardu suits lakes, cold deserts and Deosai. Compare seasons, travel and days needed.",
+    keywords: ["Hunza or Skardu", "Hunza vs Skardu", "Skardu or Hunza first trip", "Hunza and Skardu itinerary", "Gilgit to Skardu road"],
+    body: [
+      {
+        type: "p",
+        text: "For a first trip, choose [Hunza](/destinations/hunza): its forts, villages and viewpoints are close together, and it has more to see in spring. Choose [Skardu](/destinations/skardu) if you want lakes, cold deserts and the wide plains of Deosai, and can travel in summer. With eight days or more, you can see both.",
+      },
+      { type: "h2", text: "What is the difference?" },
+      { type: "h3", text: "Hunza" },
+      {
+        type: "list",
+        items: [
+          "Known for: [Baltit Fort](/destinations/baltit-fort) and [Altit Fort](/destinations/altit-fort), [Attabad Lake](/destinations/attabad-lake) and the [Passu Cones](/destinations/passu-cones)",
+          "Best months: late March to April for blossom, and September to October for autumn colour",
+          "Getting there: about two and a half hours by road from Gilgit",
+        ],
+      },
+      { type: "h3", text: "Skardu" },
+      {
+        type: "list",
+        items: [
+          "Known for: the [Katpana cold desert](/destinations/skardu-katpana), [Kachura Lake](/destinations/kachura-lake), [Shigar](/destinations/shigar) and the [Deosai Plains](/destinations/deosai-plains)",
+          "Best months: June to August for lakes and treks, and September to October for golden poplars",
+          "Getting there: fly from Islamabad, or go by road from the Karakoram Highway near Jaglot",
+        ],
+      },
+      { type: "h2", text: "Which is better for you?" },
+      {
+        type: "list",
+        items: [
+          "First visit to the north: Hunza",
+          "Travelling in March or April: Hunza, for the blossom",
+          "Travelling in July or August: Skardu, because the road to Deosai is open",
+          "Forts, old villages and local culture: Hunza",
+          "Lakes, dunes and open plains: Skardu",
+          "Families who want short drives: Hunza",
+          "Only three or four days: whichever one you can reach directly. Don't try both",
+        ],
+      },
+      { type: "h2", text: "Which is easier to reach?" },
+      {
+        type: "p",
+        text: "Skardu has flights from Islamabad that take [about an hour](https://exploreajk.com/blog/how-to-get-to-skardu-gilgit-flights-roads). For Hunza you fly to Gilgit and then drive. Both flights depend on the weather, so keep a spare day. Our guide to [getting from Islamabad to Hunza](/blog/islamabad-to-hunza) compares the flight and the road.",
+      },
+      { type: "h2", text: "Can you visit both in one trip?" },
+      {
+        type: "p",
+        text: "Yes. Gilgit to Skardu is [about four hours on a paved road](https://exploreajk.com/blog/how-to-get-to-skardu-gilgit-flights-roads), so you can join the two through Gilgit. A simple plan for eight days:",
+      },
+      {
+        type: "list",
+        items: [
+          "Day 1: arrive in Gilgit and drive to Karimabad",
+          "Day 2: Baltit Fort, Altit Fort and the old villages",
+          "Day 3: Attabad Lake and Passu",
+          "Day 4: drive back to Gilgit",
+          "Day 5: drive to Skardu",
+          "Day 6: Shigar, or Deosai in summer",
+          "Day 7: Kachura Lake and the Katpana desert",
+          "Day 8: fly home from Skardu, or start the drive back",
+        ],
+      },
+      {
+        type: "p",
+        text: "Add a spare day in case your flight is cancelled.",
+      },
+      { type: "h2", text: "What about winter?" },
+      {
+        type: "p",
+        text: "Both are cold, and many services close. Deosai is shut under snow until about July. In Hunza, Baltit Fort can be visited all year. See [the best time to visit Gilgit-Baltistan](/blog/best-time-to-visit-gilgit-baltistan) for each season.",
+      },
+      {
+        type: "p",
+        text: "Still can't choose? [Tell us your dates](/plan-your-trip) and what you enjoy, and a local planner will suggest a route.",
+      },
+    ],
+    related: [
+      {
+        label: "Blossoms of Hunza tour",
+        href: "/tours/hunza-spring",
+        description: "Five days in Hunza, 8 to 12 April 2027.",
+      },
+      {
+        label: "Skardu Cold Desert Expedition",
+        href: "/tours/skardu-cold-desert",
+        description: "Skardu, the Sarfaranga desert and Shigar.",
+      },
+      {
+        label: "Islamabad to Hunza: fly or go by road?",
+        href: "/blog/islamabad-to-hunza",
+        description: "Times, fares and seasonal closures.",
+      },
+    ],
+  },
+
+  {
+    slug: "gilgit-baltistan-permits-safety",
+    districts: ["gilgit", "hunza", "skardu"],
+    title: "Do foreigners need a permit for Gilgit-Baltistan, and is it safe?",
+    excerpt:
+      "Foreign visitors need a visa, but usually no special permit for Hunza, Skardu or Fairy Meadows. Some border areas and big treks do need one. Here is what to arrange, and what governments advise.",
+    category: "Good to Know",
+    publishDate: "2026-12-29",
+    featuredImage: "/Images/tours/view-over-karimabad.png",
+    featuredImageSize: { width: 1200, height: 896 },
+    featuredImageAlt: "Green Hunza Valley and its river seen through the carved wooden arches of a balcony, with snowy peaks beyond",
+    seoTitle: "Gilgit-Baltistan Permits & Safety for Foreigners",
+    seoDescription:
+      "Foreigners need a Pakistan visa but usually no special permit for Hunza, Skardu or Fairy Meadows. Which areas need one, and what governments advise.",
+    keywords: ["Gilgit-Baltistan permit for foreigners", "Hunza NOC", "Is Hunza safe", "Pakistan tourist visa 2026", "K2 base camp permit"],
+    body: [
+      {
+        type: "p",
+        text: "You need a visa for Pakistan, but [Hunza](/destinations/hunza), [Skardu](/destinations/skardu) and [Fairy Meadows](/destinations/fairy-meadows) are [generally open to foreign visitors without a special permit](https://adventureplanners.net/faq/is-a-no-objection-certificate-noc-required-for-travel-to-gilgit-baltistan). Areas close to a border and some long treks do need one. On safety, read your own government's advice before you book, because it warns about some roads and regions.",
+      },
+      {
+        type: "callout",
+        title: "Checked on 29 December 2026",
+        text: "Visa, permit and safety rules change, sometimes without notice. This is a guide, not official advice. Confirm everything with the official source for your passport.",
+      },
+      { type: "h2", text: "Do you need a visa?" },
+      {
+        type: "p",
+        text: "Most foreign visitors do. Apply on the government's [online visa system](https://visa.nadra.gov.pk). The free visa that 126 nationalities could get before arrival was [suspended on 1 January 2026](https://en.wikipedia.org/wiki/Visa_policy_of_Pakistan), so older travel guides may be wrong. Expect to pay a fee that depends on your nationality.",
+      },
+      {
+        type: "p",
+        text: "Processing takes about 7 to 10 business days by that account, and [up to 20 by another](https://easyvisa.pk/pakistan-new-visa-policy). Apply at least four weeks before you travel, and wait for the visa before you pay for flights.",
+      },
+      { type: "h2", text: "Where do you need a permit?" },
+      {
+        type: "list",
+        items: [
+          "Near the borders: a permit is needed within [10 miles of the Chinese and Afghan borders and 5 miles of the Line of Control](https://travelwithmoazam.com/trekking-permits-noc-pakistan/), away from official crossings",
+          "K2 base camp and the Baltoro Glacier: a trekking permit, and a trekking visa instead of a tourist visa",
+          "High peaks: a climbing permit for any peak above 6,500 metres",
+          "National parks such as Deosai: an entry fee",
+        ],
+      },
+      {
+        type: "p",
+        text: "Sources disagree about some remote valleys, including Chapursan and Shimshal. Ask before you plan a route there. The UK government says a trekking permit [can take up to two months](https://gov.uk/foreign-travel-advice/pakistan/regional-risks), so start early.",
+      },
+      {
+        type: "p",
+        text: "On our guided tours, permits and park entry fees are [included in the price](/blog/whats-included-on-a-vortex-tours-trip). Your visa is not.",
+      },
+      { type: "h2", text: "What should you carry?" },
+      {
+        type: "list",
+        items: [
+          "Your original passport and a printed copy of your visa",
+          "Several photocopies of both, for checkpoints",
+          "Your hotel booking or tour confirmation",
+          "Your travel insurance details",
+        ],
+      },
+      {
+        type: "p",
+        text: "The UK government says all foreign nationals [must register with the local authorities](https://gov.uk/foreign-travel-advice/pakistan/regional-risks) when they visit Gilgit-Baltistan. Ask your hotel or guide how this will be done.",
+      },
+      { type: "h2", text: "Is Gilgit-Baltistan safe?" },
+      {
+        type: "p",
+        text: "No one can promise that, and we are a tour company, so check independent advice too. This is what two governments said when we checked:",
+      },
+      {
+        type: "list",
+        items: [
+          "United Kingdom: [no warning against travel to Gilgit, Hunza or Skardu towns](https://gov.uk/foreign-travel-advice/pakistan/regional-risks), but it advises against all travel on the Karakoram Highway between Mansehra and Chilas",
+          "United States: [Level 3, reconsider travel](https://travel.state.gov/en/international-travel/travel-advisories/pakistan.html) for the whole country. It says do not travel to Khyber Pakhtunkhwa, which the road from Islamabad to Gilgit crosses, or to the Line of Control area",
+        ],
+      },
+      {
+        type: "p",
+        text: "Going against your government's advice can cancel your travel insurance. Our guide to [getting from Islamabad to Hunza](/blog/islamabad-to-hunza) explains which routes avoid the stretch the UK warns about.",
+      },
+      { type: "h2", text: "What are the everyday risks?" },
+      {
+        type: "list",
+        items: [
+          "Mountain roads: landslides and snow can close them. Travel by day and keep a spare day",
+          "Flights: Gilgit and Skardu flights are often cancelled in bad weather",
+          "Altitude: Khunjerab Pass and Deosai are above 4,000 metres. Go up slowly and rest if you feel ill",
+          "Trekking: never walk alone, and stay on known routes",
+        ],
+      },
+      {
+        type: "p",
+        text: "Have a question about your own route? [Ask a local planner](/plan-your-trip) before you book.",
+      },
+    ],
+    related: [
+      {
+        label: "Islamabad to Hunza: fly or go by road?",
+        href: "/blog/islamabad-to-hunza",
+        description: "Times, fares and which road to take.",
+      },
+      {
+        label: "What's included on a Vortex Tours trip",
+        href: "/blog/whats-included-on-a-vortex-tours-trip",
+        description: "Guides, stays, meals, permits and what to arrange yourself.",
+      },
+      {
+        label: "Hunza or Skardu?",
+        href: "/blog/hunza-or-skardu",
+        description: "Which one to visit first, and how to see both.",
+      },
+    ],
+  },
+
+  {
     slug: "hunza-trip-cost",
     districts: ["hunza"],
     title: "How much does a Hunza trip cost in 2027?",
@@ -640,7 +958,7 @@ const RAW_POSTS: RawPost[] = [
       {
         type: "callout",
         title: "Visas and entry requirements",
-        text: "Visa and entry rules depend on your nationality and can change, so we don't list them here. Check the official guidance for your passport before you book flights, and ask your trip planner if you're unsure what to check.",
+        text: "Visa and entry rules depend on your nationality and can change, so check the official guidance for your passport before you book flights. Our guide to [permits, visas and safety](/blog/gilgit-baltistan-permits-safety) explains where to start. Ask your trip planner if you're unsure what to check.",
       },
       { type: "h2", text: "Choosing the right level" },
       {
