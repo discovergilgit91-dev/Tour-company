@@ -198,7 +198,7 @@ export default function BookingPage({
 
             <p className="mt-5 max-w-xl text-[0.8438rem] leading-relaxed text-cream/85 sm:text-base md:text-lg">
               {tour
-                ? `${tour.dateRange} · ${tour.duration} · Starting from ${tour.price} per person.`
+                ? `${tour.dateRange} · ${tour.duration} · Starting from ${tour.price} per person${tour.pricePkr ? `, or ${tour.pricePkr} for Pakistani guests` : ""}.`
                 : "Tell us which trip you're interested in and how many are travelling — a local trip planner will confirm availability and reply within one working day."}
             </p>
           </div>
@@ -565,6 +565,9 @@ export default function BookingPage({
                             </span>
                             <span className="font-semibold text-forest">${total.toLocaleString()}</span>
                           </div>
+                          {tour.pricePkr && (
+                            <p className="mt-2 text-xs text-muted">Pakistani guests pay {tour.pricePkr} each.</p>
+                          )}
                           <div className="mt-3 flex items-baseline justify-between border-t border-forest/8 pt-3">
                             <span className="text-xs uppercase tracking-[0.08em] text-muted">Estimated total</span>
                             <span className="font-serif text-2xl text-forest">

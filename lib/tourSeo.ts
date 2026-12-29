@@ -26,7 +26,7 @@ export function tourFaqs(tour: TourDetail): Faq[] {
   return [
     {
       question: `How much does the ${tour.title} cost?`,
-      answer: `It starts from US${tour.price} per person. Prices on the site are indicative; your final price is confirmed in writing before you book.`,
+      answer: `It starts from US${tour.price} per person${tour.pricePkr ? `, or ${tour.pricePkr} for Pakistani guests` : ""}. Prices on the site are indicative; your final price is confirmed in writing before you book.`,
     },
     {
       question: "How long is the trip, and when does it run?",
@@ -90,13 +90,26 @@ export function tourJsonLd(tour: TourDetail): JsonLdObject {
     ...(image ? { image: [absoluteUrl(image.src)] } : {}),
     ...(range ? { departureTime: isoDay(range.start), arrivalTime: isoDay(range.end) } : {}),
     provider: organizationJsonLd(),
-    offers: {
-      "@type": "Offer",
-      url,
-      priceCurrency: "USD",
-      price: tour.price.replace(/[^\d.]/g, ""),
-      description: "Starting price per person",
-    },
+    offers: [
+      {
+        "@type": "Offer",
+        url,
+        priceCurrency: "USD",
+        price: tour.price.replace(/[^\d.]/g, ""),
+        description: "Starting price per person",
+      },
+      ...(tour.pricePkr
+        ? [
+            {
+              "@type": "Offer",
+              url,
+              priceCurrency: "PKR",
+              price: tour.pricePkr.replace(/[^\d]/g, ""),
+              description: "Starting price per person for Pakistani guests",
+            },
+          ]
+        : []),
+    ],
     itinerary: {
       "@type": "ItemList",
       numberOfItems: tour.itinerary.length,

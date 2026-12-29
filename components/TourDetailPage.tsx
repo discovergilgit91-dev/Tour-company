@@ -199,7 +199,7 @@ function TripOverviewCard({ tour }: { tour: TourDetail }) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
     doc.text(tour.dateRange, marginX, 38);
-    doc.text(`Starting from ${tour.price} / person`, pageWidth - marginX, 38, { align: "right" });
+    doc.text(`Starting from ${tour.price}${tour.pricePkr ? ` (${tour.pricePkr} for Pakistani guests)` : ""} / person`, pageWidth - marginX, 38, { align: "right" });
 
     y = 60;
 
@@ -391,6 +391,15 @@ function TripOverviewCard({ tour }: { tour: TourDetail }) {
             <span className="ml-1 text-xs font-sans font-normal text-muted">/ person</span>
           </span>
         </div>
+        {tour.pricePkr && (
+          <div className="mt-2 flex items-baseline justify-between">
+            <span className="text-xs text-muted">Pakistani guests</span>
+            <span className="font-serif text-lg text-forest">
+              {tour.pricePkr}
+              <span className="ml-1 text-xs font-sans font-normal text-muted">/ person</span>
+            </span>
+          </div>
+        )}
 
         <LinkButton href={`/book?tour=${tour.slug}`} variant="primary" className="group mt-5 w-full gap-2">
           Reserve Your Spot
