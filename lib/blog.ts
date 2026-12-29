@@ -143,12 +143,18 @@ const RAW_POSTS: RawPost[] = [
       { type: "h2", text: "Do solo travellers pay more?" },
       {
         type: "p",
-        text: "No. The price is per person, and it stays the same if you come alone.",
+        text: "No. Rs 30,000 or US$110 is the price for one person, even if you come alone.",
+      },
+      { type: "h2", text: "Is there a group discount?" },
+      {
+        type: "p",
+        text: "Yes. Groups pay less per person, and a group can have up to 12 people. [Tell us how many you are](/book?tour=hunza-spring) and we will send your group's price.",
       },
       { type: "h2", text: "How can I spend less?" },
       {
         type: "list",
         items: [
+          "Come as a group and ask for the group price",
           "Take the bus one way or both ways. It is the biggest saving",
           "Travel outside the busiest weeks. Blossom season and summer fill up first",
           "Book early, so you can choose cheaper seats",

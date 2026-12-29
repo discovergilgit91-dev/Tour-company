@@ -400,6 +400,7 @@ function TripOverviewCard({ tour }: { tour: TourDetail }) {
             </span>
           </div>
         )}
+        {tour.groupPriceNote && <p className="mt-2 text-xs leading-relaxed text-muted">{tour.groupPriceNote}</p>}
 
         <LinkButton href={`/book?tour=${tour.slug}`} variant="primary" className="group mt-5 w-full gap-2">
           Reserve Your Spot

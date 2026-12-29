@@ -26,7 +26,7 @@ export function tourFaqs(tour: TourDetail): Faq[] {
   return [
     {
       question: `How much does the ${tour.title} cost?`,
-      answer: `It starts from US${tour.price} per person${tour.pricePkr ? `, or ${tour.pricePkr} for Pakistani guests` : ""}. Prices on the site are indicative; your final price is confirmed in writing before you book.`,
+      answer: `It starts from US${tour.price} per person${tour.pricePkr ? `, or ${tour.pricePkr} for Pakistani guests` : ""}.${tour.groupPriceNote ? ` ${tour.groupPriceNote}` : ""} Prices on the site are indicative; your final price is confirmed in writing before you book.`,
     },
     {
       question: "How long is the trip, and when does it run?",

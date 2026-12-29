@@ -568,6 +568,7 @@ export default function BookingPage({
                           {tour.pricePkr && (
                             <p className="mt-2 text-xs text-muted">Pakistani guests pay {tour.pricePkr} each.</p>
                           )}
+                          {tour.groupPriceNote && <p className="mt-1 text-xs text-muted">{tour.groupPriceNote}</p>}
                           <div className="mt-3 flex items-baseline justify-between border-t border-forest/8 pt-3">
                             <span className="text-xs uppercase tracking-[0.08em] text-muted">Estimated total</span>
                             <span className="font-serif text-2xl text-forest">
