@@ -2,13 +2,12 @@
 
 import { after } from "next/server";
 import { headers } from "next/headers";
-import { extractPrice } from "@/lib/bookingFacts";
 import { formatDay } from "@/lib/admin/format";
 import { notifyTeam, type Notification } from "@/lib/notifyEmail";
 import { clientIp, createRateLimiter } from "@/lib/rateLimit";
 import { SUBMISSION_FAILED_MESSAGE } from "@/lib/submissionMessages";
 import { createServiceClient } from "@/lib/supabase/service";
-import { getAllTourSlugs, getTourDetail } from "@/lib/tourDetails";
+import { dollarsPerPerson, getAllTourSlugs, getTourDetail } from "@/lib/tourDetails";
 
 /**
  * The public forms: Book, Plan Your Trip and Build Your Own Trip. No account
@@ -155,7 +154,7 @@ export async function submitBooking(input: BookingInput): Promise<SubmissionResu
   if (await tooManyRequests()) return { ok: false, error: RATE_LIMIT_ERROR };
 
   const message = clip(input.message, 2000);
-  const pricePerTraveller = tour ? extractPrice(tour.price) : 0;
+  const pricePerTraveller = tour ? dollarsPerPerson(tour, travellers) : 0;
   const totalPrice = pricePerTraveller * travellers;
 
   return save(

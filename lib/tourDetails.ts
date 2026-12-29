@@ -1,3 +1,4 @@
+import { extractPrice } from "./bookingFacts";
 import type { StatIconId } from "@/components/tours/statIcons";
 import type { MotifShape } from "@/components/tours/motifs";
 import type { MenuRegionId } from "@/lib/destinationMenu";
@@ -19,6 +20,9 @@ export type TourTheme = {
   statIconText: string;
   statIconHoverBg: string;
 };
+
+/** Price per person when `min` to `max` people travel together: rupees for Pakistani guests, dollars for foreign guests. */
+export type GroupPrice = { min: number; max: number; rupees: number; dollars: number };
 
 export type TourDetail = {
   slug: string;
@@ -45,8 +49,8 @@ export type TourDetail = {
   season: string;
   /** Per person, in US dollars, e.g. "$450". */
   price: string;
-  /** Per person for Pakistani guests, in rupees, where the tour has its own local price. */
-  pricePkr?: string;
+  /** Set where the price depends on group size. Ordered from one person, who pays `price`, to the largest group. */
+  groupPrices?: GroupPrice[];
   aboutEyebrow: string;
   aboutHeadingLine1: string;
   aboutHeadingLine2: string;
@@ -252,6 +256,28 @@ const THEME_BLOSSOM_ROSE: TourTheme = {
   statIconHoverBg: "group-hover:bg-green",
 };
 
+/** 30000 → "Rs 30,000" */
+export const formatRupees = (rupees: number) => `Rs ${rupees.toLocaleString("en-US")}`;
+
+/** { min: 2, max: 4 } → "2 to 4 people" */
+export const groupLabel = ({ min, max }: GroupPrice) => (max === 1 ? "1 person" : `${min} to ${max} people`);
+
+/** "$73 to $110 per person, or Rs 20,000 to 30,000 for Pakistani guests", or "Starting from $450 per person". */
+export function priceSummary(tour: TourDetail): string {
+  if (!tour.groupPrices) return `Starting from ${tour.price} per person`;
+  const dollars = tour.groupPrices.map((p) => p.dollars);
+  const rupees = tour.groupPrices.map((p) => p.rupees);
+  return `$${Math.min(...dollars)} to $${Math.max(...dollars)} per person, or ${formatRupees(Math.min(...rupees))} to ${Math.max(...rupees).toLocaleString("en-US")} for Pakistani guests`;
+}
+
+/** The group price that applies when this many people travel together, if the tour has group prices. */
+export const groupPriceFor = (tour: TourDetail, travellers: number) =>
+  tour.groupPrices?.find((p) => travellers >= p.min && travellers <= p.max);
+
+/** Dollars per person for this many travellers. Shared by the booking page's estimate and the server's own calculation. */
+export const dollarsPerPerson = (tour: TourDetail, travellers: number): number =>
+  groupPriceFor(tour, travellers)?.dollars ?? extractPrice(tour.price);
+
 export const TOUR_DETAILS: Record<string, TourDetail> = {
   "hunza-spring": {
     slug: "hunza-spring",
@@ -270,7 +296,12 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     level: "Moderate Active",
     season: "Spring (April)",
     price: "$110",
-    pricePkr: "Rs 30,000",
+    groupPrices: [
+      { min: 1, max: 1, rupees: 30000, dollars: 110 },
+      { min: 2, max: 4, rupees: 25000, dollars: 92 },
+      { min: 5, max: 8, rupees: 22000, dollars: 81 },
+      { min: 9, max: 12, rupees: 20000, dollars: 73 },
+    ],
     aboutEyebrow: "About this journey",
     aboutHeadingLine1: "Hunza in its",
     aboutHeadingLine2: "most beautiful season",

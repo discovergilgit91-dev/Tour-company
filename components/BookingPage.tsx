@@ -19,10 +19,9 @@ import { PeaksMotif, MOTIF_COMPONENTS } from "./tours/motifs";
 import { useRevealOnScroll } from "./DestinationCard";
 import HoneypotField, { readHoneypot } from "./HoneypotField";
 import { submitBooking } from "@/app/actions/submissions";
-import { extractPrice } from "@/lib/bookingFacts";
 import { SUBMISSION_FAILED_MESSAGE } from "@/lib/submissionMessages";
 import type { TourDetail } from "@/lib/tourDetails";
-import { TOUR_HERO_IMAGES, GENERIC_BOOKING_HERO_IMAGE } from "@/lib/tourDetails";
+import { TOUR_HERO_IMAGES, GENERIC_BOOKING_HERO_IMAGE, dollarsPerPerson, formatRupees, groupPriceFor, priceSummary } from "@/lib/tourDetails";
 import { CANCELLATION_POLICY, INCLUDED, NOT_INCLUDED } from "@/lib/bookingFacts";
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, OFFICE_ADDRESS } from "@/lib/site";
 
@@ -125,8 +124,9 @@ export default function BookingPage({
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const maxTravelers = tour ? extractMaxTravelers(tour.groupSize) : 10;
-  const pricePerPerson = tour ? extractPrice(tour.price) : 0;
+  const pricePerPerson = tour ? dollarsPerPerson(tour, travelers) : 0;
   const total = pricePerPerson * travelers;
+  const groupPrice = tour && groupPriceFor(tour, travelers);
 
   const AccentMotif = tour ? MOTIF_COMPONENTS[tour.theme.motif] : null;
   const heroImage = tour ? TOUR_HERO_IMAGES[tour.slug] : GENERIC_BOOKING_HERO_IMAGE;
@@ -198,7 +198,7 @@ export default function BookingPage({
 
             <p className="mt-5 max-w-xl text-[0.8438rem] leading-relaxed text-cream/85 sm:text-base md:text-lg">
               {tour
-                ? `${tour.dateRange} · ${tour.duration} · Starting from ${tour.price} per person${tour.pricePkr ? `, or ${tour.pricePkr} for Pakistani guests` : ""}.`
+                ? `${tour.dateRange} · ${tour.duration} · ${priceSummary(tour)}.`
                 : "Tell us which trip you're interested in and how many are travelling — a local trip planner will confirm availability and reply within one working day."}
             </p>
           </div>
@@ -561,12 +561,14 @@ export default function BookingPage({
                         <div className="mt-5 border-t border-forest/8 pt-4">
                           <div className="flex items-center justify-between text-sm text-muted">
                             <span>
-                              {tour.price} &times; {travelers} {travelers === 1 ? "traveller" : "travellers"}
+                              ${pricePerPerson.toLocaleString()} &times; {travelers} {travelers === 1 ? "traveller" : "travellers"}
                             </span>
                             <span className="font-semibold text-forest">${total.toLocaleString()}</span>
                           </div>
-                          {tour.pricePkr && (
-                            <p className="mt-2 text-xs text-muted">Pakistani guests pay {tour.pricePkr} each.</p>
+                          {groupPrice && (
+                            <p className="mt-2 text-xs text-muted">
+                              Pakistani guests: {formatRupees(groupPrice.rupees)} each, {formatRupees(groupPrice.rupees * travelers)} in total.
+                            </p>
                           )}
                           <div className="mt-3 flex items-baseline justify-between border-t border-forest/8 pt-3">
                             <span className="text-xs uppercase tracking-[0.08em] text-muted">Estimated total</span>

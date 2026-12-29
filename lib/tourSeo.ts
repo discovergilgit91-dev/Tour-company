@@ -2,7 +2,7 @@ import { CANCELLATION_POLICY, INCLUDED, NOT_INCLUDED } from "./bookingFacts";
 import type { Crumb, JsonLdObject } from "./seo";
 import { organizationJsonLd } from "./seo";
 import { absoluteUrl } from "./site";
-import { TOUR_HERO_IMAGES, type TourDetail } from "./tourDetails";
+import { TOUR_HERO_IMAGES, formatRupees, groupLabel, type TourDetail } from "./tourDetails";
 import { parseDateRange } from "./tripDates";
 
 /** SEO for tour pages, all filled from the tour's own data. */
@@ -26,7 +26,11 @@ export function tourFaqs(tour: TourDetail): Faq[] {
   return [
     {
       question: `How much does the ${tour.title} cost?`,
-      answer: `It starts from US${tour.price} per person${tour.pricePkr ? `, or ${tour.pricePkr} for Pakistani guests` : ""}. Prices on the site are indicative; your final price is confirmed in writing before you book.`,
+      answer: `${
+        tour.groupPrices
+          ? `It depends on how many travel together. Per person: ${tour.groupPrices.map((p) => `US$${p.dollars} for ${groupLabel(p)}`).join(", ")}. Pakistani guests pay ${tour.groupPrices.map((p) => `${formatRupees(p.rupees)} for ${groupLabel(p)}`).join(", ")}.`
+          : `It starts from US${tour.price} per person.`
+      } Prices on the site are indicative; your final price is confirmed in writing before you book.`,
     },
     {
       question: "How long is the trip, and when does it run?",
@@ -90,26 +94,30 @@ export function tourJsonLd(tour: TourDetail): JsonLdObject {
     ...(image ? { image: [absoluteUrl(image.src)] } : {}),
     ...(range ? { departureTime: isoDay(range.start), arrivalTime: isoDay(range.end) } : {}),
     provider: organizationJsonLd(),
-    offers: [
-      {
-        "@type": "Offer",
-        url,
-        priceCurrency: "USD",
-        price: tour.price.replace(/[^\d.]/g, ""),
-        description: "Starting price per person",
-      },
-      ...(tour.pricePkr
-        ? [
+    offers: tour.groupPrices
+      ? tour.groupPrices.flatMap((p) => {
+          const group = {
+            "@type": "Offer",
+            url,
+            eligibleQuantity: { "@type": "QuantitativeValue", minValue: p.min, maxValue: p.max, unitText: "people" },
+          };
+          return [
+            { ...group, priceCurrency: "USD", price: String(p.dollars), description: `Price per person, ${groupLabel(p)}` },
             {
-              "@type": "Offer",
-              url,
+              ...group,
               priceCurrency: "PKR",
-              price: tour.pricePkr.replace(/[^\d]/g, ""),
-              description: "Starting price per person for Pakistani guests",
+              price: String(p.rupees),
+              description: `Price per person for Pakistani guests, ${groupLabel(p)}`,
             },
-          ]
-        : []),
-    ],
+          ];
+        })
+      : {
+          "@type": "Offer",
+          url,
+          priceCurrency: "USD",
+          price: tour.price.replace(/[^\d.]/g, ""),
+          description: "Starting price per person",
+        },
     itinerary: {
       "@type": "ItemList",
       numberOfItems: tour.itinerary.length,
