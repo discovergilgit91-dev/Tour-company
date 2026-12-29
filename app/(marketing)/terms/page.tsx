@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { pageMetadata } from "@/lib/seo";
+import { COMPANY_REGISTRATION } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
@@ -24,7 +25,8 @@ export default function TermsPage() {
           body: (
             <p>
               Vortex Tours (&ldquo;we&rdquo;, &ldquo;us&rdquo;) is a guided-travel company based in Gilgit,
-              Gilgit-Baltistan, Pakistan. This website lets you explore destinations, tours and events, and send us trip
+              Gilgit-Baltistan, Pakistan. It is operated by {COMPANY_REGISTRATION.legalName}, registered with the Securities
+              and Exchange Commission of Pakistan (SECP) under company number {COMPANY_REGISTRATION.number}. This website lets you explore destinations, tours and events, and send us trip
               requests, reservation requests and custom-trip requests. By using the site you agree to these terms.
             </p>
           ),

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { BLOG_POSTS, type BlogPost } from "@/lib/blog";
 import type { SiteEvent } from "@/lib/events";
-import { 
+import {
+  COMPANY_REGISTRATION,
   CONTACT_PHONE_HREF,
   SITE_ALTERNATE_NAMES,
   SITE_LOGO_PATH,
@@ -9,7 +10,7 @@ import {
   SITE_URL,
   SOCIAL_URLS,
   absoluteUrl,
- } from "@/lib/site";
+} from "@/lib/site";
 
 /* ------------------------------------------------------------------ *
  * Metadata
@@ -190,6 +191,13 @@ export function homeJsonLd(description: string): JsonLdObject[] {
     {
       "@context": "https://schema.org",
       ...organizationJsonLd(),
+      legalName: COMPANY_REGISTRATION.legalName,
+      identifier: {
+        "@type": "PropertyValue",
+        propertyID: "SECP CUIN",
+        name: "SECP company registration number",
+        value: COMPANY_REGISTRATION.number,
+      },
       description,
       image: absoluteUrl(DEFAULT_SHARE_IMAGE.url),
       telephone: CONTACT_PHONE_HREF.replace("tel:", ""),

@@ -9,7 +9,7 @@ import {
 } from "./ui/icons";
 import { BLOG_POSTS } from "@/lib/blog";
 import { NAV_LINKS, navHref } from "@/lib/nav";
-import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, SOCIAL_URLS, WHATSAPP_URL } from "@/lib/site";
+import { COMPANY_REGISTRATION, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, SOCIAL_URLS, WHATSAPP_URL } from "@/lib/site";
 
 type FooterLinkItem = { href: string; label: string };
 
@@ -385,6 +385,17 @@ export default function Footer() {
               </p>
             </div>
           </div>
+          <p className="mt-3 text-center text-[0.6875rem] leading-relaxed text-cream/60">
+            Operated by {COMPANY_REGISTRATION.legalName}.{" "}
+            <a
+              href={COMPANY_REGISTRATION.verifyUrl}
+              target="_blank"
+              rel="noopener"
+              className="underline underline-offset-2 transition-colors hover:text-cream"
+            >
+              SECP company registration no. {COMPANY_REGISTRATION.number}
+            </a>
+          </p>
         </div>
       </div>
     </footer>
