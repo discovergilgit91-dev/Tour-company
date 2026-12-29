@@ -48,6 +48,8 @@ export type TourDetail = {
   aboutHeadingLine1: string;
   aboutHeadingLine2: string;
   aboutText: string;
+  /** A blog guide worth reading before booking, linked under the "about" text. */
+  guideLink?: { label: string; href: string };
   statsEyebrow: string;
   statsHeading: string;
   statsDescription: string;
@@ -258,20 +260,19 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     heroAccentLine: "Where Petals Meet Peaks",
     heroDescription:
       "Walk beneath pink almond and cherry blossoms as they bloom against snow-capped peaks — five unforgettable days through Hunza Valley's most beautiful season.",
-    dateRange: "25 May – 29 May, 2027",
-    // Hunza usually blossoms mid-March to April, so late May looks wrong. Remove once the dates are settled.
-    datesToConfirm: true,
+    dateRange: "08 Apr – 12 Apr, 2027",
     duration: "5 Days / 4 Nights",
-    route: "Gilgit → Karimabad",
+    route: "Gilgit → Karimabad → Passu",
     groupSize: "Max 12 People",
     level: "Moderate Active",
-    season: "Spring (April – May)",
+    season: "Spring (April)",
     price: "$450",
     aboutEyebrow: "About this journey",
     aboutHeadingLine1: "Hunza in its",
     aboutHeadingLine2: "most beautiful season",
     aboutText:
-      "For two or three weeks each spring, the terraced orchards of Hunza Valley turn white and pink beneath the snow line of Rakaposhi and Ultar Sar. This five-day journey times every stop to that brief, extraordinary window — walking trails, forts, and family orchards at the exact moment the valley is in full bloom.",
+      "For two or three weeks each spring, the terraced orchards of Hunza Valley turn white and pink beneath the snow line of Rakaposhi and Ultar Sar. This five-day journey times every stop to that brief, extraordinary window — walking trails, forts, and family orchards at the time of year the orchards are usually in flower.",
+    guideLink: { label: "When does each Hunza village bloom? Read the blossom guide", href: "/blog/hunza-blossom-season" },
     statsEyebrow: "Why spring in Hunza",
     statsHeading: "A short season, timed perfectly",
     statsDescription:
@@ -317,10 +318,10 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       },
       {
         day: "Day 2",
-        title: "Baltit Fort & the Old Karimabad Blossom Walk",
-        tag: "Karimabad",
+        title: "Baltit Fort, Altit Fort & the Old Orchards",
+        tag: "Karimabad & Altit",
         description:
-          "A morning tour through 700-year-old Baltit Fort, followed by an afternoon on foot through Old Karimabad's terraced orchards, heavy with cherry and apricot blossom.",
+          "A morning tour through 700-year-old Baltit Fort and a walk through Old Karimabad's terraced orchards. In the afternoon, explore Altit, Hunza's oldest fort, and share tea with a local family in their orchard.",
       },
       {
         day: "Day 3",
@@ -331,10 +332,10 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       },
       {
         day: "Day 4",
-        title: "Altit Fort & the Riverside Orchards",
-        tag: "Altit",
+        title: "Gulmit & Passu, Where the Blossom Comes Later",
+        tag: "Upper Hunza",
         description:
-          "Explore Hunza's oldest fort, then wander the riverside orchard trails and share tea with a local family whose blossoms have bloomed for four generations.",
+          "Drive north past Attabad Lake to Gulmit and Passu, higher villages where the orchards usually flower after Karimabad's. Walk among the trees below the Passu Cones, then return to Karimabad for the night.",
       },
       {
         day: "Day 5",

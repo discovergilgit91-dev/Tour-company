@@ -13,7 +13,7 @@ const TOURS = [
     location: "HUNZA VALLEY",
     title: "Blossoms of Hunza",
     subtitle: "Spring Tour",
-    date: "25 May – 29 May, 2027",
+    date: "08 Apr – 12 Apr, 2027",
     image: "/Images/tours/hunza-blossom.png",
   },
   {

@@ -4,6 +4,7 @@ import SectionHeader from "./ui/SectionHeader";
 import PhotoGallery from "./PhotoGallery";
 import jsPDF from "jspdf";
 import Image from "next/image";
+import Link from "next/link";
 import { LinkButton } from "./ui/Button";
 import { ArrowIcon, ChevronDownIcon, ClockIcon, PinIcon, UsersIcon, GaugeIcon, DownloadIcon } from "./ui/icons";
 import { useRevealOnScroll } from "./DestinationCard";
@@ -444,6 +445,16 @@ export default function TourDetailPage({ tour, faqs }: { tour: TourDetail; faqs:
                   <span className="text-green">{tour.aboutHeadingLine2}</span>
                 </h2>
                 <p className="mt-5 max-w-2xl text-[0.9375rem] leading-relaxed text-muted sm:text-base">{tour.aboutText}</p>
+                {tour.guideLink && (
+                  <p className="mt-4 text-[0.9375rem] sm:text-base">
+                    <Link
+                      href={tour.guideLink.href}
+                      className="font-semibold text-green underline underline-offset-4 hover:text-green-dark"
+                    >
+                      {tour.guideLink.label}
+                    </Link>
+                  </p>
+                )}
               </Reveal>
 
               {/* Stats */}
