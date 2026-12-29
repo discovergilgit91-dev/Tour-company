@@ -21,7 +21,7 @@ import HoneypotField, { readHoneypot } from "./HoneypotField";
 import { submitBooking } from "@/app/actions/submissions";
 import { SUBMISSION_FAILED_MESSAGE } from "@/lib/submissionMessages";
 import type { TourDetail } from "@/lib/tourDetails";
-import { TOUR_HERO_IMAGES, GENERIC_BOOKING_HERO_IMAGE, dollarsPerPerson, formatRupees, groupPriceFor, priceSummary } from "@/lib/tourDetails";
+import { TOUR_HERO_IMAGES, GENERIC_BOOKING_HERO_IMAGE, dollarsPerPerson, formatRupees, priceSummary, rupeesPerPerson } from "@/lib/tourDetails";
 import { CANCELLATION_POLICY, INCLUDED, NOT_INCLUDED } from "@/lib/bookingFacts";
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, OFFICE_ADDRESS } from "@/lib/site";
 
@@ -126,7 +126,7 @@ export default function BookingPage({
   const maxTravelers = tour ? extractMaxTravelers(tour.groupSize) : 10;
   const pricePerPerson = tour ? dollarsPerPerson(tour, travelers) : 0;
   const total = pricePerPerson * travelers;
-  const groupPrice = tour && groupPriceFor(tour, travelers);
+  const rupeesEach = tour ? rupeesPerPerson(tour, travelers) : undefined;
 
   const AccentMotif = tour ? MOTIF_COMPONENTS[tour.theme.motif] : null;
   const heroImage = tour ? TOUR_HERO_IMAGES[tour.slug] : GENERIC_BOOKING_HERO_IMAGE;
@@ -565,9 +565,9 @@ export default function BookingPage({
                             </span>
                             <span className="font-semibold text-forest">${total.toLocaleString()}</span>
                           </div>
-                          {groupPrice && (
+                          {rupeesEach !== undefined && (
                             <p className="mt-2 text-xs text-muted">
-                              Pakistani guests: {formatRupees(groupPrice.rupees)} each, {formatRupees(groupPrice.rupees * travelers)} in total.
+                              Pakistani guests: {formatRupees(rupeesEach)} each, {formatRupees(rupeesEach * travelers)} in total.
                             </p>
                           )}
                           <div className="mt-3 flex items-baseline justify-between border-t border-forest/8 pt-3">

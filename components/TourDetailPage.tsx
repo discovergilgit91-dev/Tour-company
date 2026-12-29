@@ -413,12 +413,22 @@ function TripOverviewCard({ tour }: { tour: TourDetail }) {
             </tbody>
           </table>
         ) : (
-          <div className="mt-5 flex items-baseline justify-between border-t border-forest/8 pt-4">
-            <span className="text-xs text-muted">Starting from</span>
-            <span className="font-serif text-2xl text-forest">
-              {tour.price}
-              <span className="ml-1 text-xs font-sans font-normal text-muted">/ person</span>
-            </span>
+          <div className="mt-5 border-t border-forest/8 pt-4">
+            <div className="flex items-baseline justify-between">
+              <span className="text-xs text-muted">{tour.rupees ? "Price" : "Starting from"}</span>
+              <span className="font-serif text-2xl text-forest">
+                {tour.price}
+                <span className="ml-1 text-xs font-sans font-normal text-muted">/ person</span>
+              </span>
+            </div>
+            {tour.rupees && (
+              <div className="mt-1.5 flex items-baseline justify-between text-xs text-muted">
+                <span>Pakistani guests</span>
+                <span>
+                  <span className="text-[0.8125rem] font-semibold text-forest">{formatRupees(tour.rupees)}</span> / person
+                </span>
+              </div>
+            )}
           </div>
         )}
 
