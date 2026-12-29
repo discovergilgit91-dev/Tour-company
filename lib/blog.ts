@@ -73,7 +73,7 @@ const RAW_POSTS: RawPost[] = [
     districts: ["hunza"],
     title: "How much does a Hunza trip cost in 2027?",
     excerpt:
-      "Our five-day Hunza tour costs Rs 30,000 for Pakistani guests and US$110 for foreign guests. Here is what that covers, and what getting to Gilgit adds.",
+      "Our five-day Hunza tour costs Rs 20,000 to 30,000 per person for Pakistani guests and US$73 to 110 for foreign guests, depending on group size. Here is what that covers, and what getting to Gilgit adds.",
     category: "Planning",
     publishDate: "2026-12-29",
     featuredImage: "/Images/tours/hunza-valley.png",
@@ -81,17 +81,35 @@ const RAW_POSTS: RawPost[] = [
     featuredImageAlt: "Snow-covered peaks above golden poplars and red autumn orchards in Hunza Valley",
     seoTitle: "Hunza Trip Cost 2027: 5-Day Tour Price",
     seoDescription:
-      "A five-day Hunza tour from Gilgit costs Rs 30,000 for Pakistani guests or US$110 for foreigners, with hotel, car, food and guide. See what travel to Gilgit adds.",
+      "A five-day Hunza tour from Gilgit costs Rs 20,000 to 30,000 for Pakistani guests or US$73 to 110 for foreigners, with hotel, car, food and guide.",
     keywords: ["Hunza trip cost 2027", "Hunza tour price", "Hunza tour package 5 days", "Islamabad to Gilgit fare", "Hunza budget"],
     body: [
       {
         type: "p",
-        text: "Our five-day [Blossoms of Hunza](/tours/hunza-spring) tour costs Rs 30,000 per person for Pakistani guests and US$110 per person for foreign guests. Hotel, car, food and a local guide are included. The tour starts and ends in Gilgit, so add your travel to Gilgit and back.",
+        text: "Our five-day [Blossoms of Hunza](/tours/hunza-spring) tour costs Rs 30,000 for one Pakistani guest or US$110 for one foreign guest. In a group, each person pays less: from Rs 20,000 or US$73. Hotel, car, food and a local guide are included. The tour starts and ends in Gilgit, so add your travel to Gilgit and back.",
       },
       {
         type: "callout",
         title: "Prices checked on 29 December 2026",
         text: "Bus and air fares change often, so check them again before you book. We confirm your final tour price in writing before you book.",
+      },
+      { type: "h2", text: "How much does a group pay?" },
+      {
+        type: "p",
+        text: "The more people travel together, the less each person pays:",
+      },
+      {
+        type: "list",
+        items: [
+          "1 person: Rs 30,000 or US$110",
+          "2 to 4 people: Rs 25,000 or US$92 each",
+          "5 to 8 people: Rs 22,000 or US$81 each",
+          "9 to 12 people: Rs 20,000 or US$73 each",
+        ],
+      },
+      {
+        type: "p",
+        text: "Rupee prices are for Pakistani guests and dollar prices are for foreign guests. The largest group is 12 people. [Reserve your places](/book?tour=hunza-spring).",
       },
       { type: "h2", text: "What does the tour price include?" },
       {
@@ -129,7 +147,7 @@ const RAW_POSTS: RawPost[] = [
       { type: "h2", text: "What is the total from Islamabad?" },
       {
         type: "p",
-        text: "These totals add the tour price and a return ticket for one person, using the bus fares and the higher air fares above. Dollar amounts use about Rs 276 to the dollar, the [interbank rate on 11 December 2026](https://mettisglobal.news/PKR-extends-gains-against-USD-settles-at-27626-65601).",
+        text: "These totals add the tour price and a return ticket for one person travelling alone, using the bus fares and the higher air fares above. Dollar amounts use about Rs 276 to the dollar, the [interbank rate on 11 December 2026](https://mettisglobal.news/PKR-extends-gains-against-USD-settles-at-27626-65601).",
       },
       {
         type: "list",
@@ -143,18 +161,13 @@ const RAW_POSTS: RawPost[] = [
       { type: "h2", text: "Do solo travellers pay more?" },
       {
         type: "p",
-        text: "No. Rs 30,000 or US$110 is the price for one person, even if you come alone.",
-      },
-      { type: "h2", text: "Is there a group discount?" },
-      {
-        type: "p",
-        text: "Yes. Groups pay less per person, and a group can have up to 12 people. [Tell us how many you are](/book?tour=hunza-spring) and we will send your group's price.",
+        text: "Yes, compared with a group. You can come alone, and one person pays Rs 30,000 or US$110.",
       },
       { type: "h2", text: "How can I spend less?" },
       {
         type: "list",
         items: [
-          "Come as a group and ask for the group price",
+          "Come as a group. Five Pakistani friends pay Rs 22,000 each instead of Rs 30,000, and five foreign friends pay US$81 each instead of US$110",
           "Take the bus one way or both ways. It is the biggest saving",
           "Travel outside the busiest weeks. Blossom season and summer fill up first",
           "Book early, so you can choose cheaper seats",
@@ -169,7 +182,7 @@ const RAW_POSTS: RawPost[] = [
       {
         label: "Blossoms of Hunza tour",
         href: "/tours/hunza-spring",
-        description: "Five days, 8 to 12 April 2027, from Rs 30,000 or US$110.",
+        description: "Five days, 8 to 12 April 2027, Rs 20,000 to 30,000 or US$73 to 110.",
       },
       {
         label: "Hunza blossom season 2027",

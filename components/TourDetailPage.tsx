@@ -14,7 +14,7 @@ import CompleteExperience from "./CompleteExperience";
 import TestimonialSection from "./TestimonialSection";
 import type { TourDetail } from "@/lib/tourDetails";
 import type { Faq } from "@/lib/tourSeo";
-import { TOUR_HERO_IMAGES } from "@/lib/tourDetails";
+import { TOUR_HERO_IMAGES, formatRupees, groupLabel, priceSummary } from "@/lib/tourDetails";
 
 function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const { ref, visible } = useRevealOnScroll<HTMLDivElement>();
@@ -199,7 +199,7 @@ function TripOverviewCard({ tour }: { tour: TourDetail }) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(10);
     doc.text(tour.dateRange, marginX, 38);
-    doc.text(`Starting from ${tour.price}${tour.pricePkr ? ` (${tour.pricePkr} for Pakistani guests)` : ""} / person`, pageWidth - marginX, 38, { align: "right" });
+    doc.text(priceSummary(tour), pageWidth - marginX, 38, { align: "right" });
 
     y = 60;
 
@@ -384,23 +384,43 @@ function TripOverviewCard({ tour }: { tour: TourDetail }) {
           ))}
         </dl>
 
-        <div className="mt-5 flex items-baseline justify-between border-t border-forest/8 pt-4">
-          <span className="text-xs text-muted">Starting from</span>
-          <span className="font-serif text-2xl text-forest">
-            {tour.price}
-            <span className="ml-1 text-xs font-sans font-normal text-muted">/ person</span>
-          </span>
-        </div>
-        {tour.pricePkr && (
-          <div className="mt-2 flex items-baseline justify-between">
-            <span className="text-xs text-muted">Pakistani guests</span>
-            <span className="font-serif text-lg text-forest">
-              {tour.pricePkr}
+        {tour.groupPrices ? (
+          <table className="mt-5 w-full border-t border-forest/8 text-xs">
+            <caption className="sr-only">Price per person</caption>
+            <thead>
+              <tr className="text-muted">
+                <th scope="col" className="pb-1.5 pt-4 text-left font-normal">
+                  Price per person
+                </th>
+                <th scope="col" className="pb-1.5 pt-4 text-right font-normal">
+                  Foreign
+                </th>
+                <th scope="col" className="pb-1.5 pt-4 text-right font-normal">
+                  Pakistani
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {tour.groupPrices.map((p) => (
+                <tr key={p.min}>
+                  <th scope="row" className="py-1.5 text-left font-normal text-muted">
+                    {groupLabel(p)}
+                  </th>
+                  <td className="py-1.5 text-right text-[0.8125rem] font-semibold text-forest">${p.dollars}</td>
+                  <td className="py-1.5 text-right text-[0.8125rem] font-semibold text-forest">{formatRupees(p.rupees)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <div className="mt-5 flex items-baseline justify-between border-t border-forest/8 pt-4">
+            <span className="text-xs text-muted">Starting from</span>
+            <span className="font-serif text-2xl text-forest">
+              {tour.price}
               <span className="ml-1 text-xs font-sans font-normal text-muted">/ person</span>
             </span>
           </div>
         )}
-        {tour.groupPriceNote && <p className="mt-2 text-xs leading-relaxed text-muted">{tour.groupPriceNote}</p>}
 
         <LinkButton href={`/book?tour=${tour.slug}`} variant="primary" className="group mt-5 w-full gap-2">
           Reserve Your Spot
