@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { BLOG_POSTS, type BlogPost } from "@/lib/blog";
 import type { SiteEvent } from "@/lib/events";
-import { 
+import {
+  COMPANY_REGISTRATION,
   CONTACT_PHONE_HREF,
+  OFFICE_STREET,
   SITE_ALTERNATE_NAMES,
   SITE_LOGO_PATH,
   SITE_NAME,
   SITE_URL,
   SOCIAL_URLS,
   absoluteUrl,
- } from "@/lib/site";
+} from "@/lib/site";
 
 /* ------------------------------------------------------------------ *
  * Metadata
@@ -190,12 +192,19 @@ export function homeJsonLd(description: string): JsonLdObject[] {
     {
       "@context": "https://schema.org",
       ...organizationJsonLd(),
+      legalName: COMPANY_REGISTRATION.legalName,
+      identifier: {
+        "@type": "PropertyValue",
+        propertyID: "SECP CUIN",
+        name: "SECP company registration number",
+        value: COMPANY_REGISTRATION.number,
+      },
       description,
       image: absoluteUrl(DEFAULT_SHARE_IMAGE.url),
       telephone: CONTACT_PHONE_HREF.replace("tel:", ""),
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Jutial Road",
+        streetAddress: OFFICE_STREET,
         addressLocality: "Gilgit",
         addressRegion: "Gilgit-Baltistan",
         addressCountry: "PK",

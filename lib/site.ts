@@ -18,9 +18,25 @@ export const SITE_ALTERNATE_NAMES = ["VortexTours", "Vortex Tour"];
 /** Publisher logo for structured data (the same artwork the header uses). */
 export const SITE_LOGO_PATH = "/Images/brand/vortextours-lockup-dark.png";
 
+/**
+ * The registered company behind the brand: its registration with the Securities
+ * and Exchange Commission of Pakistan (SECP). This is a company registration,
+ * not a tourism licence — don't describe it as one.
+ */
+export const COMPANY_REGISTRATION = {
+  legalName: "VORTEXTOUR.PK (PRIVATE) LIMITED",
+  /** SECP Corporate Unique Identification Number (CUIN). */
+  number: "0368159",
+  verifyUrl: "https://leap.secp.gov.pk/#/verify-company-info/0368159",
+} as const;
+
 /** Company phone: as shown on the page, and as a tel: link. */
 export const CONTACT_PHONE_DISPLAY = "0342 5166403";
 export const CONTACT_PHONE_HREF = "tel:+923425166403";
+
+/** The company's office: the street part for structured data, and the full line shown on pages. */
+export const OFFICE_STREET = "Office No. 110, Nadir Chowk, Jutial";
+export const OFFICE_ADDRESS = `${OFFICE_STREET}, Gilgit, Gilgit-Baltistan`;
 
 /** Opens a WhatsApp chat with the company phone number. */
 export const WHATSAPP_URL = "https://wa.me/923425166403";
@@ -28,6 +44,7 @@ export const WHATSAPP_URL = "https://wa.me/923425166403";
 /** The company's social profiles — the one place these URLs live. */
 export const SOCIAL_URLS = {
   instagram: "https://www.instagram.com/vortex_tours_company/",
+  facebook: "https://www.facebook.com/61596992375196/",
   tiktok: "https://www.tiktok.com/@vortextours",
   youtube: "https://www.youtube.com/@vortex_tours",
 } as const;

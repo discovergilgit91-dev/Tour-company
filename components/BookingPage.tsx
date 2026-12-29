@@ -24,7 +24,7 @@ import { SUBMISSION_FAILED_MESSAGE } from "@/lib/submissionMessages";
 import type { TourDetail } from "@/lib/tourDetails";
 import { TOUR_HERO_IMAGES, GENERIC_BOOKING_HERO_IMAGE } from "@/lib/tourDetails";
 import { CANCELLATION_POLICY, INCLUDED, NOT_INCLUDED } from "@/lib/bookingFacts";
-import { CONTACT_PHONE_DISPLAY } from "@/lib/site";
+import { CONTACT_PHONE_DISPLAY, OFFICE_ADDRESS } from "@/lib/site";
 
 function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   const { ref, visible } = useRevealOnScroll<HTMLDivElement>();
@@ -76,7 +76,7 @@ const BOOKING_FAQS = [
 const CONTACT_DETAILS = [
   { label: "Email", value: "hello@discovergilgit.com", Icon: MailIcon },
   { label: "Phone", value: CONTACT_PHONE_DISPLAY, Icon: PhoneIcon },
-  { label: "Office", value: "Jutial Road, Gilgit, Gilgit-Baltistan", Icon: PinIcon },
+  { label: "Office", value: OFFICE_ADDRESS, Icon: PinIcon },
 ];
 
 const TRUST_POINTS = [

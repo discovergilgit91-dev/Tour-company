@@ -13,9 +13,12 @@ import JsonLd from "./JsonLd";
 import { LinkButton } from "./ui/Button";
 import { ArrowIcon, CalendarIcon, ClockIcon, CompassIcon } from "./ui/icons";
 
-const INLINE_LINK = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+const INLINE_LINK = /\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g;
 
-/** Turns [label](/path) markup in body text into real internal links; everything else stays plain text. */
+const INLINE_LINK_CLASS =
+  "font-medium text-green underline decoration-green/30 underline-offset-[0.1875rem] transition-colors duration-300 hover:text-green-dark hover:decoration-green-dark/60";
+
+/** Turns [label](/path) and [label](https://…) markup in body text into real links; everything else stays plain text. */
 function renderInline(text: string): ReactNode[] {
   const nodes: ReactNode[] = [];
   let last = 0;
@@ -23,13 +26,15 @@ function renderInline(text: string): ReactNode[] {
     const start = match.index ?? 0;
     if (start > last) nodes.push(text.slice(last, start));
     nodes.push(
-      <Link
-        key={start}
-        href={match[2]}
-        className="font-medium text-green underline decoration-green/30 underline-offset-[0.1875rem] transition-colors duration-300 hover:text-green-dark hover:decoration-green-dark/60"
-      >
-        {match[1]}
-      </Link>
+      match[2].startsWith("/") ? (
+        <Link key={start} href={match[2]} className={INLINE_LINK_CLASS}>
+          {match[1]}
+        </Link>
+      ) : (
+        <a key={start} href={match[2]} target="_blank" rel="noopener" className={INLINE_LINK_CLASS}>
+          {match[1]}
+        </a>
+      )
     );
     last = start + match[0].length;
   }

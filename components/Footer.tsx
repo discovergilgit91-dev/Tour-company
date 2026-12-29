@@ -9,7 +9,7 @@ import {
 } from "./ui/icons";
 import { BLOG_POSTS } from "@/lib/blog";
 import { NAV_LINKS, navHref } from "@/lib/nav";
-import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, SOCIAL_URLS, WHATSAPP_URL } from "@/lib/site";
+import { COMPANY_REGISTRATION, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, OFFICE_ADDRESS, SOCIAL_URLS, WHATSAPP_URL } from "@/lib/site";
 
 type FooterLinkItem = { href: string; label: string };
 
@@ -28,16 +28,11 @@ const CONTACT_DETAILS = [
   },
   {
     label: "Office",
-    value: "Jutial Road, Gilgit, Gilgit-Baltistan",
+    value: OFFICE_ADDRESS,
     href: undefined,
     Icon: PinIcon,
   },
 ];
-
-// Instagram, TikTok and YouTube come from SOCIAL_URLS in lib/site.ts. Paste a
-// full profile URL here to show the Facebook icon; while it is empty the icon
-// is left out, because an icon that goes nowhere is worse than none.
-const FACEBOOK_URL = "";
 
 function InstagramIcon() {
   return (
@@ -150,9 +145,9 @@ const SOCIAL_LINKS: {
   Icon: () => React.JSX.Element;
 }[] = [
   { href: SOCIAL_URLS.instagram, label: "Vortex Tours on Instagram", Icon: InstagramIcon },
+  { href: SOCIAL_URLS.facebook, label: "Vortex Tours on Facebook", Icon: FacebookIcon },
   { href: SOCIAL_URLS.tiktok, label: "Vortex Tours on TikTok", Icon: TikTokIcon },
   { href: SOCIAL_URLS.youtube, label: "Vortex Tours on YouTube", Icon: YouTubeIcon },
-  { href: FACEBOOK_URL, label: "Facebook", Icon: FacebookIcon },
   // wa.me opens a WhatsApp chat with the same number shown under Contact.
   { href: WHATSAPP_URL, label: "WhatsApp", Icon: WhatsAppIcon },
 ].filter((link) => link.href);
@@ -385,6 +380,17 @@ export default function Footer() {
               </p>
             </div>
           </div>
+          <p className="mt-3 text-center text-[0.6875rem] leading-relaxed text-cream/60">
+            Operated by {COMPANY_REGISTRATION.legalName}.{" "}
+            <a
+              href={COMPANY_REGISTRATION.verifyUrl}
+              target="_blank"
+              rel="noopener"
+              className="underline underline-offset-2 transition-colors hover:text-cream"
+            >
+              SECP company registration no. {COMPANY_REGISTRATION.number}
+            </a>
+          </p>
         </div>
       </div>
     </footer>
