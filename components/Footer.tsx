@@ -9,15 +9,15 @@ import {
 } from "./ui/icons";
 import { BLOG_POSTS } from "@/lib/blog";
 import { NAV_LINKS, navHref } from "@/lib/nav";
-import { COMPANY_REGISTRATION, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, OFFICE_ADDRESS, SOCIAL_URLS, WHATSAPP_URL } from "@/lib/site";
+import { COMPANY_REGISTRATION, CONTACT_EMAIL, CONTACT_EMAIL_HREF, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, OFFICE_ADDRESS, SOCIAL_URLS, WHATSAPP_URL } from "@/lib/site";
 
 type FooterLinkItem = { href: string; label: string };
 
 const CONTACT_DETAILS = [
   {
     label: "Email",
-    value: "hello@discovergilgit.com",
-    href: "mailto:hello@discovergilgit.com",
+    value: CONTACT_EMAIL,
+    href: CONTACT_EMAIL_HREF,
     Icon: MailIcon,
   },
   {
