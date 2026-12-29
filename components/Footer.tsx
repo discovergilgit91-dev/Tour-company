@@ -34,11 +34,6 @@ const CONTACT_DETAILS = [
   },
 ];
 
-// Instagram, TikTok and YouTube come from SOCIAL_URLS in lib/site.ts. Paste a
-// full profile URL here to show the Facebook icon; while it is empty the icon
-// is left out, because an icon that goes nowhere is worse than none.
-const FACEBOOK_URL = "";
-
 function InstagramIcon() {
   return (
     <svg
@@ -150,9 +145,9 @@ const SOCIAL_LINKS: {
   Icon: () => React.JSX.Element;
 }[] = [
   { href: SOCIAL_URLS.instagram, label: "Vortex Tours on Instagram", Icon: InstagramIcon },
+  { href: SOCIAL_URLS.facebook, label: "Vortex Tours on Facebook", Icon: FacebookIcon },
   { href: SOCIAL_URLS.tiktok, label: "Vortex Tours on TikTok", Icon: TikTokIcon },
   { href: SOCIAL_URLS.youtube, label: "Vortex Tours on YouTube", Icon: YouTubeIcon },
-  { href: FACEBOOK_URL, label: "Facebook", Icon: FacebookIcon },
   // wa.me opens a WhatsApp chat with the same number shown under Contact.
   { href: WHATSAPP_URL, label: "WhatsApp", Icon: WhatsAppIcon },
 ].filter((link) => link.href);

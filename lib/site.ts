@@ -44,6 +44,7 @@ export const WHATSAPP_URL = "https://wa.me/923425166403";
 /** The company's social profiles — the one place these URLs live. */
 export const SOCIAL_URLS = {
   instagram: "https://www.instagram.com/vortex_tours_company/",
+  facebook: "https://www.facebook.com/61596992375196/",
   tiktok: "https://www.tiktok.com/@vortextours",
   youtube: "https://www.youtube.com/@vortex_tours",
 } as const;
