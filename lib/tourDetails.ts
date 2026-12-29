@@ -262,7 +262,7 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       "Walk beneath pink almond and cherry blossoms as they bloom against snow-capped peaks — five unforgettable days through Hunza Valley's most beautiful season.",
     dateRange: "08 Apr – 12 Apr, 2027",
     duration: "5 Days / 4 Nights",
-    route: "Gilgit → Karimabad",
+    route: "Gilgit → Karimabad → Passu",
     groupSize: "Max 12 People",
     level: "Moderate Active",
     season: "Spring (April)",
@@ -318,10 +318,10 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       },
       {
         day: "Day 2",
-        title: "Baltit Fort & the Old Karimabad Blossom Walk",
-        tag: "Karimabad",
+        title: "Baltit Fort, Altit Fort & the Old Orchards",
+        tag: "Karimabad & Altit",
         description:
-          "A morning tour through 700-year-old Baltit Fort, followed by an afternoon on foot through Old Karimabad's terraced orchards, heavy with cherry and apricot blossom.",
+          "A morning tour through 700-year-old Baltit Fort and a walk through Old Karimabad's terraced orchards. In the afternoon, explore Altit, Hunza's oldest fort, and share tea with a local family in their orchard.",
       },
       {
         day: "Day 3",
@@ -332,10 +332,10 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       },
       {
         day: "Day 4",
-        title: "Altit Fort & the Riverside Orchards",
-        tag: "Altit",
+        title: "Gulmit & Passu, Where the Blossom Comes Later",
+        tag: "Upper Hunza",
         description:
-          "Explore Hunza's oldest fort, then wander the riverside orchard trails and share tea with a local family whose blossoms have bloomed for four generations.",
+          "Drive north past Attabad Lake to Gulmit and Passu, higher villages where the orchards usually flower after Karimabad's. Walk among the trees below the Passu Cones, then return to Karimabad for the night.",
       },
       {
         day: "Day 5",
