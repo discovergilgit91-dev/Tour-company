@@ -43,7 +43,10 @@ export type TourDetail = {
   groupSize: string;
   level: string;
   season: string;
+  /** Per person, in US dollars, e.g. "$450". */
   price: string;
+  /** Per person for Pakistani guests, in rupees, where the tour has its own local price. */
+  pricePkr?: string;
   aboutEyebrow: string;
   aboutHeadingLine1: string;
   aboutHeadingLine2: string;
@@ -266,7 +269,8 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     groupSize: "Max 12 People",
     level: "Moderate Active",
     season: "Spring (April)",
-    price: "$450",
+    price: "$110",
+    pricePkr: "Rs 30,000",
     aboutEyebrow: "About this journey",
     aboutHeadingLine1: "Hunza in its",
     aboutHeadingLine2: "most beautiful season",

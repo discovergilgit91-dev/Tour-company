@@ -68,6 +68,117 @@ export type BlogPost = {
 type RawPost = Omit<BlogPost, "readTime" | "readMinutes" | "wordCount">;
 
 const RAW_POSTS: RawPost[] = [
+  {
+    slug: "hunza-trip-cost",
+    districts: ["hunza"],
+    title: "How much does a Hunza trip cost in 2027?",
+    excerpt:
+      "Our five-day Hunza tour costs Rs 30,000 for Pakistani guests and US$110 for foreign guests. Here is what that covers, and what getting to Gilgit adds.",
+    category: "Planning",
+    publishDate: "2026-12-29",
+    featuredImage: "/Images/tours/hunza-valley.png",
+    featuredImageSize: { width: 1672, height: 941 },
+    featuredImageAlt: "Snow-covered peaks above golden poplars and red autumn orchards in Hunza Valley",
+    seoTitle: "Hunza Trip Cost 2027: 5-Day Tour Price",
+    seoDescription:
+      "A five-day Hunza tour from Gilgit costs Rs 30,000 for Pakistani guests or US$110 for foreigners, with hotel, car, food and guide. See what travel to Gilgit adds.",
+    keywords: ["Hunza trip cost 2027", "Hunza tour price", "Hunza tour package 5 days", "Islamabad to Gilgit fare", "Hunza budget"],
+    body: [
+      {
+        type: "p",
+        text: "Our five-day [Blossoms of Hunza](/tours/hunza-spring) tour costs Rs 30,000 per person for Pakistani guests and US$110 per person for foreign guests. Hotel, car, food and a local guide are included. The tour starts and ends in Gilgit, so add your travel to Gilgit and back.",
+      },
+      {
+        type: "callout",
+        title: "Prices checked on 29 December 2026",
+        text: "Bus and air fares change often, so check them again before you book. We confirm your final tour price in writing before you book.",
+      },
+      { type: "h2", text: "What does the tour price include?" },
+      {
+        type: "list",
+        items: [
+          "Four nights in a hotel",
+          "Car and driver for the whole trip, with transfers in Gilgit",
+          "Meals listed in the itinerary",
+          "A local guide",
+          "Permits and park entry fees",
+        ],
+      },
+      { type: "h2", text: "What is not included?" },
+      {
+        type: "list",
+        items: [
+          "Your travel to Gilgit and back",
+          "International flights",
+          "Travel insurance",
+          "Shopping and other personal expenses",
+        ],
+      },
+      { type: "h2", text: "How much does it cost to reach Gilgit from Islamabad?" },
+      {
+        type: "list",
+        items: [
+          "By bus: about Rs 3,760 to 4,500 one way, and 16 to 18 hours on the road, on [one fare list](https://sastaticketprice.com/islamabad-to-gilgit-ticket-price/)",
+          "By air: about Rs 23,000 to 35,000 one way, as [one tour operator estimates](https://passagetopakistan.pk/hunza-tour-cost-2026/). [Another travel guide](https://itsalexabroad.com/how-to-visit-hunza-and-gilgit/) puts a return ticket lower, at €100 to 150. The flight takes about an hour",
+        ],
+      },
+      {
+        type: "p",
+        text: "Flights to Gilgit depend on the weather. Keep a spare day at each end, and some money for an extra hotel night.",
+      },
+      { type: "h2", text: "What is the total from Islamabad?" },
+      {
+        type: "p",
+        text: "These totals add the tour price and a return ticket for one person, using the bus fares and the higher air fares above. Dollar amounts use about Rs 276 to the dollar, the [interbank rate on 11 December 2026](https://mettisglobal.news/PKR-extends-gains-against-USD-settles-at-27626-65601).",
+      },
+      {
+        type: "list",
+        items: [
+          "Pakistani guest, by bus: about Rs 37,500 to 39,000",
+          "Pakistani guest, by air: about Rs 76,000 to 100,000",
+          "Foreign guest, by bus: about US$137 to 143",
+          "Foreign guest, by air: about US$277 to 364",
+        ],
+      },
+      { type: "h2", text: "Do solo travellers pay more?" },
+      {
+        type: "p",
+        text: "No. The price is per person, and it stays the same if you come alone.",
+      },
+      { type: "h2", text: "How can I spend less?" },
+      {
+        type: "list",
+        items: [
+          "Take the bus one way or both ways. It is the biggest saving",
+          "Travel outside the busiest weeks. Blossom season and summer fill up first",
+          "Book early, so you can choose cheaper seats",
+        ],
+      },
+      {
+        type: "p",
+        text: "Want a different route or more days? [Send us your plans](/plan-your-trip) and a local planner will reply with a price.",
+      },
+    ],
+    related: [
+      {
+        label: "Blossoms of Hunza tour",
+        href: "/tours/hunza-spring",
+        description: "Five days, 8 to 12 April 2027, from Rs 30,000 or US$110.",
+      },
+      {
+        label: "Hunza blossom season 2027",
+        href: "/blog/hunza-blossom-season",
+        description: "Which villages flower first, and how to choose your dates.",
+      },
+      {
+        label: "Hunza Valley travel guide",
+        href: "/destinations/hunza",
+        description: "Forts, lakes, food and how to get there.",
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
   /* ------------------------------------------------------------------ */
   {
     slug: "hunza-blossom-season",
