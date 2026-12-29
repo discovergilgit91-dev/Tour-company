@@ -9,7 +9,7 @@ import {
 } from "./ui/icons";
 import { BLOG_POSTS } from "@/lib/blog";
 import { NAV_LINKS, navHref } from "@/lib/nav";
-import { COMPANY_REGISTRATION, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, SOCIAL_URLS, WHATSAPP_URL } from "@/lib/site";
+import { COMPANY_REGISTRATION, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, OFFICE_ADDRESS, SOCIAL_URLS, WHATSAPP_URL } from "@/lib/site";
 
 type FooterLinkItem = { href: string; label: string };
 
@@ -28,7 +28,7 @@ const CONTACT_DETAILS = [
   },
   {
     label: "Office",
-    value: "Jutial Road, Gilgit, Gilgit-Baltistan",
+    value: OFFICE_ADDRESS,
     href: undefined,
     Icon: PinIcon,
   },

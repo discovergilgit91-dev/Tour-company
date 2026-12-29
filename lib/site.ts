@@ -34,6 +34,10 @@ export const COMPANY_REGISTRATION = {
 export const CONTACT_PHONE_DISPLAY = "0342 5166403";
 export const CONTACT_PHONE_HREF = "tel:+923425166403";
 
+/** The company's office: the street part for structured data, and the full line shown on pages. */
+export const OFFICE_STREET = "Office No. 110, Nadir Chowk, Jutial";
+export const OFFICE_ADDRESS = `${OFFICE_STREET}, Gilgit, Gilgit-Baltistan`;
+
 /** Opens a WhatsApp chat with the company phone number. */
 export const WHATSAPP_URL = "https://wa.me/923425166403";
 

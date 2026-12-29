@@ -4,6 +4,7 @@ import type { SiteEvent } from "@/lib/events";
 import {
   COMPANY_REGISTRATION,
   CONTACT_PHONE_HREF,
+  OFFICE_STREET,
   SITE_ALTERNATE_NAMES,
   SITE_LOGO_PATH,
   SITE_NAME,
@@ -203,7 +204,7 @@ export function homeJsonLd(description: string): JsonLdObject[] {
       telephone: CONTACT_PHONE_HREF.replace("tel:", ""),
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Jutial Road",
+        streetAddress: OFFICE_STREET,
         addressLocality: "Gilgit",
         addressRegion: "Gilgit-Baltistan",
         addressCountry: "PK",
