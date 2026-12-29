@@ -36,9 +36,9 @@ const DURATION_BUCKETS = [
 ];
 
 const PRICE_BUCKETS = [
-  { label: "Under $100", test: (p: number) => p < 100 },
-  { label: "$100 – $400", test: (p: number) => p >= 100 && p <= 400 },
-  { label: "$400+", test: (p: number) => p > 400 },
+  { label: "Under $70", test: (p: number) => p < 70 },
+  { label: "$70 – $100", test: (p: number) => p >= 70 && p <= 100 },
+  { label: "Over $100", test: (p: number) => p > 100 },
 ];
 
 function FilterGroup({
