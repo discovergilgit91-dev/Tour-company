@@ -48,6 +48,8 @@ export type TourDetail = {
   aboutHeadingLine1: string;
   aboutHeadingLine2: string;
   aboutText: string;
+  /** A blog guide worth reading before booking, linked under the "about" text. */
+  guideLink?: { label: string; href: string };
   statsEyebrow: string;
   statsHeading: string;
   statsDescription: string;
@@ -258,20 +260,19 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     heroAccentLine: "Where Petals Meet Peaks",
     heroDescription:
       "Walk beneath pink almond and cherry blossoms as they bloom against snow-capped peaks — five unforgettable days through Hunza Valley's most beautiful season.",
-    dateRange: "25 May – 29 May, 2027",
-    // Hunza usually blossoms mid-March to April, so late May looks wrong. Remove once the dates are settled.
-    datesToConfirm: true,
+    dateRange: "08 Apr – 12 Apr, 2027",
     duration: "5 Days / 4 Nights",
     route: "Gilgit → Karimabad",
     groupSize: "Max 12 People",
     level: "Moderate Active",
-    season: "Spring (April – May)",
+    season: "Spring (April)",
     price: "$450",
     aboutEyebrow: "About this journey",
     aboutHeadingLine1: "Hunza in its",
     aboutHeadingLine2: "most beautiful season",
     aboutText:
-      "For two or three weeks each spring, the terraced orchards of Hunza Valley turn white and pink beneath the snow line of Rakaposhi and Ultar Sar. This five-day journey times every stop to that brief, extraordinary window — walking trails, forts, and family orchards at the exact moment the valley is in full bloom.",
+      "For two or three weeks each spring, the terraced orchards of Hunza Valley turn white and pink beneath the snow line of Rakaposhi and Ultar Sar. This five-day journey times every stop to that brief, extraordinary window — walking trails, forts, and family orchards at the time of year the orchards are usually in flower.",
+    guideLink: { label: "When does each Hunza village bloom? Read the blossom guide", href: "/blog/hunza-blossom-season" },
     statsEyebrow: "Why spring in Hunza",
     statsHeading: "A short season, timed perfectly",
     statsDescription:

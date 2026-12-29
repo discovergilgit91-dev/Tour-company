@@ -147,6 +147,10 @@ const RAW_POSTS: RawPost[] = [
           "May: the blossom is usually over, so come for green orchards instead",
         ],
       },
+      {
+        type: "p",
+        text: "Prefer to join a group? Our [Blossoms of Hunza](/tours/hunza-spring) tour runs from 8 to 12 April 2027: five days based around Karimabad, with Baltit Fort, Altit Fort and sunrise at Duikar.",
+      },
       { type: "h2", text: "What is the weather like?" },
       {
         type: "p",
@@ -158,6 +162,11 @@ const RAW_POSTS: RawPost[] = [
       },
     ],
     related: [
+      {
+        label: "Blossoms of Hunza tour",
+        href: "/tours/hunza-spring",
+        description: "Five days around Karimabad and Altit, 8 to 12 April 2027.",
+      },
       {
         label: "Plan your trip",
         href: "/plan-your-trip",

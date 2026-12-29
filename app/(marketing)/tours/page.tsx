@@ -22,7 +22,7 @@ const TOURS: Tour[] = [
     region: "Hunza Valley",
     category: "Cultural",
     duration: 5,
-    dateRange: "25 May – 29 May, 2027",
+    dateRange: "08 Apr – 12 Apr, 2027",
     price: 450,
     image: "/Images/tours/hunza-blossom.png",
     href: "/tours/hunza-spring",
