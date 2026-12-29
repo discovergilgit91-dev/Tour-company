@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { CONTACT_EMAIL, CONTACT_EMAIL_HREF } from "@/lib/site";
 
 export type LegalSection = { heading: string; body: ReactNode };
 
@@ -68,8 +69,8 @@ export default function LegalPage({
 
           <p className="mt-14 border-t border-forest/10 pt-6 text-sm text-muted">
             Questions? Write to{" "}
-            <a href="mailto:hello@discovergilgit.com" className="font-semibold text-green hover:text-green-dark">
-              hello@discovergilgit.com
+            <a href={CONTACT_EMAIL_HREF} className="font-semibold text-green hover:text-green-dark">
+              {CONTACT_EMAIL}
             </a>
             . Back to{" "}
             <Link href="/" className="font-semibold text-green hover:text-green-dark">

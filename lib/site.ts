@@ -30,6 +30,10 @@ export const COMPANY_REGISTRATION = {
   verifyUrl: "https://leap.secp.gov.pk/#/verify-company-info/0368159",
 } as const;
 
+/** The public contact email, shown on every page. Change it here once info@vortextours.pk works. */
+export const CONTACT_EMAIL = "discovergilgit91@gmail.com";
+export const CONTACT_EMAIL_HREF = `mailto:${CONTACT_EMAIL}`;
+
 /** Company phone: as shown on the page, and as a tel: link. */
 export const CONTACT_PHONE_DISPLAY = "0342 5166403";
 export const CONTACT_PHONE_HREF = "tel:+923425166403";

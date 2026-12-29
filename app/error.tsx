@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { CONTACT_EMAIL, CONTACT_EMAIL_HREF } from "@/lib/site";
 
 // Last-resort boundary for an unexpected error while rendering a page, so a
 // visitor sees a friendly message and a way forward instead of a blank screen.
@@ -13,8 +14,8 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
         <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight text-cream">Something went wrong</h1>
         <p className="mt-3 text-sm leading-relaxed text-cream/75">
           We hit an unexpected problem loading this page. Please try again — if it keeps happening, email us at{" "}
-          <a href="mailto:hello@discovergilgit.com" className="font-semibold text-gold hover:text-gold/80">
-            hello@discovergilgit.com
+          <a href={CONTACT_EMAIL_HREF} className="font-semibold text-gold hover:text-gold/80">
+            {CONTACT_EMAIL}
           </a>
           .
         </p>

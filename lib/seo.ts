@@ -3,6 +3,7 @@ import { BLOG_POSTS, type BlogPost } from "@/lib/blog";
 import type { SiteEvent } from "@/lib/events";
 import {
   COMPANY_REGISTRATION,
+  CONTACT_EMAIL,
   CONTACT_PHONE_HREF,
   OFFICE_STREET,
   SITE_ALTERNATE_NAMES,
@@ -185,7 +186,7 @@ export function organizationJsonLd({ withLogo = true }: { withLogo?: boolean } =
 
 /**
  * The homepage's full company record plus the site itself. Only details shown
- * on the site belong here. The contact email is left out until its domain works.
+ * on the site belong here.
  */
 export function homeJsonLd(description: string): JsonLdObject[] {
   return [
@@ -201,6 +202,7 @@ export function homeJsonLd(description: string): JsonLdObject[] {
       },
       description,
       image: absoluteUrl(DEFAULT_SHARE_IMAGE.url),
+      email: CONTACT_EMAIL,
       telephone: CONTACT_PHONE_HREF.replace("tel:", ""),
       address: {
         "@type": "PostalAddress",

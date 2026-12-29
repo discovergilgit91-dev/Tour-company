@@ -9,7 +9,7 @@ import { submitTripRequest } from "@/app/actions/submissions";
 import { clearTripSearch, readTripSearch } from "@/lib/tripSearch";
 import { SUBMISSION_FAILED_MESSAGE } from "@/lib/submissionMessages";
 import { DESTINATIONS, GROUP_SIZES, DURATIONS } from "@/lib/tripPlanningOptions";
-import { CONTACT_PHONE_DISPLAY, OFFICE_ADDRESS } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, OFFICE_ADDRESS } from "@/lib/site";
 import {
   ArrowIcon,
   CheckIcon,
@@ -215,7 +215,7 @@ const TRUST_POINTS = [
 ];
 
 const CONTACT_DETAILS = [
-  { label: "Email", value: "hello@discovergilgit.com", Icon: MailIcon },
+  { label: "Email", value: CONTACT_EMAIL, Icon: MailIcon },
   { label: "Phone", value: CONTACT_PHONE_DISPLAY, Icon: PhoneIcon },
   { label: "Office", value: OFFICE_ADDRESS, Icon: PinIcon },
 ];
