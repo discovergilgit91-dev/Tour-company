@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // AVIF photos are smaller than WebP; browsers without AVIF still get WebP.
+  images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     // Pages that moved or were joined with another page.
     const moved = [
