@@ -2,7 +2,6 @@
 
 import SectionHeader from "./ui/SectionHeader";
 import PhotoGallery from "./PhotoGallery";
-import jsPDF from "jspdf";
 import Image from "next/image";
 import Link from "next/link";
 import { LinkButton } from "./ui/Button";
@@ -159,7 +158,9 @@ const PDF_COLORS = {
 function TripOverviewCard({ tour }: { tour: TourDetail }) {
   const Motif = MOTIF_COMPONENTS[tour.theme.motif];
 
-  function handleDownloadItinerary() {
+  async function handleDownloadItinerary() {
+    // Loaded on click: the PDF library is large and most visitors never use it.
+    const { default: jsPDF } = await import("jspdf");
     const doc = new jsPDF({ unit: "mm", format: "a4" });
     const pageWidth = 210;
     const pageHeight = 297;
