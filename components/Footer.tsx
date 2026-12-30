@@ -231,7 +231,7 @@ function FooterColumn({
 }
 
 export default function Footer() {
-  // Same helper the header uses: section links ("#reviews") become "/#reviews"
+  // Same helper the header uses: section links ("#partners") become "/#partners"
   // so they work from any page, real page links ("/lands") pass through.
   const exploreLinks: FooterLinkItem[] = NAV_LINKS.map((link) => ({
     ...link,

@@ -6,11 +6,13 @@ import FeaturedDestinations from "@/components/destination";
 import AboutStory from "@/components/AboutStory";
 import UpcomingTours from "@/components/UpcomingTours";
 import FeaturedEvent from "@/components/FeaturedEvent";
-import TravelerReviewsSection, { DEFAULT_REVIEWS } from "@/components/TravelerReviewsSection";
 import PartnerSection from "@/components/PartnerSection";
 import ClosingCTA from "@/components/ClosingCTA";
 import JsonLd from "@/components/JsonLd";
+import { DISTRICTS } from "@/lib/districts";
 import { homeJsonLd, pageMetadata } from "@/lib/seo";
+import { TEAM } from "@/lib/site";
+import { getAllTourSlugs } from "@/lib/tourDetails";
 
 type Tour = {
   id: number;
@@ -51,7 +53,13 @@ export default async function Home() {
       <Hero />
       <WhyChooseUs />
       <FeaturedDestinations />
-      <AboutStory />
+      <AboutStory
+        stats={[
+          { value: TEAM.guides, label: "Guides on our team" },
+          { value: getAllTourSlugs().length, label: "Guided tours" },
+          { value: DISTRICTS.length, label: "Districts to explore" },
+        ]}
+      />
       <UpcomingTours />
       <FeaturedEvent />
 
@@ -90,7 +98,6 @@ export default async function Home() {
         </section>
       ) : null}
 
-      <TravelerReviewsSection id="reviews" reviews={DEFAULT_REVIEWS} />
       <ClosingCTA />
       <PartnerSection />
     </main>

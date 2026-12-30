@@ -10,7 +10,6 @@ import { useRevealOnScroll } from "./DestinationCard";
 import { PeaksMotif, PeakZigzagMotif, MOTIF_COMPONENTS } from "./tours/motifs";
 import { STAT_ICON_COMPONENTS } from "./tours/statIcons";
 import CompleteExperience from "./CompleteExperience";
-import TestimonialSection from "./TestimonialSection";
 import type { TourDetail } from "@/lib/tourDetails";
 import type { Faq } from "@/lib/tourSeo";
 import { TOUR_HERO_IMAGES, formatRupees, groupLabel, priceSummary } from "@/lib/tourDetails";
@@ -142,7 +141,7 @@ function TourHero({ tour }: { tour: TourDetail }) {
 /* ---------------------------------------------------------------------
    Sidebar — trip overview card with a real, working "Download
    Itinerary" feature: a branded, multi-section PDF (not a plain text
-   dump) built with jsPDF, covering trip facts, the overview, guides,
+   dump) built with jsPDF, covering trip facts, the overview,
    and the full day-by-day itinerary.
    --------------------------------------------------------------------- */
 const PDF_COLORS = {
@@ -249,45 +248,6 @@ function TripOverviewCard({ tour }: { tour: TourDetail }) {
     const aboutLines: string[] = doc.splitTextToSize(pdfSafe(tour.aboutText), contentWidth);
     doc.text(aboutLines, marginX, y);
     y += aboutLines.length * 4.6 + 12;
-
-    // ---- Guides ----
-    setColor("setTextColor", PDF_COLORS.forest);
-    doc.setFont("times", "bold");
-    doc.setFontSize(14);
-    doc.text("Your Local Guides", marginX, y);
-    y += 8;
-
-    tour.guides.forEach((guide) => {
-      ensureSpace(14);
-      setColor("setFillColor", PDF_COLORS.green);
-      doc.circle(marginX + 3, y - 1, 3, "F");
-      setColor("setTextColor", PDF_COLORS.cream);
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(7);
-      doc.text(
-        guide.name
-          .split(" ")
-          .map((w) => w[0])
-          .join(""),
-        marginX + 3,
-        y - 1,
-        { align: "center", baseline: "middle" }
-      );
-
-      setColor("setTextColor", PDF_COLORS.forest);
-      doc.setFont("times", "bold");
-      doc.setFontSize(10.5);
-      doc.text(guide.name, marginX + 10, y);
-
-      setColor("setTextColor", PDF_COLORS.green);
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(7.5);
-      doc.text(guide.role.toUpperCase(), marginX + 10, y + 4.5);
-
-      y += 11;
-    });
-
-    y += 3;
 
     // ---- Itinerary ----
     ensureSpace(18);
@@ -538,56 +498,6 @@ export default function TourDetailPage({ tour, faqs }: { tour: TourDetail; faqs:
                 </div>
               </Reveal>
 
-              {/* Guides */}
-              <div className="mt-16">
-                <Reveal>
-                  <div className="mb-5 flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-muted">
-                    <span className="h-px w-8 bg-muted/60" />
-                    The guides
-                  </div>
-                  <h2 className="font-serif text-3xl leading-[1.1] tracking-tight text-forest sm:text-4xl">
-                    Local guides leading the way
-                  </h2>
-                  <p className="mt-4 max-w-2xl text-[0.9375rem] leading-relaxed text-muted sm:text-base">{tour.guidesIntro}</p>
-                </Reveal>
-
-                <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  {tour.guides.map((guide, index) => (
-                    <Reveal key={guide.name} delay={index * 90}>
-                      <div className="flex h-full gap-4 rounded-[1.125rem] border border-forest/10 bg-white p-5 shadow-[0_0.125rem_1.125rem_rgba(18,36,28,0.06)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_0.625rem_1.75rem_-0.5rem_rgba(18,36,28,0.16)]">
-                        <div
-                          className={`relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br ${guide.from} ${guide.to} font-serif text-lg text-white`}
-                        >
-                          {guide.avatar ? (
-                            <Image
-                              src={guide.avatar}
-                              alt={guide.name}
-                              fill
-                              sizes="56px"
-                              className="object-cover object-[center_20%]"
-                            />
-                          ) : (
-                            guide.name
-                              .split(" ")
-                              .map((w) => w[0])
-                              .join("")
-                          )}
-                        </div>
-                        <div className="min-w-0">
-                          <h3 className="font-serif text-lg text-forest">{guide.name}</h3>
-                          <p className="mt-0.5 text-xs font-semibold uppercase leading-snug tracking-[0.06em] text-green">
-                            {guide.role}
-                          </p>
-                          <p className="mt-2 line-clamp-3 text-[0.8125rem] leading-[1.55] text-muted">
-                            {guide.bio}
-                          </p>
-                        </div>
-                      </div>
-                    </Reveal>
-                  ))}
-                </div>
-              </div>
-
               {/* Itinerary */}
               <div className="mt-16">
                 <Reveal>
@@ -630,7 +540,7 @@ export default function TourDetailPage({ tour, faqs }: { tour: TourDetail; faqs:
             {/* Sidebar — this outer cell stretches to match the main column's
                 full height (CSS Grid's default align-items: stretch), so the
                 inner sticky wrapper has room to stay pinned in view while the
-                guides and itinerary scroll past, instead of scrolling away
+                itinerary scrolls past, instead of scrolling away
                 after only a short distance and leaving the column empty. */}
             <div>
               <div className="lg:sticky lg:top-24">
@@ -707,9 +617,6 @@ export default function TourDetailPage({ tour, faqs }: { tour: TourDetail; faqs:
           </Reveal>
         </div>
       </section>
-
-      {/* ---------------- Pull quote ---------------- */}
-      <TestimonialSection testimonials={[{ quote: tour.quote, author: tour.quoteAuthor }]} />
 
       {/* ---------------- Closing CTA ---------------- */}
       <section className="relative w-full overflow-hidden bg-cream text-center section-y">

@@ -638,7 +638,7 @@ const RAW_POSTS: RawPost[] = [
     slug: "best-time-to-visit-gilgit-baltistan",
     title: "The best time to visit Gilgit-Baltistan",
     excerpt:
-      "Spring blossom, summer high country, autumn gold and winter skiing — which months open which valleys, from our guides' notes on every destination.",
+      "Spring blossom, summer high country, autumn gold and winter skiing — which months open which valleys, from our notes on every destination.",
     category: "Planning",
     publishDate: "2026-10-06",
     modifiedDate: "2026-12-28",
@@ -657,7 +657,7 @@ const RAW_POSTS: RawPost[] = [
     body: [
       {
         type: "p",
-        text: "There is no single best month for Gilgit-Baltistan. The north changes character with the seasons, and every valley has its own window. Here is how the year breaks down, using the notes our guides keep for each destination.",
+        text: "There is no single best month for Gilgit-Baltistan. The north changes character with the seasons, and every valley has its own window. Here is how the year breaks down, using our notes on each destination.",
       },
       { type: "h2", text: "Spring (March–April): blossom in Hunza" },
       {
@@ -762,11 +762,6 @@ const RAW_POSTS: RawPost[] = [
           "Simple mountain huts and camping right beneath the peak",
         ],
       },
-      {
-        type: "quote",
-        text: "Four days, and by the end Nanga Parbat felt close enough to touch. The meadows alone were worth the trip.",
-        cite: "A trekker from Rawalpindi",
-      },
       { type: "h2", text: "Getting there" },
       {
         type: "p",
@@ -855,11 +850,6 @@ const RAW_POSTS: RawPost[] = [
       {
         type: "p",
         text: "Deosai National Park protects one of the last viable populations of Himalayan brown bears in South Asia, with sightings possible on quieter summer mornings. The bears are most active at dawn and dusk, so that's when our safari drives take place — alongside marmots and golden eagles across the open plateau.",
-      },
-      {
-        type: "quote",
-        text: "We watched a brown bear cross the plateau at dusk from maybe two hundred metres — completely unforgettable, and handled so responsibly by our guides.",
-        cite: "A visitor from Islamabad",
       },
       { type: "h2", text: "Sheosar Lake" },
       {

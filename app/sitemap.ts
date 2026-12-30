@@ -10,6 +10,7 @@ import { getAllTourSlugs } from "@/lib/tourDetails";
 // left out on purpose; they carry a noindex tag of their own.
 const STATIC_PATHS = [
   "/",
+  "/about",
   "/lands",
   "/tours",
   "/tours/gilgit-cultural-festival",
@@ -17,7 +18,6 @@ const STATIC_PATHS = [
   "/plan-your-trip",
   "/build-your-trip",
   "/book",
-  "/traveler-stories",
   "/terms",
   "/privacy",
 ];

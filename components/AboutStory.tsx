@@ -1,20 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { LinkButton } from "./ui/Button";
 import { LogoIcon } from "./ui/Logo";
 import { CompassIcon } from "./ui/icons";
 
-const STATS = [
-  { value: 12, suffix: "+", label: "Years guiding these valleys" },
-  { value: 3500, suffix: "+", label: "Travelers hosted" },
-  { value: 40, suffix: "+", label: "Curated journeys" },
-];
-
-/** Straight from the story: every route is scouted, hosted and driven by local guides. */
-const STEPS = ["Scouted", "Hosted", "Driven"];
-
+/** Passed in by the page, so the big tour and district data files stay out of the browser bundle. */
+export type StoryStat = { value: number; label: string };
 /* ---- faint topographic lines behind the text (pure maths, no randomness) ---- */
 function ring(cx: number, cy: number, r: number, seed: number, squash = 1) {
   const points: string[] = [];
@@ -72,7 +66,7 @@ function usePrefersReducedMotion() {
 }
 
 /** Counts up from 0 once `start` is true (shows the final number straight away if motion is reduced). */
-function CountUp({ to, suffix, start }: { to: number; suffix: string; start: boolean }) {
+function CountUp({ to, start }: { to: number; start: boolean }) {
   const reduced = usePrefersReducedMotion();
   const [value, setValue] = useState(to);
 
@@ -101,12 +95,11 @@ function CountUp({ to, suffix, start }: { to: number; suffix: string; start: boo
   return (
     <>
       {value.toLocaleString("en-US")}
-      {suffix}
     </>
   );
 }
 
-export default function AboutStory() {
+export default function AboutStory({ stats }: { stats: StoryStat[] }) {
   const { ref, inView } = useInView<HTMLDivElement>(0.2);
 
   /* small helper: fade-up with a delay, driven by the same `inView` flag */
@@ -161,8 +154,8 @@ export default function AboutStory() {
             }`}
           >
             <Image
-              src="/Images/tours/story.png"
-              alt="Our team guiding a journey through Gilgit-Baltistan"
+              src="/Images/tours/view-over-karimabad.png"
+              alt="Green Hunza Valley seen through the carved wooden arches of a balcony"
               fill
               sizes="(max-width: 1023px) 100vw, 50vw"
               className={`object-cover transition-transform duration-[2400ms] ease-out motion-reduce:transition-none ${
@@ -183,8 +176,8 @@ export default function AboutStory() {
                 <CompassIcon size={18} />
               </span>
               <div className="min-w-0">
-                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-gold">On the trail</p>
-                <p className="mt-0.5 truncate text-[0.6875rem] text-cream/70">35.9° N, 74.3° E — Gilgit-Baltistan</p>
+                <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-gold">Hunza Valley</p>
+                <p className="mt-0.5 truncate text-[0.6875rem] text-cream/70">Gilgit-Baltistan, Pakistan</p>
               </div>
             </div>
           </div>
@@ -203,7 +196,7 @@ export default function AboutStory() {
               </defs>
               <text fontSize="9" fontWeight="600" fill="currentColor">
                 <textPath href="#about-ring" textLength="270" lengthAdjust="spacing">
-                  LOCAL GUIDES • BORN IN THE MOUNTAINS •
+                  BASED IN GILGIT • GILGIT-BALTISTAN •
                 </textPath>
               </text>
             </svg>
@@ -231,7 +224,7 @@ export default function AboutStory() {
                 }`}
                 style={{ transitionDelay: inView ? "150ms" : "0ms" }}
               >
-                Born in these valleys,
+                Based in Gilgit,
               </span>
             </span>
             <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
@@ -251,29 +244,9 @@ export default function AboutStory() {
             style={reveal(450).style}
           >
             Vortex Tours started with a simple belief: the best way to see
-            Gilgit-Baltistan is with the people who grew up in it. Every route we run
-            is scouted, hosted, and driven by local guides who know each pass, orchard,
-            and fort by name — so your journey feels less like a tour and more like
-            being shown home.
+            Gilgit-Baltistan is with people who live here. We started in 2026, and we plan
+            every tour from our office in Gilgit, with our own team of guides.
           </p>
-
-          {/* the three promises from the paragraph, as a tiny route */}
-          <div
-            className={`mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 lg:mt-[2vh] ${reveal(600).className}`}
-            style={reveal(600).style}
-          >
-            <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-cream/45">Every route is</span>
-            {STEPS.map((step, i) => (
-              <Fragment key={step}>
-                {i > 0 && <span aria-hidden className="h-px w-4 bg-gold/40" />}
-                <span className="inline-flex items-center gap-2 rounded-full border border-cream/15 bg-cream/[0.04] px-3 py-1.5 text-xs text-cream/85 transition-colors duration-300 hover:border-gold/50 hover:text-gold">
-                  <span className="font-serif text-[0.6875rem] text-gold">{String(i + 1).padStart(2, "0")}</span>
-                  {step}
-                </span>
-              </Fragment>
-            ))}
-            <span className="text-xs text-cream/45">by local guides</span>
-          </div>
 
           {/* stats count up, and a gold line draws across the top */}
           <div className="relative mt-8 grid grid-cols-3 gap-6 border-t border-cream/10 pt-6 lg:mt-[2.5vh] lg:pt-[2vh]">
@@ -284,22 +257,25 @@ export default function AboutStory() {
               }`}
               style={{ transitionDelay: inView ? "700ms" : "0ms" }}
             />
-            {STATS.map((stat, i) => (
+            {stats.map((stat, i) => (
               <div key={stat.label} className={reveal(750 + i * 120).className} style={reveal(750 + i * 120).style}>
                 <p className="font-serif text-2xl tabular-nums text-gold sm:text-3xl">
-                  <CountUp to={stat.value} suffix={stat.suffix} start={inView} />
+                  <CountUp to={stat.value} start={inView} />
                 </p>
                 <p className="mt-1 text-[0.6875rem] leading-snug text-cream/55">{stat.label}</p>
               </div>
             ))}
           </div>
 
-          <div className={`mt-8 lg:mt-[2.5vh] ${reveal(1100).className}`} style={reveal(1100).style}>
+          <div className={`mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mt-[2.5vh] ${reveal(1100).className}`} style={reveal(1100).style}>
             <LinkButton href="/plan-your-trip" variant="outline" className="group">
               <LogoIcon className="-my-1.5 h-8 w-10" tone="light" />
               Plan your journey
               <span className="transition-transform duration-300 ease-out group-hover:translate-x-1">→</span>
             </LinkButton>
+            <Link href="/about" className="text-sm font-semibold text-cream/80 underline underline-offset-4 hover:text-gold">
+              About us
+            </Link>
           </div>
         </div>
       </div>

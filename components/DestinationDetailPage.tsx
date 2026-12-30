@@ -9,7 +9,6 @@ import PhotoGallery from "./PhotoGallery";
 import { ArrowIcon, CheckIcon, ClockIcon, CompassIcon, PinIcon } from "./ui/icons";
 import { PeaksMotif } from "./tours/motifs";
 import { useRevealOnScroll, DestinationCard, LAND_CATEGORY_LABELS, type Destination } from "./DestinationCard";
-import TestimonialSection from "./TestimonialSection";
 import type { Region } from "@/lib/destinations";
 import type { DestinationDetailContent } from "@/lib/destinationDetails";
 
@@ -318,12 +317,6 @@ export default function DestinationDetailPage({
           />
         </div>
       </section>
-
-      {/* ---------------- Pull quote ---------------- */}
-      <TestimonialSection
-        eyebrow={`In their words: ${destination.name}`}
-        testimonials={[{ quote: content.quote, author: content.quoteAuthor }]}
-      />
 
       {/* ---------------- Nearby destinations ---------------- */}
       {nearby.length > 0 && (

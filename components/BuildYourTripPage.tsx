@@ -63,7 +63,7 @@ const TRUST_POINTS = [
   {
     Icon: UsersIcon,
     title: "Checked by a local guide",
-    description: "Every custom route is reviewed by someone who has actually driven it, not just mapped it.",
+    description: "Every custom route is checked by a local guide, not just mapped.",
   },
   {
     Icon: ShieldCheckIcon,
