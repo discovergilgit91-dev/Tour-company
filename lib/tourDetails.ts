@@ -335,10 +335,10 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     badge: "TREKKING EXPEDITION · NAGAR VALLEY",
     heroAccentLine: "Where Glaciers Meet Giants",
     heroDescription:
-      "Trek through the Hopar and Minapin glaciers to the foot of Rakaposhi, one of the world's highest unbroken rock-and-ice faces — seven days of high camps, moraine trails, and 7,000-metre views.",
+      "Trek from Minapin village through the meadows of Hapakun to the foot of Rakaposhi, one of the world's highest unbroken rock-and-ice faces — seven days of pine forest, mountain camps, and 7,000-metre views.",
     dateRange: "10 Jun – 16 Jun, 2027",
     duration: "7 Days / 6 Nights",
-    route: "Nagar → Hopar → Passu",
+    route: "Minapin → Hapakun → Base Camp → Passu",
     groupSize: "Max 10 People",
     level: "Strenuous",
     season: "Summer (June – August)",
@@ -348,57 +348,57 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     aboutHeadingLine1: "Face to face",
     aboutHeadingLine2: "with a 7,000m giant",
     aboutText:
-      "Rakaposhi rises 5,900 metres in one unbroken sweep from the Hunza River — among the greatest vertical rises on Earth. This trek follows glacier-fed trails through Nagar and Hopar to a base camp at 3,400 metres, with rest days built in to acclimatise properly before the final push.",
+      "Rakaposhi rises 5,900 metres in one unbroken sweep from the Hunza River — among the greatest vertical rises on Earth. This trek climbs from Minapin village to Hapakun and on to a base camp at about 3,300 metres, with a rest day built in to get used to the height before the final climb.",
     statsEyebrow: "Why this route",
     statsHeading: "A vertical rise like nowhere else",
     statsDescription:
       "Rakaposhi's north face is one of the tallest unbroken mountain faces on the planet — this itinerary is built around acclimatising safely to see it up close.",
     stats: [
       { value: "5,900 m", label: "Vertical Rise", iconId: "peak" },
-      { value: "3,400 m", label: "Base Camp Altitude", iconId: "flag" },
-      { value: "2", label: "Glaciers Crossed", iconId: "snow" },
+      { value: "3,300 m", label: "Base Camp Altitude", iconId: "flag" },
+      { value: "3", label: "Nights in Camp", iconId: "snow" },
       { value: "10", label: "Max Group Size", iconId: "users" },
     ],
     itineraryHeading: "Seven days to base camp",
     itinerary: [
       {
         day: "Day 1",
-        title: "Arrival in Gilgit → Nagar Valley",
-        tag: "Nagar",
+        title: "Arrival in Gilgit → Minapin",
+        tag: "Minapin",
         description:
-          "Drive along the Karakoram Highway into Nagar Valley, with Rakaposhi filling the windscreen for the final hour. Overnight in a village guesthouse.",
+          "Drive along the Karakoram Highway into Nagar Valley, with Rakaposhi in view for the last part of the road. Overnight in a guesthouse in Minapin village, at about 2,000 metres.",
       },
       {
         day: "Day 2",
-        title: "Nagar to Hopar Glacier",
-        tag: "Hopar Glacier",
-        description: "A short trek onto the Hopar glacier's moraine trails, acclimatising before the harder days ahead.",
+        title: "Minapin Village & First Walk",
+        tag: "Minapin",
+        description: "An easy day around Minapin's orchards and lanes, to get used to the height and check your gear before the climb.",
       },
       {
         day: "Day 3",
-        title: "Hopar to Hachindar Camp",
-        tag: "Hachindar",
+        title: "Minapin to Hapakun Camp",
+        tag: "Hapakun",
         description:
-          "Climb through pine forest and pasture to a high camp at the glacier's edge, with the first full view of Rakaposhi's north face.",
+          "Climb 3 to 5 hours through pine forest and pasture to Hapakun, a camp in the meadows at about 2,800 metres.",
       },
       {
         day: "Day 4",
         title: "Rest & Acclimatisation Day",
-        tag: "Hachindar Camp",
-        description: "A built-in rest day for altitude adjustment, with an optional side trek to a nearby viewpoint.",
+        tag: "Hapakun",
+        description: "A built-in rest day to get used to the height, with an optional short walk from camp.",
       },
       {
         day: "Day 5",
-        title: "Hachindar to Rakaposhi Base Camp",
+        title: "Hapakun to Rakaposhi Base Camp",
         tag: "Base Camp",
         description:
-          "The trek's high point — moraine and glacier-edge trails to a base camp beneath Rakaposhi's summit ridge.",
+          "The trek's high point: 2 to 3 hours up a steep path to base camp at Tagaphari, with the Minapin Glacier below you and Rakaposhi straight ahead.",
       },
       {
         day: "Day 6",
         title: "Descent to Minapin",
         tag: "Minapin",
-        description: "Descend via the Minapin glacier route, a different valley on the return leg, ending in Minapin village.",
+        description: "Walk back down by way of Hapakun to Minapin village, 3 to 4 hours.",
       },
       {
         day: "Day 7",
@@ -408,11 +408,11 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       },
     ],
     galleryIntro:
-      "A first look at the glacier crossings and high camps on this route — full galleries are added as each group returns from the trail.",
+      "A first look at the villages, camps and glacier views on this route — full galleries are added as each group returns from the trail.",
     photos: photos([
       ["Rakaposhi's North Face", "Nagar Valley", "/Images/tours/rakaposhis-near-unbroken-rise.png"],
-      ["Hopar Glacier Crossing", "Hopar", "/Images/tours/nagar-glacier.png"],
-      ["High Camp at Dawn", "Hachindar Camp", "/Images/tours/Rakaposhi-camp.png"],
+      ["Glacier Views in Nagar", "Nagar Valley", "/Images/tours/nagar-glacier.png"],
+      ["High Camp at Dawn", "Camp", "/Images/tours/Rakaposhi-camp.png"],
       ["Moraine Trail to Base Camp", "Base Camp", "/Images/tours/rakaposhi-trek.jpg"],
       ["Minapin Village Descent", "Minapin", "/Images/tours/minapin(5).png"],
       ["Passu Cones at Sunset", "Passu", "/Images/tours/cones-lit-amber-at-sunset.png"],

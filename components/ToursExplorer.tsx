@@ -15,7 +15,7 @@ export type Tour = {
   slug: string;
   title: string;
   subtitle?: string;
-  /** Display string shown on the card, e.g. "Nagar – Hopar – Passu" */
+  /** Display string shown on the card, e.g. "Minapin – Hapakun – Passu" */
   location: string;
   /** Coarser bucket used for filtering, matching the /lands region taxonomy */
   region: string;
