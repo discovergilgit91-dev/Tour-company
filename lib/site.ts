@@ -31,7 +31,7 @@ export const COMPANY_REGISTRATION = {
 } as const;
 
 /** The people behind the company, as confirmed by the owner. Names of guides are added only once confirmed. */
-export const TEAM = { contact: "Muhabat Khan", guides: 5, startedIn: 2026 } as const;
+export const TEAM = { founder: "Muhabat Khan", guides: 5, startedIn: 2026 } as const;
 
 /** The public contact email, shown on every page. Change it here once info@vortextours.pk works. */
 export const CONTACT_EMAIL = "discovergilgit91@gmail.com";
