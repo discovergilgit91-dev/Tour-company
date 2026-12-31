@@ -13,6 +13,7 @@ const STATIC_PATHS = [
   "/about",
   "/lands",
   "/tours",
+  "/vehicles",
   "/tours/gilgit-cultural-festival",
   "/tours/gilgit-cultural-festival/gallery",
   "/plan-your-trip",

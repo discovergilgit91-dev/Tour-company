@@ -3,6 +3,7 @@ export const NAV_LINKS = [
   { href: "/lands", label: "Destinations" },
   { href: "/about", label: "About Us" },
   { href: "/tours", label: "Upcoming Tours & Events" },
+  { href: "/vehicles", label: "Vehicles" },
   { href: "#partners", label: "Partners" },
   { href: "/blog", label: "Blog" },
   { href: "/plan-your-trip", label: "Plan Your Trip" },
