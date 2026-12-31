@@ -50,7 +50,7 @@ export const VEHICLES: Vehicle[] = [
     name: "Jeep",
     photo: "/Images/vehicles/jeep.jpg",
     badge: "4×4",
-    seats: 9,
+    seats: 8,
     summary: "For steep, narrow and stony mountain tracks.",
     goodFor: ["Steep and narrow village tracks", "Stony tracks to lakes and side valleys", "Short off-road trips"],
     note: "For Fairy Meadows you change to a local jeep at Raikot Bridge. Other vehicles are not allowed on that track.",
