@@ -37,9 +37,9 @@ export const TEAM = {
   members: [
     { name: "Muhabat Khan", role: "Founder and owner", photo: "/Images/team/muhabat-khan.jpg" },
     { name: "Salman Rasool", role: "Hotel management", photo: "/Images/team/salman-rasool.jpg" },
-    { name: "Muhammad Sirang", role: "Tour guide", photo: "/Images/team/muhammad-sirang.jpg" },
-    { name: "Radika Karim", role: "Tour guide", photo: "/Images/team/radika-karim.jpg" },
     { name: "Ali Ahmed", role: "Vehicle lead", photo: "/Images/team/ali-ahmed.jpg" },
+    { name: "Radika Karim", role: "Tour guide", photo: "/Images/team/radika-karim.jpg" },
+    { name: "Muhammad Sirang", role: "Tour guide", photo: "/Images/team/muhammad-sirang.jpg" },
   ],
 } as const;
 
