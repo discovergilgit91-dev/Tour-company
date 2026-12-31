@@ -1104,7 +1104,7 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     aboutHeadingLine1: "Gilgit-Baltistan's",
     aboutHeadingLine2: "quieter blue valleys",
     aboutText:
-      "Ghizer's valleys see a fraction of the visitors that Hunza does, which is part of the appeal — Phander Lake's glassy reflections and Naltar's three alpine lakes stay quiet even in peak season. This circuit links both, timed for autumn's gold larch forests reflected in blue water.",
+      "Ghizer's valleys see a fraction of the visitors that Hunza does, which is part of the appeal — Phander Lake's glassy reflections and Naltar's three alpine lakes stay quiet even in peak season. This circuit links both, timed for autumn's golden trees reflected in blue water.",
     statsEyebrow: "Why this route",
     statsHeading: "The valleys most visitors miss",
     statsDescription: "Two lake valleys, a fraction of the crowds, and autumn colour reflected in three different shades of blue.",
@@ -1126,7 +1126,7 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
         day: "Day 2",
         title: "Phander Lake Full Day",
         tag: "Phander Lake",
-        description: "A relaxed day around Phander Lake — boat rides, lakeside walks, and the valley's autumn larch forests.",
+        description: "A relaxed day around Phander Lake — boat rides, lakeside walks, and the valley's golden autumn poplars.",
       },
       {
         day: "Day 3",
@@ -1144,7 +1144,7 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     galleryIntro: "A first look at the lakes on this route — full galleries grow with every departure.",
     photos: photos([
       ["Phander Lake at Golden Hour", "Phander", "/Images/tours/phander(3).png"],
-      ["Autumn Larch Reflections", "Phander", "/Images/tours/phander(2).png"],
+      ["Autumn Poplar Reflections", "Phander", "/Images/tours/phander(2).png"],
       ["Naltar's Three Lakes", "Naltar", "/Images/tours/nalter(1).png"],
       ["Phander Lakeshore", "Phander Lake", "/Images/tours/phander(1).png"],
       ["Naltar Valley Trail", "Naltar", "/Images/tours/nalter(2).png"],

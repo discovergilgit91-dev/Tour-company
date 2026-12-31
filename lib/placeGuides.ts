@@ -177,4 +177,270 @@ export const PLACE_GUIDES: Record<string, PlaceGuide> = {
     tourSlug: "khunjerab-border-expedition",
     checked: "2026-12-31",
   },
+
+  "fairy-meadows": {
+    seo: {
+      title: "Fairy Meadows: Jeep Fare, Walking Time and Best Months",
+      description:
+        "To reach Fairy Meadows, take a jeep from Raikot Bridge and then walk uphill for 2 to 4 hours. See 2026 jeep fares, the best months, huts and what to carry.",
+    },
+    heading: "Planning a visit to Fairy Meadows",
+    sections: [
+      {
+        heading: "How do you get to Fairy Meadows?",
+        items: [
+          "By road: go to Raikot Bridge on the Karakoram Highway, between Gilgit and Chilas",
+          "By jeep: a local jeep takes you to Tato village in 1 to 1.5 hours. Private cars are [not allowed on this track](https://www.gowithguide.pk/blog/fairy-meadows-guide-2026/)",
+          "On foot: walk uphill from Tato for 2 to 4 hours. You can hire a horse or a porter there",
+        ],
+      },
+      {
+        heading: "How much does the jeep cost?",
+        text: "You pay for the whole jeep, which holds five or six people. In 2026, guides gave prices from [Rs 12,000](https://pakistanlocals.com/blog/fairy-meadows-nanga-parbat-guide) to [Rs 22,500](https://www.gowithguide.pk/blog/fairy-meadows-guide-2026/). Ask if the price covers the return trip.",
+      },
+      {
+        heading: "When should you go?",
+        text: "June to September is the dependable time. The track and huts usually open in May or June and close by October. Snow cuts the meadow off in winter.",
+      },
+      {
+        heading: "What can you do from the meadow?",
+        items: [
+          "Beyal Camp: [about two hours](https://pakistantourmaker.com/destinations/fairy-meadows-pakistan/) further up, through forest",
+          "Nanga Parbat Base Camp: a full day of 8 to 10 hours, there and back",
+          "Sunrise and sunset: the Rakhiot Face of Nanga Parbat stands straight ahead",
+        ],
+      },
+      {
+        heading: "What are the huts like?",
+        text: "Simple. There are wooden huts and campsites, with a few hours of electricity from solar panels or a generator. Phone signal is poor and there are no cash machines, so bring enough cash, a power bank, a torch and warm clothes.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Can beginners walk to Fairy Meadows?",
+        answer:
+          "Yes, if you are reasonably fit. The path from Tato is clear but uphill all the way, and it takes 2 to 4 hours. You can ride a horse instead.",
+      },
+      {
+        question: "Can you visit Fairy Meadows in one day?",
+        answer:
+          "It is not a good idea. The jeep and the walk take 3 to 6 hours each way. Stay at least one night, or two if you want to walk to Nanga Parbat Base Camp.",
+      },
+      {
+        question: "Can you see Nanga Parbat from Fairy Meadows?",
+        answer:
+          "Yes. In clear weather the mountain, 8,126 metres high, fills the view to the south. Early morning is usually the clearest time.",
+      },
+    ],
+    tourSlug: "fairy-meadows-trek",
+    checked: "2026-12-31",
+  },
+
+  "naltar-valley": {
+    seo: {
+      title: "Naltar Valley from Gilgit: Lakes, Skiing and Road",
+      description:
+        "Naltar Valley is about 40 km from Gilgit. See how to reach its coloured lakes by 4×4, the best months to visit, when the ski slope runs and what to carry.",
+    },
+    heading: "Planning a visit to Naltar",
+    sections: [
+      {
+        heading: "How do you get to Naltar?",
+        text: "Naltar is [about 40 km from Gilgit](https://gilgitbaltistandiscoveries.com/2026/10/27/naltar-valley-travel-guide/) by way of Nomal. The drive to the upper village, Naltar Bala, takes 1.5 to 2 hours in good conditions. Parts of the road are rough, so go by 4×4.",
+      },
+      {
+        heading: "How do you reach the lakes?",
+        text: "The lakes are 12 to 13 km beyond Naltar Bala on a narrow, stony track. It takes [1.5 to 2 hours by 4×4](https://karakoramventure.com/naltar-valley-bashkiri-lakes-gilgit-guide-2026/), and the last part is a short walk. Heavy rain can close the track, so ask in the village before you set off.",
+      },
+      {
+        heading: "Which lakes will you see?",
+        text: "The best known are Satrangi Lake, Blue Lake and Feroza Lake, together called the Bashkiri lakes. They are at about 3,100 metres. Each has its own colour, from deep green to bright blue. Local people sometimes use other names for them.",
+      },
+      {
+        heading: "When should you go?",
+        items: [
+          "Lakes: May to October, with June to September the easiest",
+          "Autumn colour: October",
+          "Skiing: December to March if there is enough snow, with January and February the best months",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can you visit Naltar as a day trip from Gilgit?",
+        answer:
+          "Yes, but start early. Allow 3 to 4 hours each way to the lakes. A night in Naltar gives you more time there.",
+      },
+      {
+        question: "Can you see the Naltar lakes in winter?",
+        answer: "Usually not. Snow closes the track to the lakes from about December to February. Winter visitors come for the ski slope at Naltar Bala.",
+      },
+      {
+        question: "Do you need a 4×4 for Naltar?",
+        answer: "Yes. The track to the lakes is stony and narrow, and ordinary cars are not suitable. You can hire a jeep with a driver.",
+      },
+    ],
+    tourSlug: "phander-naltar-circuit",
+    checked: "2026-12-31",
+  },
+
+  "phander-valley": {
+    seo: {
+      title: "Phander Valley and Lake: Road from Gilgit, Trout, Best Time",
+      description:
+        "Phander is about 170 to 185 km west of Gilgit, or 5 to 7 hours by road. See the best months, how to get a trout fishing permit and where to stay.",
+    },
+    heading: "Planning a visit to Phander",
+    sections: [
+      {
+        heading: "How do you get to Phander?",
+        text: "Drive west from Gilgit on the road to Chitral, past Gahkuch, Gupis and Khalti Lake. It is [about 170](https://gilgitbaltistandiscoveries.com/2026/10/26/phander-valley-travel-guide/) to [185 km](https://northerndiscover.com/guides/phandar-valley/). Most guides say 5 to 7 hours, because the road is narrow and rough in places. Heavy rain in summer can cause landslides, so check the road before you leave.",
+      },
+      {
+        heading: "When should you go?",
+        text: "Late May to October. The valley is greenest from June to August, and the poplars turn gold in October. Winter is very cold, and most places to stay close.",
+      },
+      {
+        heading: "Can you fish for trout?",
+        text: "Yes, with a permit. The season is from about May or June to September. Your guesthouse or a local guide can [arrange the permit and a rod](https://www.hunzaandbeyond.com/destinations/phander-lake).",
+      },
+      {
+        heading: "Where do you stay?",
+        text: "There is a PTDC motel above the lake, and a few simple family guesthouses in the village. Book early for July, when people pass through on the way to the Shandur polo festival.",
+      },
+      {
+        heading: "What is nearby?",
+        items: [
+          "Shandur Pass: 3,700 metres high, about two hours further west, and open only in summer",
+          "[Yasin Valley](/destinations/yasin-valley): a quiet side valley that you pass on the way from Gilgit",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How many days do you need in Phander?",
+        answer:
+          "Plan at least two nights. The drive from Gilgit takes most of a day, so one night leaves little time at the lake.",
+      },
+      {
+        question: "Can you travel from Phander to Chitral?",
+        answer:
+          "Yes, in summer. The road continues over Shandur Pass to Chitral. The pass is usually open from late June to early October.",
+      },
+      {
+        question: "Is Phander crowded?",
+        answer: "No. It gets far fewer visitors than Hunza or Skardu. The busiest time is around the Shandur polo festival in July.",
+      },
+    ],
+    tourSlug: "phander-naltar-circuit",
+    checked: "2026-12-31",
+  },
+
+  "rakaposhi-base-camp": {
+    seo: {
+      title: "Rakaposhi Base Camp Trek: Route, Hours and Best Months",
+      description:
+        "The Rakaposhi Base Camp trek starts in Minapin, Nagar, and usually takes two days. See walking times, heights, the best months, costs and what to carry.",
+    },
+    heading: "Planning the walk to Rakaposhi Base Camp",
+    sections: [
+      {
+        heading: "Where does the trek start?",
+        text: "In [Minapin village](https://karakoramventure.com/rakaposhi-base-camp-trek-the-complete-2026-guide/) in Nagar, just off the Karakoram Highway and about 70 km from Gilgit. You can also reach it easily from Karimabad.",
+      },
+      {
+        heading: "How long does it take?",
+        items: [
+          "Day 1: Minapin (2,000 m) to Hapakun (about 2,800 m), 3 to 5 hours uphill",
+          "Day 2: Hapakun to Tagaphari base camp (about 3,300 m), 2 to 3 hours, then back down to Minapin in 3 to 4 hours",
+        ],
+      },
+      {
+        heading: "How hard is it?",
+        text: "Moderate. You need no climbing skills, but the path is steep, with [long zigzags and loose stones near the top](https://intothewildunknown.com/rakaposhi-base-camp-trek/). Very fit walkers do it in one day of about eight hours. Two days are more comfortable and better for getting used to the height.",
+      },
+      {
+        heading: "When should you go?",
+        text: "June to September. The path can also be open in May and early October, but expect snow higher up.",
+      },
+      {
+        heading: "Where do you sleep?",
+        text: "There are summer campsites at Hapakun and at base camp, where you can rent a tent and buy simple meals. In 2026 a rented tent and sleeping bag cost about [Rs 3,500 to 5,000 a night](https://intothewildunknown.com/rakaposhi-base-camp-trek/).",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you need a permit for Rakaposhi Base Camp?",
+        answer: "No permit is needed for the walk to base camp. Carry your passport or CNIC for the checkposts on the road.",
+      },
+      {
+        question: "Do you need a guide for Rakaposhi Base Camp?",
+        answer:
+          "The main path is clear, but a guide is a good idea if you are new to mountain walking. Never walk onto the Minapin Glacier without one.",
+      },
+      {
+        question: "What will you see at Rakaposhi Base Camp?",
+        answer:
+          "The north side of Rakaposhi, 7,788 metres high, with Diran Peak beside it and the Minapin Glacier below you.",
+      },
+    ],
+    tourSlug: "rakaposhi-trek",
+    checked: "2026-12-31",
+  },
+
+  "passu-cones": {
+    seo: {
+      title: "Passu Cones, Hunza: Best Viewpoints, Light and Getting There",
+      description:
+        "The Passu Cones are about an hour's drive from Karimabad in Hunza. See the best viewpoints, the best light for photos, when to go and what else is nearby.",
+    },
+    heading: "Planning a visit to the Passu Cones",
+    sections: [
+      {
+        heading: "How do you get to the Passu Cones?",
+        text: "Drive north from [Karimabad](/destinations/karimabad) on the Karakoram Highway, past [Attabad Lake](/destinations/attabad-lake) and Gulmit. Passu village is [40 to 50 km away, about an hour](https://realpakistan.com.pk/passu-cones-tupopdan-travel-guide/) to an hour and a half. The road is paved, and you can see the cones from the car.",
+      },
+      {
+        heading: "Where are the best viewpoints?",
+        items: [
+          "The highway at Passu: the classic photo, with the road leading to the cones",
+          "Hussaini suspension bridge: just south of Passu, best in the morning",
+          "Gulmit: a wider view from further back",
+        ],
+      },
+      {
+        heading: "When is the best light?",
+        text: "The first and last hour of sun, when the rock turns warm in colour. April to October is the easiest time to visit. Autumn often has the clearest skies. The road is usually open in winter too, but it is very cold.",
+      },
+      {
+        heading: "What does the name mean?",
+        text: "The highest cone is called Tupopdan and is [6,106 metres high](https://trekkers.pk/passu-cones-hunza-guide/). The name comes from Wakhi, the local language, and is usually translated as “hot rock” or “sun-drenched mountain”, because snow soon slides off its sunny side. Visitors also call it Passu Cathedral.",
+      },
+      {
+        heading: "What is nearby?",
+        items: [
+          "[Borith Lake](/destinations/borith-lake): a quiet lake above Hussaini",
+          "Passu Glacier: a half-day walk to the viewpoint. Do not step onto the ice without a local guide",
+          "[Khunjerab Pass](/destinations/khunjerab-pass): further north on the same road",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is there a fee to see the Passu Cones?",
+        answer: "No. You can see them free from the public road.",
+      },
+      {
+        question: "How much time do you need at the Passu Cones?",
+        answer:
+          "An hour is enough for photos. Take half a day to add the Hussaini bridge and Borith Lake, or stay a night in Passu to see both sunset and sunrise.",
+      },
+      {
+        question: "Can you climb the Passu Cones?",
+        answer: "Not as a visitor. The cones are steep, loose rock. Walk to Borith Lake or the Passu Glacier viewpoint instead.",
+      },
+    ],
+    tourSlug: "passu-cathedral-trek",
+    checked: "2026-12-31",
+  },
 };
