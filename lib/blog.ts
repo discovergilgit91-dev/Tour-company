@@ -735,7 +735,7 @@ const RAW_POSTS: RawPost[] = [
     featuredImageAlt: "Nanga Parbat reflected in a pond at Fairy Meadows, with pine forest and meadow below",
     seoTitle: "Fairy Meadows Trek to Nanga Parbat",
     seoDescription:
-      "Fairy Meadows sits at 3,300 m beneath Nanga Parbat. Jeep from Raikot Bridge, a 2–3 hour trek, Kutwal Lake, and our 4-day Base Camp trek itinerary.",
+      "Fairy Meadows sits at 3,300 m beneath Nanga Parbat. Jeep from Raikot Bridge, a 2–4 hour trek, Kutwal Lake, and our 4-day Base Camp trek itinerary.",
     keywords: [
       "Fairy Meadows trek",
       "Nanga Parbat Base Camp trek",
@@ -765,7 +765,7 @@ const RAW_POSTS: RawPost[] = [
       { type: "h2", text: "Getting there" },
       {
         type: "p",
-        text: "The route begins with a jeep ride from Raikot Bridge on the Karakoram Highway, followed by a 2–3 hour trek up to the meadows. On the way, [Kutwal Lake](/destinations/kutwal-lake) sits above Tato village, a short stretch below the jeep track and trekking trail. Fewer travellers stop there than at the meadows above, so its still water and pine forest stay quiet even in peak season — a natural rest stop on the way up or down, and a favourite for calm-morning reflections.",
+        text: "The route begins with a jeep ride from Raikot Bridge on the Karakoram Highway, followed by a 2–4 hour trek up to the meadows. On the way, [Kutwal Lake](/destinations/kutwal-lake) sits above Tato village, a short stretch below the jeep track and trekking trail. Fewer travellers stop there than at the meadows above, so its still water and pine forest stay quiet even in peak season — a natural rest stop on the way up or down, and a favourite for calm-morning reflections.",
       },
       { type: "h2", text: "When to go" },
       {

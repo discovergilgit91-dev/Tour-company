@@ -257,7 +257,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     famousFor: [
       {
         title: "The Passu Skyline",
-        text: "Locally called Tupopdan ('mountain of fire'), the cones' serrated silhouette is one of the most reproduced mountain images from northern Pakistan.",
+        text: "Locally called Tupopdan (“hot rock” in Wakhi), the cones' serrated silhouette is one of the most reproduced mountain images from northern Pakistan.",
       },
       {
         title: "Suspension Bridge Crossings",
@@ -269,7 +269,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
       },
     ],
     bestTime: "April–October, with the clearest peak visibility in early morning light",
-    howToReach: "About 1.5 hours north of Karimabad along the Karakoram Highway, near Passu village.",
+    howToReach: "40 to 50 km north of Karimabad on the Karakoram Highway, 1 to 1.5 hours by road, near Passu village.",
     gallery: [
       {
         tag: "Skyline",
@@ -501,7 +501,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
       },
     ],
     bestTime: "June–September, when the high pasture trail is clear of snow",
-    howToReach: "Trailhead is about 1 hour from Karimabad near Ghulmet village, on the Nagar side of the valley.",
+    howToReach: "The trek starts in Minapin village in Nagar, just off the Karakoram Highway and about 70 km from Gilgit.",
     gallery: [
       {
         tag: "Trailhead",
@@ -743,7 +743,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
       },
     ],
     bestTime: "June–September for orchard harvest and calm lake conditions",
-    howToReach: "About 3.5 hours by road from Gilgit, past Gupis along the Ghizer valley road.",
+    howToReach: "170 to 185 km west of Gilgit, 5 to 7 hours by road, past Gupis on the road to Chitral.",
     gallery: [
       { tag: "Lake", caption: "Phander's still turquoise water", from: "from-cyan-600/30", to: "to-night", image: "/Images/tours/phander(1).png" },
       { tag: "Autumn Colour", caption: "Golden poplars along the river", from: "from-lime-700/30", to: "to-forest", image: "/Images/tours/phander(2).png" },
@@ -759,7 +759,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     highlights: [
       "A chain of small, differently-coloured alpine lakes within a short walk of each other",
       "Dense pine forest that shifts colour dramatically with the seasons",
-      "Pakistan's only ski resort, active in winter months",
+      "A ski slope with a chairlift, active in winter months",
       "One of the most accessible high-altitude landscapes from Gilgit",
     ],
     famousFor: [
@@ -777,7 +777,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
       },
     ],
     bestTime: "June–September for the lakes and forest colour; December–February for skiing",
-    howToReach: "About 2 hours by road from Gilgit, via a scenic side valley off the main Hunza road.",
+    howToReach: "About 40 km from Gilgit by way of Nomal, 1.5 to 2 hours by road. The lakes are another 1.5 to 2 hours by 4×4.",
     gallery: [
       { tag: "Alpine Lakes", caption: "Naltar's chain of colour", from: "from-emerald-600/30", to: "to-night", image: "/Images/tours/nalter(1).png" },
       { tag: "Pine Forest", caption: "Dense forest along the trail", from: "from-green-dark", to: "to-forest", image: "/Images/tours/nalter(2).png" },
@@ -913,7 +913,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
       },
     ],
     bestTime: "June–September, when the jeep track and trekking trail are open",
-    howToReach: "A jeep ride from Raikot Bridge on the Karakoram Highway, followed by a 2–3 hour trek.",
+    howToReach: "A jeep ride of 1 to 1.5 hours from Raikot Bridge on the Karakoram Highway, then a 2 to 4 hour walk uphill.",
     gallery: [
       { tag: "Meadow", caption: "Fairy Meadows beneath Nanga Parbat", from: "from-green-dark", to: "to-night", image: "/Images/tours/fairymeadows(1).png" },
       { tag: "Nanga Parbat", caption: "The Killer Mountain's face", from: "from-slate-600/30", to: "to-forest", image: "/Images/tours/fairymeadows(2).png" },
