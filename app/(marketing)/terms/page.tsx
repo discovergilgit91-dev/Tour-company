@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
+import { CANCELLATION_POLICY } from "@/lib/bookingFacts";
 import { pageMetadata } from "@/lib/seo";
 import { COMPANY_REGISTRATION } from "@/lib/site";
 
@@ -45,6 +46,10 @@ export default function TermsPage() {
               </p>
             </>
           ),
+        },
+        {
+          heading: "Cancellation and refunds",
+          body: <p>{CANCELLATION_POLICY}</p>,
         },
         {
           heading: "Your details",

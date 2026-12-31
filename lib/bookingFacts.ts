@@ -10,7 +10,7 @@ export const INCLUDED = [
 export const NOT_INCLUDED = ["International flights", "Travel insurance", "Personal expenses & souvenirs"];
 
 export const CANCELLATION_POLICY =
-  "Full terms are shared once your booking is confirmed, but most departures allow free cancellation up to 30 days before the trip starts.";
+  "Cancel 2 days or more before the trip starts and you get all your money back. Cancel 1 day before and you get 50% back. If you cancel on the day of the trip or later, please ask our team.";
 
 /** "$1,250" → 1250. Shared by the booking page's estimate and the server's own calculation. */
 export function extractPrice(price: string): number {

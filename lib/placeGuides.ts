@@ -352,7 +352,7 @@ export const PLACE_GUIDES: Record<string, PlaceGuide> = {
         heading: "How long does it take?",
         items: [
           "Day 1: Minapin (2,000 m) to Hapakun (about 2,800 m), 3 to 5 hours uphill",
-          "Day 2: Hapakun to Tagaphari base camp (about 3,300 m), 2 to 3 hours, then back down to Minapin in 3 to 4 hours",
+          "Day 2: Hapakun to Tagaphari base camp (about 3,400 m), 2 to 3 hours, then back down to Minapin in 3 to 4 hours",
         ],
       },
       {
