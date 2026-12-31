@@ -245,7 +245,7 @@ export default function AboutStory({ stats }: { stats: StoryStat[] }) {
           >
             Vortex Tours started with a simple belief: the best way to see
             Gilgit-Baltistan is with people who live here. We started in 2026, and we plan
-            every tour from our office in Gilgit, with our own team of guides.
+            every tour from our office in Gilgit, with our own team.
           </p>
 
           {/* stats count up, and a gold line draws across the top */}
