@@ -192,7 +192,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
       "In January 2010, a massive landslide dammed the Hunza River and, over several months, flooded the valley to form Attabad Lake — submerging a stretch of the Karakoram Highway. What began as a natural disaster is now one of the most photographed lakes in Pakistan, its glacial-blue water framed by bare rock cliffs.",
     highlights: [
       "Brilliant turquoise-blue water against stark mountain cliffs",
-      "Boat rides across the lake, with the old submerged highway visible below in places",
+      "Boat rides across the lake, above the stretch of highway it covered",
       "Lakeside cafés and viewpoints built since the highway was rerouted",
       "A dramatic, relatively recent geological story you can see the evidence of",
     ],
@@ -211,7 +211,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
       },
     ],
     bestTime: "May–October, when the water is calmest and the sky is clearest",
-    howToReach: "About 1.5–2 hours north of Karimabad along the Karakoram Highway, just past Hussaini.",
+    howToReach: "15 to 20 km north of Karimabad on the Karakoram Highway, a drive of 30 to 45 minutes.",
     gallery: [
       {
         tag: "Turquoise Water",
@@ -305,9 +305,9 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
   "khunjerab-pass": {
     tagline: "The highest paved border on Earth",
     intro:
-      "Khunjerab Pass sits at 4,700 metres on the China–Pakistan border, the highest paved international crossing in the world. The drive up from Hunza climbs through Khunjerab National Park, home to snow leopards, Marco Polo sheep, and ibex, along one of the most spectacular stretches of the Karakoram Highway.",
+      "Khunjerab Pass sits at 4,693 metres on the China–Pakistan border, the highest paved international crossing in the world. The drive up from Hunza climbs through Khunjerab National Park, home to snow leopards, Marco Polo sheep, and ibex, along one of the most spectacular stretches of the Karakoram Highway.",
     highlights: [
-      "The highest paved border crossing in the world, at 4,700 metres",
+      "The highest paved border crossing in the world, at 4,693 metres",
       "Khunjerab National Park's high-altitude wildlife along the drive",
       "Dramatic, treeless high-altitude scenery unlike anywhere else on the route",
       "The literal end of the Karakoram Highway on the Pakistani side",
@@ -315,7 +315,7 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     famousFor: [
       {
         title: "Record-Setting Altitude",
-        text: "At 4,700 m, it's the highest paved international border crossing anywhere on Earth — a genuine bucket-list marker for overland travellers.",
+        text: "At 4,693 m, it's the highest paved international border crossing anywhere on Earth — a genuine bucket-list marker for overland travellers.",
       },
       {
         title: "Rare High-Altitude Wildlife",
@@ -326,12 +326,12 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
         text: "The final, most dramatic stretch of the highway that connects Pakistan to China — barren, high, and completely unlike the green valleys below.",
       },
     ],
-    bestTime: "May–September, when the pass is open and free of heavy snow",
-    howToReach: "About 2 hours north of Sost along the Karakoram Highway, roughly 4–5 hours from Karimabad.",
+    bestTime: "May–October, when the road is usually clear of heavy snow",
+    howToReach: "About 135 km north of Karimabad on the Karakoram Highway, 3 to 5 hours by road. The last town is Sost, 2 to 3 hours before the pass.",
     gallery: [
       {
         tag: "The Pass",
-        caption: "4,700 metres at the border gate",
+        caption: "4,693 metres at the border gate",
         from: "from-slate-500/30",
         to: "to-night",
         image: "/Images/tours/khunjerab-border-gate.png",
@@ -844,8 +844,8 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
         text: "A high-altitude lake within the plateau, reflecting the surrounding peaks with almost no development around its shoreline.",
       },
     ],
-    bestTime: "July–September only — the plateau is snowbound and closed the rest of the year",
-    howToReach: "About 2–3 hours by road from Skardu, via a high mountain pass into the park.",
+    bestTime: "July–September. The roads usually open in June and close with the snow in October or November",
+    howToReach: "1.5 to 3 hours by 4×4 from Skardu, by way of Sadpara Lake. You can also drive up from Astore.",
     gallery: [
       { tag: "The Plateau", caption: "Deosai's endless open plains", from: "from-lime-700/30", to: "to-night", image: "/Images/tours/deosai(1).png" },
       { tag: "Wildlife", caption: "Himalayan brown bear habitat", from: "from-amber-800/30", to: "to-forest", image: "/Images/tours/deosai(2).png" },

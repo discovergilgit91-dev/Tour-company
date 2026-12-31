@@ -387,7 +387,7 @@ export const MORE_DISTRICTS: District[] = [
     travelTips: {
       bestTime: [
         { season: "Spring", months: "April – May", text: "Blossom in the valley, with snow still on the high roads." },
-        { season: "Summer", months: "June – August", text: "The best time for lakes and treks, with Deosai open from about July. Days are warm; evenings are cool." },
+        { season: "Summer", months: "June – August", text: "The best time for lakes and treks, with Deosai usually open from June. Days are warm; evenings are cool." },
         { season: "Autumn", months: "September – October", text: "Crisp air and golden poplars. High roads begin to close." },
         { season: "Winter", months: "November – March", text: "Cold and snowy. Deosai is closed, and many services close too." },
       ],
@@ -396,7 +396,7 @@ export const MORE_DISTRICTS: District[] = [
         steps: [
           "By road: the Skardu road leaves the Karakoram Highway near Jaglot, so the journey is usually combined with Gilgit.",
           "By air: there are flights between Islamabad and Skardu, but they depend on the weather, so keep your plans flexible.",
-          "Deosai: the plateau road is open from about July to September; check conditions with your guide.",
+          "Deosai: the plateau road is usually open from June to October; check conditions with your guide.",
         ],
       },
       pack: PACK_ESSENTIALS,

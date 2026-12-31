@@ -290,7 +290,7 @@ const HUNZA: District[] = [
         {
           season: "Summer",
           months: "June – September",
-          text: "The high country is open. Khunjerab Pass is open from May to September.",
+          text: "The high country is open. Khunjerab Pass is usually clear from May to October.",
         },
         {
           season: "Autumn",

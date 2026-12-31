@@ -244,7 +244,7 @@ const RAW_POSTS: RawPost[] = [
       { type: "h2", text: "What about winter?" },
       {
         type: "p",
-        text: "Both are cold, and many services close. Deosai is shut under snow until about July. In Hunza, Baltit Fort can be visited all year. See [the best time to visit Gilgit-Baltistan](/blog/best-time-to-visit-gilgit-baltistan) for each season.",
+        text: "Both are cold, and many services close. Deosai is shut under snow until about June. In Hunza, Baltit Fort can be visited all year. See [the best time to visit Gilgit-Baltistan](/blog/best-time-to-visit-gilgit-baltistan) for each season.",
       },
       {
         type: "p",
@@ -641,7 +641,7 @@ const RAW_POSTS: RawPost[] = [
       "Spring blossom, summer high country, autumn gold and winter skiing — which months open which valleys, from our notes on every destination.",
     category: "Planning",
     publishDate: "2026-10-06",
-    modifiedDate: "2026-12-28",
+    modifiedDate: "2026-12-31",
     featuredImage: "/Images/tours/borith-seabuckthorn-october.png",
     featuredImageSize: { width: 1248, height: 832 },
     featuredImageAlt: "Orange sea-buckthorn berries in October with snow-capped peaks beyond",
@@ -667,12 +667,12 @@ const RAW_POSTS: RawPost[] = [
       { type: "h2", text: "Summer (June–September): the high country opens" },
       {
         type: "p",
-        text: "Most of the high routes are only clear of snow in summer. [Fairy Meadows](/destinations/fairy-meadows), Rakaposhi Base Camp, Shimshal Valley, Minapin Glacier, Phander Valley, Haramosh Valley and the Naltar lakes all open in June and run through September. [Khunjerab Pass](/destinations/khunjerab-pass) is open from May to September, and the road-accessible valleys of Ghizer and Yasin also run May–September. Rush Lake's high trail is reliably clear only from July to September.",
+        text: "Most of the high routes are only clear of snow in summer. [Fairy Meadows](/destinations/fairy-meadows), Rakaposhi Base Camp, Shimshal Valley, Minapin Glacier, Phander Valley, Haramosh Valley and the Naltar lakes all open in June and run through September. [Khunjerab Pass](/destinations/khunjerab-pass) is usually clear of snow from May to October, and the road-accessible valleys of Ghizer and Yasin also run May–September. Rush Lake's high trail is reliably clear only from July to September.",
       },
       {
         type: "callout",
         title: "Deosai is a short season",
-        text: "[Deosai](/destinations/deosai-plains) is open from July to September only — it is snowbound and closed the rest of the year. From July the plains fill with wildflowers.",
+        text: "[Deosai](/destinations/deosai-plains) usually opens in June and closes with the snow in October or November. July to September is the safest time to plan for. From July the plains fill with wildflowers.",
       },
       { type: "h2", text: "Autumn (September–October): gold in the valleys" },
       {
@@ -690,9 +690,9 @@ const RAW_POSTS: RawPost[] = [
         items: [
           "Hunza blossom: mid-March to late April",
           "Hunza autumn orchards: September–October",
-          "Khunjerab Pass: May–September",
+          "Khunjerab Pass: May–October",
           "Fairy Meadows: June–September",
-          "Deosai Plains: July–September only",
+          "Deosai Plains: best July–September, usually open June–October",
           "Skardu & Katpana: April–October, clearest contrast in autumn",
           "Naltar skiing: December–February",
         ],
@@ -821,14 +821,15 @@ const RAW_POSTS: RawPost[] = [
     districts: ["skardu"],
     title: "Deosai Plains: the Land of Giants",
     excerpt:
-      "A plateau above 4,000 metres that is open only from July to September — brown bears, wildflowers and Sheosar Lake on one of the highest plateaus in the world.",
+      "A plateau above 4,000 metres that is best from July to September — brown bears, wildflowers and Sheosar Lake on one of the highest plateaus in the world.",
     category: "Nature",
     publishDate: "2026-09-08",
+    modifiedDate: "2026-12-31",
     featuredImage: "/Images/tours/deosai(4).png",
     featuredImageSize: { width: 1200, height: 896 },
     featuredImageAlt: "Wildflowers and a still lake across Deosai's open plateau under a big sky",
     seoDescription:
-      "Deosai Plains, above 4,000 m, open July–September only: Himalayan brown bears, wildflowers, Sheosar Lake and our 3-day wildlife safari from Skardu.",
+      "Deosai Plains, above 4,000 m, best July–September: Himalayan brown bears, wildflowers, Sheosar Lake and our 3-day wildlife safari from Skardu.",
     keywords: [
       "Deosai Plains",
       "Deosai National Park season",
@@ -844,7 +845,7 @@ const RAW_POSTS: RawPost[] = [
       { type: "h2", text: "A very short season" },
       {
         type: "p",
-        text: "Deosai can only be visited from July to September. The plateau is snowbound and closed the rest of the year, which is part of why it feels so untouched. From July the plains erupt in wildflowers, drawing photographers to a landscape that looks completely different from its stark spring appearance.",
+        text: "The best time for Deosai is July to September. The roads usually open in June, and snow closes them again in October or November, which is part of why it feels so untouched. From July the plains erupt in wildflowers, drawing photographers to a landscape that looks completely different from its stark spring appearance.",
       },
       { type: "h2", text: "The Himalayan brown bear" },
       {
@@ -859,7 +860,7 @@ const RAW_POSTS: RawPost[] = [
       { type: "h2", text: "Getting there" },
       {
         type: "p",
-        text: "Deosai is about two to three hours by road from [Skardu](/destinations/skardu-katpana), via a high mountain pass into the park.",
+        text: "Deosai is 1.5 to 3 hours by 4×4 from [Skardu](/destinations/skardu-katpana), by way of Sadpara Lake.",
       },
       { type: "h2", text: "The Deosai Wildlife Safari" },
       {
