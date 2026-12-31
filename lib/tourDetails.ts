@@ -5,7 +5,6 @@ import type { MenuRegionId } from "@/lib/destinationMenu";
 import type { DistrictSlug } from "@/lib/districts";
 
 export type TourStat = { value: string; label: string; iconId: StatIconId };
-export type TourGuide = { name: string; role: string; bio: string; from: string; to: string; avatar?: string };
 export type TourItineraryDay = { day: string; title: string; tag: string; description: string };
 export type TourPhoto = { caption: string; tag: string; from: string; to: string; image?: string };
 
@@ -63,30 +62,15 @@ export type TourDetail = {
   statsHeading: string;
   statsDescription: string;
   stats: TourStat[];
-  guidesIntro: string;
-  guides: TourGuide[];
   itineraryHeading: string;
   itinerary: TourItineraryDay[];
   galleryIntro: string;
   photos: TourPhoto[];
-  quote: string;
-  quoteAuthor: string;
   ctaEyebrow: string;
   ctaHeading: string;
   ctaText: string;
   theme: TourTheme;
 };
-
-const AVATAR_HUES: [string, string][] = [
-  ["from-rose-300", "to-forest"],
-  ["from-amber-300", "to-forest"],
-  ["from-teal-300", "to-forest"],
-  ["from-purple-300", "to-forest"],
-  ["from-sky-300", "to-forest"],
-  ["from-emerald-300", "to-forest"],
-  ["from-indigo-300", "to-forest"],
-  ["from-orange-300", "to-forest"],
-];
 
 const PHOTO_HUES: [string, string][] = [
   ["from-amber-300/70", "to-forest"],
@@ -98,45 +82,6 @@ const PHOTO_HUES: [string, string][] = [
   ["from-sky-300/70", "to-forest"],
   ["from-indigo-300/70", "to-forest"],
 ];
-
-const FEMALE_GUIDE_FIRST_NAMES = new Set([
-  "Amina", "Zarina", "Nusrat", "Rukhsana", "Farida", "Salma", "Dilshad", "Sultana", "Zeenat", "Shabana", "Alia",
-  "Sofia", "Nargis", "Rabia", "Sana", "Faiza", "Nasreen", "Sabira", "Yasmeen", "Perveen", "Gulnaz",
-]);
-const MALE_AVATARS = ["/Images/tours/Ali-raza.png", "/Images/tours/Daniel-reyes-face.jpg"];
-const FEMALE_AVATARS = [
-  "/Images/tours/Sarah-khan.png",
-  "/Images/tours/ayesha-malik.png",
-  "/Images/tours/Ayesha-khan.jpg",
-  "/Images/tours/mera-mire.jpg",
-];
-
-function guides(rows: [string, string, string][]): TourGuide[] {
-  let maleCount = 0;
-  let femaleCount = 0;
-  const hasAli = rows.some(([name]) => name === "Ali Raza");
-  return rows.map(([name, role, bio], i) => {
-    const female = FEMALE_GUIDE_FIRST_NAMES.has(name.split(" ")[0]);
-    // Ali Raza's own portrait is Ali-raza.png; other male guides on that tour take the remaining portrait.
-    const avatar =
-      name === "Ali Raza"
-        ? MALE_AVATARS[0]
-        : female
-          ? FEMALE_AVATARS[femaleCount++ % FEMALE_AVATARS.length]
-          : MALE_AVATARS[(maleCount++ + (hasAli ? 1 : 0)) % MALE_AVATARS.length];
-    return { ...guideBase(name, role, bio, i), avatar };
-  });
-}
-
-function guideBase(name: string, role: string, bio: string, i: number): TourGuide {
-  return ({
-    name,
-    role,
-    bio,
-    from: AVATAR_HUES[i % AVATAR_HUES.length][0],
-    to: AVATAR_HUES[i % AVATAR_HUES.length][1],
-  });
-}
 
 function photos(rows: [string, string, string?][]): TourPhoto[] {
   return rows.map(([caption, tag, image], i) => ({
@@ -325,30 +270,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       { value: "400+ Yrs", label: "Orchard Heritage", iconId: "orchard" },
       { value: "12", label: "Max Group Size", iconId: "users" },
     ],
-    guidesIntro:
-      "Every group travels with people who call this valley home — leading you through orchards, forts, and mountain passes, and sharing the quiet rhythms of Gilgit-Baltistan along the way.",
-    guides: guides([
-      [
-        "Karim Nasir",
-        "Lead Mountain Guide",
-        "Born and raised in Karimabad, Karim has guided trekkers through Hunza's valleys and passes for over fifteen years.",
-      ],
-      [
-        "Amina Baig",
-        "Cultural Heritage Guide",
-        "A historian by training, Amina brings five centuries of Altit and Baltit's stories to life at every stop.",
-      ],
-      [
-        "Sher Ali",
-        "Orchard & Homestay Host",
-        "Sher's family orchard has bloomed for four generations — he welcomes every group to share tea beneath the blossoms.",
-      ],
-      [
-        "Zarina Karim",
-        "Logistics & Photography Guide",
-        "Zarina scouts the season's best blossom viewpoints and makes sure every transfer and timing runs smoothly.",
-      ],
-    ]),
     itineraryHeading: "Five days among the blossoms",
     itinerary: [
       {
@@ -397,9 +318,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       ["Altit's Stone Village", "Altit Orchards", "/Images/tours/altit-khuns-stone-lanes.png"],
       ["Rakaposhi at Dusk", "Karimabad", "/Images/tours/rakaposhi-at-golden-hour.png"],
     ]),
-    quote:
-      "We timed our whole trip around this one, and it was worth it — walking beneath blossoms with Rakaposhi behind them is something photographs never quite capture.",
-    quoteAuthor: "A guest from Lahore",
     ctaEyebrow: "Limited spring dates",
     ctaHeading: "Ready to see Hunza in bloom?",
     ctaText:
@@ -441,30 +359,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       { value: "2", label: "Glaciers Crossed", iconId: "snow" },
       { value: "10", label: "Max Group Size", iconId: "users" },
     ],
-    guidesIntro:
-      "Every group trekking to Rakaposhi Base Camp travels with certified high-altitude guides who know the glacier crossings, camp sites, and acclimatisation schedule by heart.",
-    guides: guides([
-      [
-        "Iqbal Shah",
-        "Lead Trekking Guide",
-        "A licensed high-altitude guide from Nagar, Iqbal has led over sixty expeditions to Rakaposhi Base Camp.",
-      ],
-      [
-        "Rehmat Ali",
-        "Glacier & Safety Guide",
-        "Trained with Pakistan's Alpine Club, Rehmat reads the Hopar icefall better than anyone in the valley.",
-      ],
-      [
-        "Bashir Khan",
-        "Camp & Logistics Manager",
-        "Bashir has run high-altitude kitchens for two decades, keeping trekking groups fed and warm above 3,000 metres.",
-      ],
-      [
-        "Nusrat Karim",
-        "Acclimatisation & First Aid",
-        "A certified wilderness first responder, Nusrat oversees the trek's rest days and daily altitude checks.",
-      ],
-    ]),
     itineraryHeading: "Seven days to base camp",
     itinerary: [
       {
@@ -523,9 +417,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       ["Minapin Village Descent", "Minapin", "/Images/tours/minapin(5).png"],
       ["Passu Cones at Sunset", "Passu", "/Images/tours/cones-lit-amber-at-sunset.png"],
     ]),
-    quote:
-      "Standing at base camp with Rakaposhi's ice face right above us — I've never felt smaller or more awake. Worth every step.",
-    quoteAuthor: "A trekker from Islamabad",
     ctaEyebrow: "Strenuous · limited spots",
     ctaHeading: "Ready to stand beneath a giant?",
     ctaText: "Base camp season is short and group size is capped at ten — reserve your place before summer fills up.",
@@ -564,30 +455,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       { value: "24", label: "Mirs Ruled from Baltit", iconId: "flag" },
       { value: "14", label: "Max Group Size", iconId: "users" },
     ],
-    guidesIntro:
-      "This tour travels with people who grew up in Hunza's old towns and forts — historians, conservators, and artisans who make eight centuries feel close.",
-    guides: guides([
-      [
-        "Ghulam Abbas",
-        "Lead Heritage Guide",
-        "A trained conservator who worked on Baltit Fort's restoration, Ghulam knows every carved beam and hidden stairwell.",
-      ],
-      [
-        "Rukhsana Baig",
-        "Craft & Artisan Guide",
-        "Rukhsana connects visitors with Hunza's weavers and woodcarvers, many from families working the same craft for generations.",
-      ],
-      [
-        "Wazir Jan",
-        "Old Town Walking Guide",
-        "Wazir grew up in Altit's old town and leads its narrow lanes and bazaars from memory, not a map.",
-      ],
-      [
-        "Farida Shah",
-        "Storyteller & Historian",
-        "A local historian, Farida specialises in the oral histories and legends passed down around Hunza's royal courts.",
-      ],
-    ]),
     itineraryHeading: "Four days through Hunza's heritage",
     itinerary: [
       {
@@ -626,8 +493,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       ["Restored Royal Interior", "Karimabad", "/Images/tours/the-restored-royal-chambers.png"],
       ["Royal Garden at Altit", "Altit", "/Images/tours/the-restored-royal-garden.png"],
     ]),
-    quote: "Walking through Baltit Fort felt like reading a history book with your feet. Our guide made eight centuries feel like yesterday.",
-    quoteAuthor: "A visitor from Lahore",
     ctaEyebrow: "Year-round departures",
     ctaHeading: "Ready to walk through history?",
     ctaText: "Small groups keep every fort tour personal — reserve your place on the next departure.",
@@ -666,29 +531,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       { value: "9th", label: "Highest Peak on Earth", iconId: "snow" },
       { value: "10", label: "Max Group Size", iconId: "users" },
     ],
-    guidesIntro: "This trip travels with local camping and trail guides from Diamer who know every safe pitch beneath the Rakhiot Face.",
-    guides: guides([
-      [
-        "Fazal Rahim",
-        "Lead Camping Guide",
-        "Fazal has guided trekking and camping groups through Diamer's valleys for over a decade, and knows every safe pitch beneath the Rakhiot Face.",
-      ],
-      [
-        "Shakeel Abbas",
-        "Wilderness Cook",
-        "Shakeel runs the camp kitchen, turning simple ingredients into hearty meals at altitude, fireside every night.",
-      ],
-      [
-        "Naveed Baig",
-        "Trail & Safety Guide",
-        "Naveed manages trail safety and river crossings on the approach to Fairy Meadows and beyond.",
-      ],
-      [
-        "Imran Shah",
-        "Local Naturalist",
-        "Imran points out the alpine flora and wildlife of Fairy Meadows' forests, from pine martens to summer wildflowers.",
-      ],
-    ]),
     itineraryHeading: "Three days beneath the summit",
     itinerary: [
       {
@@ -720,8 +562,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       ["Evening Campfire", "Camp", "/Images/tours/kutwal(4).png"],
       ["Pastures on the Way Up", "Chilas", "/Images/tours/kutwal(3).png"],
     ]),
-    quote: "Falling asleep with Nanga Parbat's face lit by the last light, then waking up to it again — nothing else compares.",
-    quoteAuthor: "A camper from Karachi",
     ctaEyebrow: "Small groups only",
     ctaHeading: "Ready to camp beneath a giant?",
     ctaText: "Group size is kept small for a quieter camp — reserve your spot for the next departure.",
@@ -760,29 +600,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       { value: "2,600 m", label: "Borith Lake Altitude", iconId: "drop" },
       { value: "10", label: "Max Group Size", iconId: "users" },
     ],
-    guidesIntro: "This trek travels with guides from Passu village itself, who grew up beneath the Cathedral Peaks.",
-    guides: guides([
-      [
-        "Alam Jan",
-        "Lead Trekking Guide",
-        "Alam grew up in Passu village at the glacier's foot and has led treks through this valley for eighteen years.",
-      ],
-      [
-        "Salma Karim",
-        "Glacier Route Guide",
-        "Salma specialises in glacier navigation and reads the Passu Glacier's shifting moraine better than any map.",
-      ],
-      [
-        "Yasir Hussain",
-        "High Camp Manager",
-        "Yasir sets and runs every high camp on this route, from Borith Lake to the glacier's edge.",
-      ],
-      [
-        "Dilshad Begum",
-        "Local Naturalist & Cook",
-        "Dilshad cooks trailside meals and points out the valley's high-altitude birdlife along the way.",
-      ],
-    ]),
     itineraryHeading: "Six days through the Cathedral skyline",
     itinerary: [
       {
@@ -831,8 +648,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       ["Beneath the Spires", "Glacier Camp", "/Images/tours/passu-cones.jpg"],
       ["Hunza Stone Village Rooftops", "Passu", "/Images/tours/altit-khuns-stone-lanes.png"],
     ]),
-    quote: "The Cathedral Peaks don't look real until you're standing beneath them — like the mountains grew spires overnight.",
-    quoteAuthor: "A trekker from Peshawar",
     ctaEyebrow: "Strenuous · limited spots",
     ctaHeading: "Ready for the Cathedral skyline?",
     ctaText: "This route is graded strenuous and capped at ten trekkers — reserve early for summer dates.",
@@ -871,29 +686,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       { value: "8,126 m", label: "Nanga Parbat Summit", iconId: "snow" },
       { value: "12", label: "Max Group Size", iconId: "users" },
     ],
-    guidesIntro: "This trek travels with guides who know the Fairy Meadows to Base Camp route in every season.",
-    guides: guides([
-      [
-        "Karim Dad",
-        "Lead Trekking Guide",
-        "Karim has led the Fairy Meadows to Base Camp route for over a decade, knowing its every stream crossing and campsite.",
-      ],
-      [
-        "Sultana Rani",
-        "Trail & Safety Guide",
-        "Sultana oversees trail safety and river crossings, particularly on the glacial-melt sections later in summer.",
-      ],
-      [
-        "Anwar Sheikh",
-        "Camp Manager",
-        "Anwar runs the group's camps from Fairy Meadows to Base Camp, keeping meals hot at altitude.",
-      ],
-      [
-        "Zeenat Gul",
-        "Local Naturalist",
-        "Zeenat guides groups through the meadows' alpine flora, pointing out edelweiss and summer wildflowers along the trail.",
-      ],
-    ]),
     itineraryHeading: "Four days to base camp",
     itinerary: [
       {
@@ -930,8 +722,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       ["Meadow Reflections", "Fairy Meadows", "/Images/tours/Fairy-meadows.jpg"],
       ["The Road Out", "Chilas", "/Images/tours/shimsal-road.png"],
     ]),
-    quote: "Four days, and by the end Nanga Parbat felt close enough to touch. The meadows alone were worth the trip.",
-    quoteAuthor: "A trekker from Rawalpindi",
     ctaEyebrow: "Moderate · big views",
     ctaHeading: "Ready to reach Base Camp?",
     ctaText: "A moderate trek with big rewards — reserve your place before summer dates fill.",
@@ -970,29 +760,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       { value: "50+", label: "Brown Bears Estimated", iconId: "paw" },
       { value: "10", label: "Max Group Size", iconId: "users" },
     ],
-    guidesIntro: "This safari travels with Deosai National Park rangers and naturalists who track the plateau's wildlife year-round.",
-    guides: guides([
-      [
-        "Ghulam Hussain",
-        "Lead Wildlife Guide",
-        "A Deosai National Park ranger for over a decade, Ghulam has tracked and logged the plateau's brown bear population for years.",
-      ],
-      [
-        "Shabana Kausar",
-        "Naturalist & Botanist",
-        "Shabana specialises in Deosai's alpine flora, guiding groups through the plateau's short but spectacular wildflower season.",
-      ],
-      [
-        "Tariq Mehmood",
-        "Safari Driver & Spotter",
-        "Tariq has driven Deosai's tracks for fifteen years and has an eye for movement across the plateau most people miss.",
-      ],
-      [
-        "Alia Baig",
-        "Camp & Logistics Host",
-        "Alia manages the safari's camp comforts, from hot meals to warm tents on the high plateau's cold nights.",
-      ],
-    ]),
     itineraryHeading: "Three days on the plateau",
     itinerary: [
       {
@@ -1023,8 +790,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       ["Camp at the Plateau's Edge", "Camp", "/Images/tours/ramalake(4).png"],
       ["Green Summer Plains", "Deosai Plains", "/Images/tours/deosai.png"],
     ]),
-    quote: "We watched a brown bear cross the plateau at dusk from maybe two hundred metres — completely unforgettable, and handled so responsibly by our guides.",
-    quoteAuthor: "A visitor from Islamabad",
     ctaEyebrow: "Wildlife never guaranteed",
     ctaHeading: "Ready to meet the land of giants?",
     ctaText: "Wildlife sightings are never guaranteed, but Deosai rarely disappoints — reserve your place.",
@@ -1063,29 +828,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       { value: "7,000+ m", label: "Surrounding Peaks", iconId: "peak" },
       { value: "12", label: "Max Group Size", iconId: "users" },
     ],
-    guidesIntro: "This expedition travels with Skardu-based guides who know Sarfaranga's dunes and Baltistan's river valleys well.",
-    guides: guides([
-      [
-        "Manzoor Hussain",
-        "Lead Expedition Guide",
-        "Manzoor has guided groups through Sarfaranga's dunes and Skardu's valleys for over a decade.",
-      ],
-      [
-        "Sofia Baltistani",
-        "Cultural & River Guide",
-        "Sofia guides river-side sections of the trip and shares Baltistan's Tibetan-influenced culture and history.",
-      ],
-      [
-        "Javed Iqbal",
-        "Jeep & Dune Driver",
-        "Javed has driven Sarfaranga's shifting sands longer than almost anyone in Skardu.",
-      ],
-      [
-        "Nargis Fida",
-        "Local Photographer & Host",
-        "Nargis scouts the desert's best light for photography and hosts the group's evening camps.",
-      ],
-    ]),
     itineraryHeading: "Five days across the cold desert",
     itinerary: [
       {
@@ -1128,8 +870,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       ["Shigar Valley Orchards", "Shigar", "/Images/tours/shigar(1).png"],
       ["Jeep Tracks Across the Dunes", "Sarfaranga", "/Images/tours/sarfaranga-desert.jpg"],
     ]),
-    quote: "Sand dunes with snow peaks behind them — it looked photoshopped until I was standing in it. One of the strangest, most beautiful places I've seen.",
-    quoteAuthor: "A traveller from Karachi",
     ctaEyebrow: "Unlike anywhere else",
     ctaHeading: "Ready for dunes above the clouds?",
     ctaText: "A landscape unlike anywhere else in Pakistan — reserve your place on the next departure.",
@@ -1169,29 +909,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       { value: "3", label: "Villages Visited", iconId: "flag" },
       { value: "14", label: "Max Group Size", iconId: "users" },
     ],
-    guidesIntro: "This trail travels with Baltistan-based historians and local families who welcome visitors into Shigar's villages.",
-    guides: guides([
-      [
-        "Hassan Baltistani",
-        "Lead Heritage Guide",
-        "Hassan specialises in Baltistan's Tibetan-influenced architecture and has guided Shigar Fort tours for over a decade.",
-      ],
-      [
-        "Rabia Shigri",
-        "Village & Orchard Guide",
-        "Rabia connects visitors with Shigar's farming families during the valley's autumn harvest season.",
-      ],
-      [
-        "Ali Raza",
-        "Old Mosque Guide",
-        "Ali is a caretaker's son at the Amburiq Mosque and knows its woodwork and history intimately.",
-      ],
-      [
-        "Sana Kazmi",
-        "Local Historian",
-        "Sana researches Baltistan's royal history and shares the stories behind Shigar's forts and family lineages.",
-      ],
-    ]),
     itineraryHeading: "Four days through Shigar's heritage",
     itinerary: [
       {
@@ -1228,8 +945,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       ["Old Town Stone Lanes", "Shigar", "/Images/tours/shigar(3).png"],
       ["Village Irrigation Channels", "Shigar", "/Images/tours/shigar(1).png"],
     ]),
-    quote: "Shigar Fort felt like stepping into another century — and the walnut harvest happening around us made it feel alive, not like a museum.",
-    quoteAuthor: "A visitor from Lahore",
     ctaEyebrow: "Best in autumn harvest",
     ctaHeading: "Ready to explore Shigar's heritage?",
     ctaText: "Best timed with the autumn harvest — reserve your place on the next departure.",
@@ -1268,29 +983,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       { value: "8,000+ m", label: "Surrounding Peaks", iconId: "peak" },
       { value: "14", label: "Max Group Size", iconId: "users" },
     ],
-    guidesIntro: "This escape travels with local boat and orchard guides who know the lake and valley at every hour of the day.",
-    guides: guides([
-      [
-        "Shaukat Nazir",
-        "Lead Lake Guide",
-        "Shaukat runs boat excursions on Attabad Lake and knows its best photo spots and swimming coves.",
-      ],
-      [
-        "Faiza Karim",
-        "Karimabad Orchard Guide",
-        "Faiza guides gentle walks through Karimabad's autumn orchards, timed to the fruit harvest.",
-      ],
-      [
-        "Rashid Baig",
-        "Viewpoint & Photography Guide",
-        "Rashid scouts the valley's best sunset viewpoints over the lake and surrounding peaks.",
-      ],
-      [
-        "Nasreen Ali",
-        "Guesthouse & Hospitality Host",
-        "Nasreen manages the group's lakeside stays, known locally for her hospitality and home-cooked meals.",
-      ],
-    ]),
     itineraryHeading: "Three easy days by the water",
     itinerary: [
       {
@@ -1321,8 +1013,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       ["Viewpoint Above the Lake", "Attabad Lake", "/Images/tours/baskochi.png"],
       ["Mountain Reflections on the Lake", "Attabad Lake", "/Images/tours/bare-rock-walls-around-the-lake.png"],
     ]),
-    quote: "Attabad Lake's colour doesn't look real in photos — and it's even more surreal in person. The most relaxing three days of our whole Pakistan trip.",
-    quoteAuthor: "A traveller from Islamabad",
     ctaEyebrow: "Our gentlest trip",
     ctaHeading: "Ready for turquoise water and golden orchards?",
     ctaText: "Our gentlest trip on the calendar — reserve your place for the next departure.",
@@ -1361,29 +1051,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       { value: "2", label: "Countries at the Pass", iconId: "snow" },
       { value: "14", label: "Max Group Size", iconId: "users" },
     ],
-    guidesIntro: "This expedition travels with Hunza-based drivers and guides who know the Karakoram Highway's every switchback.",
-    guides: guides([
-      [
-        "Aziz Karim",
-        "Lead Expedition Guide",
-        "Aziz has driven the Karakoram Highway to Khunjerab for over fifteen years and knows its every switchback.",
-      ],
-      [
-        "Sabira Jan",
-        "Wildlife Spotting Guide",
-        "Sabira watches for ibex and Marco Polo sheep along Khunjerab National Park's slopes during the drive.",
-      ],
-      [
-        "Naeem Sher",
-        "High-Altitude Logistics",
-        "Naeem manages altitude comfort and timing for the group's short but high crossing.",
-      ],
-      [
-        "Yasmeen Baig",
-        "Border Region Historian",
-        "Yasmeen shares the Silk Road history of the Karakoram Highway and Khunjerab's role connecting Central and South Asia.",
-      ],
-    ]),
     itineraryHeading: "Two days to the highest border",
     itinerary: [
       {
@@ -1409,8 +1076,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       ["Highway Toward Sost", "Sost", "/Images/tours/the-rerouted-karakoram-highway.png"],
       ["Snow-Capped Peaks Along the Route", "Karakoram Highway", "/Images/tours/khunjerab-barren-peaks.png"],
     ]),
-    quote: "Standing at the highest paved border on Earth, snow on both sides — a short trip that felt genuinely epic.",
-    quoteAuthor: "A traveller from Rawalpindi",
     ctaEyebrow: "Short & spectacular",
     ctaHeading: "Ready for the roof of the highway?",
     ctaText: "A short, spectacular trip — reserve your place for the next departure.",
@@ -1449,29 +1114,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       { value: "3,050 m", label: "Naltar Elevation", iconId: "peak" },
       { value: "12", label: "Max Group Size", iconId: "users" },
     ],
-    guidesIntro: "This circuit travels with Ghizer-based guides who know Phander and Naltar's lakes and trails intimately.",
-    guides: guides([
-      [
-        "Sarwar Khan",
-        "Lead Circuit Guide",
-        "Sarwar has guided groups through Ghizer's valleys for over a decade, from Phander's shoreline to Naltar's high lakes.",
-      ],
-      [
-        "Perveen Shah",
-        "Local Culture Guide",
-        "Perveen shares Ghizer's distinct Khowar and Shina cultural traditions along the route.",
-      ],
-      [
-        "Iftikhar Baig",
-        "Naltar Lakes Guide",
-        "Iftikhar knows the short but steep trails between Naltar's three lakes better than anyone in the valley.",
-      ],
-      [
-        "Gulnaz Rehman",
-        "Lodge & Hospitality Host",
-        "Gulnaz manages the circuit's lakeside stays, known for her hospitality on both sides of the route.",
-      ],
-    ]),
     itineraryHeading: "Four days between two lake valleys",
     itinerary: [
       {
@@ -1508,8 +1150,6 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
       ["Naltar Valley Trail", "Naltar", "/Images/tours/nalter(2).png"],
       ["Blue-Green Alpine Water", "Naltar", "/Images/tours/nalter(3).png"],
     ]),
-    quote: "Naltar's lakes change colour as you walk between them — turquoise, then jade, then almost black. Phander was the perfect, quiet start to the trip.",
-    quoteAuthor: "A traveller from Peshawar",
     ctaEyebrow: "Fewer crowds",
     ctaHeading: "Ready for Gilgit-Baltistan's quieter side?",
     ctaText: "Fewer crowds, equally stunning — reserve your place for the next departure.",

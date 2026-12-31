@@ -8,8 +8,6 @@ export type DestinationDetailContent = {
   famousFor: FamousForItem[];
   bestTime: string;
   howToReach: string;
-  quote: string;
-  quoteAuthor: string;
   gallery: GalleryTile[];
 };
 
@@ -40,8 +38,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "Late March to early April for blossom, September–October for golden autumn orchards",
     howToReach: "About 2.5 hours by road from Gilgit, or 16 to 19 hours of driving from Islamabad along the Karakoram Highway, best split over two days.",
-    quote: "Karimabad felt like stepping into a painting — every rooftop had orchards, every corner had a view of Rakaposhi.",
-    quoteAuthor: "A traveler from Lahore",
     gallery: [
       {
         tag: "Old Town",
@@ -100,8 +96,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "Year-round; clearest mountain views in autumn (September–November)",
     howToReach: "A 10–15 minute uphill walk from central Karimabad, or a short drive to the fort's parking area.",
-    quote: "Standing on the watchtower, you understand immediately why the Mirs chose this exact spot.",
-    quoteAuthor: "A visitor from Karachi",
     gallery: [
       {
         tag: "Facade",
@@ -160,8 +154,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "April–October for garden bloom and clear cliffside views",
     howToReach: "About 15 minutes by road from Karimabad, in the village of Altit.",
-    quote: "The oldest monument in Hunza, perched on a sheer cliff above the river since the 11th century.",
-    quoteAuthor: "Local heritage guide",
     gallery: [
       {
         tag: "Cliffside",
@@ -220,8 +212,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "May–October, when the water is calmest and the sky is clearest",
     howToReach: "About 1.5–2 hours north of Karimabad along the Karakoram Highway, just past Hussaini.",
-    quote: "A brilliant turquoise lake born from a 2010 landslide, now crossed by boat beneath the Karakoram Highway.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       {
         tag: "Turquoise Water",
@@ -280,8 +270,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "April–October, with the clearest peak visibility in early morning light",
     howToReach: "About 1.5 hours north of Karimabad along the Karakoram Highway, near Passu village.",
-    quote: "Jagged cathedral peaks rising straight from the valley floor — one of the most photographed skylines in the north.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       {
         tag: "Skyline",
@@ -340,8 +328,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "May–September, when the pass is open and free of heavy snow",
     howToReach: "About 2 hours north of Sost along the Karakoram Highway, roughly 4–5 hours from Karimabad.",
-    quote: "The highest paved border crossing in the world, where the Karakoram Highway meets China at 4,700 metres.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       {
         tag: "The Pass",
@@ -400,8 +386,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "May–October, with autumn colour along the shoreline in September–October",
     howToReach: "A 20–30 minute drive up a side road from Hussaini, off the Karakoram Highway.",
-    quote: "A saline lake above Hussaini, ringed by willow and sea buckthorn, with views up to the Passu glaciers.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       {
         tag: "Lakeshore",
@@ -460,8 +444,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "June–September, when the access road and high pastures are clear",
     howToReach: "A 2–3 hour drive from the Karakoram Highway near Passu, along a dedicated cliffside access road.",
-    quote: "One of the most remote settlements in the Karakoram, reached by a cliffside road above the Shimshal River.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       {
         tag: "The Road",
@@ -520,8 +502,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "June–September, when the high pasture trail is clear of snow",
     howToReach: "Trailhead is about 1 hour from Karimabad near Ghulmet village, on the Nagar side of the valley.",
-    quote: "A trek through pine forest and high pasture to the foot of Rakaposhi, one of the world's most dramatic peaks.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       {
         tag: "Trailhead",
@@ -580,8 +560,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "May–October, avoiding the coldest winter months",
     howToReach: "About 1.5 hours from Karimabad via the Nagar road, then a short walk from the village.",
-    quote: "A glacier valley within walking distance of the village, framed by Diran and Spantik on either side.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       { tag: "Glacier Ice", caption: "Hopar's accessible ice field", from: "from-sky-700/30", to: "to-night", image: "/Images/tours/minapin(4).png" },
       { tag: "Diran Peak", caption: "Diran rising above the valley", from: "from-slate-600/30", to: "to-forest", image: "/Images/tours/minapin(2).png" },
@@ -616,8 +594,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "July–September, the only window when the high trail is reliably clear",
     howToReach: "A 2–3 day trek from Nagar's Miar or Hopar villages, requiring a guide and proper altitude acclimatisation.",
-    quote: "One of the highest alpine lakes in the world, reached by a high-altitude trek above Nagar's glaciers.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       {
         tag: "The Lake",
@@ -676,8 +652,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "June–September for the clearest trail and glacier conditions",
     howToReach: "About 1.5 hours from Karimabad via the Nagar road to Minapin village, then on foot.",
-    quote: "A classic trailhead into the Karakoram, with Diran Peak rising directly above the ice.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       {
         tag: "Glacier",
@@ -736,8 +710,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "May–September, when the high routes connecting the valley are open",
     howToReach: "About 3–4 hours by road from Gilgit, via the Ghizer valley road.",
-    quote: "A secluded valley of green fields, traditional villages, and dramatic mountain scenery.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       { tag: "Fields", caption: "Terraced farmland in Yasin", from: "from-lime-700/30", to: "to-night", image: "/Images/tours/yasin(2).png" },
       { tag: "Valley", caption: "Green fields along the river", from: "from-amber-700/30", to: "to-forest", image: "/Images/tours/yasin(3).png" },
@@ -772,8 +744,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "June–September for orchard harvest and calm lake conditions",
     howToReach: "About 3.5 hours by road from Gilgit, past Gupis along the Ghizer valley road.",
-    quote: "A hidden valley of lakes and orchards in Ghizer, where still turquoise water sits beneath quiet peaks.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       { tag: "Lake", caption: "Phander's still turquoise water", from: "from-cyan-600/30", to: "to-night", image: "/Images/tours/phander(1).png" },
       { tag: "Autumn Colour", caption: "Golden poplars along the river", from: "from-lime-700/30", to: "to-forest", image: "/Images/tours/phander(2).png" },
@@ -808,8 +778,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "June–September for the lakes and forest colour; December–February for skiing",
     howToReach: "About 2 hours by road from Gilgit, via a scenic side valley off the main Hunza road.",
-    quote: "Pine forests and a chain of colourful alpine lakes make Naltar one of the north's most vivid landscapes.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       { tag: "Alpine Lakes", caption: "Naltar's chain of colour", from: "from-emerald-600/30", to: "to-night", image: "/Images/tours/nalter(1).png" },
       { tag: "Pine Forest", caption: "Dense forest along the trail", from: "from-green-dark", to: "to-forest", image: "/Images/tours/nalter(2).png" },
@@ -844,8 +812,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "April–October, with the clearest desert-and-mountain contrast in autumn",
     howToReach: "Domestic flights connect Skardu to Islamabad, or a 20–24 hour road journey via the Karakoram Highway.",
-    quote: "Cold desert dunes beside turquoise lakes, surrounded by dramatic mountain scenery.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       { tag: "Dunes", caption: "Katpana's cold desert sand", from: "from-amber-600/30", to: "to-night", image: "/Images/tours/skardu-kaptana(1).png" },
       { tag: "Lake", caption: "Turquoise water near Skardu", from: "from-cyan-600/30", to: "to-forest", image: "/Images/tours/skardu-kaptan(5).png" },
@@ -880,8 +846,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "July–September only — the plateau is snowbound and closed the rest of the year",
     howToReach: "About 2–3 hours by road from Skardu, via a high mountain pass into the park.",
-    quote: "The Land of Giants — vast alpine plains where wild landscapes stretch beneath an endless sky.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       { tag: "The Plateau", caption: "Deosai's endless open plains", from: "from-lime-700/30", to: "to-night", image: "/Images/tours/deosai(1).png" },
       { tag: "Wildlife", caption: "Himalayan brown bear habitat", from: "from-amber-800/30", to: "to-forest", image: "/Images/tours/deosai(2).png" },
@@ -916,8 +880,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "April–October, calmest and clearest in early morning",
     howToReach: "About 1 hour by road from Skardu.",
-    quote: "A still turquoise lake near Skardu, its glassy water mirroring the pine forest and cliffs around it.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       { tag: "Lake", caption: "Kachura's turquoise water", from: "from-cyan-600/30", to: "to-night", image: "/Images/tours/kachura(1).png" },
       { tag: "Reflections", caption: "Pine forest mirrored on the surface", from: "from-green-dark", to: "to-forest", image: "/Images/tours/kachura(2).png" },
@@ -952,8 +914,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "June–September, when the jeep track and trekking trail are open",
     howToReach: "A jeep ride from Raikot Bridge on the Karakoram Highway, followed by a 2–3 hour trek.",
-    quote: "Alpine meadows at the foot of Nanga Parbat, wrapped in pine forest and morning mist.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       { tag: "Meadow", caption: "Fairy Meadows beneath Nanga Parbat", from: "from-green-dark", to: "to-night", image: "/Images/tours/fairymeadows(1).png" },
       { tag: "Nanga Parbat", caption: "The Killer Mountain's face", from: "from-slate-600/30", to: "to-forest", image: "/Images/tours/fairymeadows(2).png" },
@@ -988,8 +948,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "June–September, alongside the Fairy Meadows trekking season",
     howToReach: "A short walk above Tato village, reached by jeep from Raikot Bridge on the Karakoram Highway.",
-    quote: "A quiet alpine lake near Tato village, reached on the trek in toward Fairy Meadows beneath Nanga Parbat.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       { tag: "Lake", caption: "Kutwal Lake's still water", from: "from-sky-700/30", to: "to-night", image: "/Images/tours/kutwal(1).png" },
       { tag: "High Pasture", caption: "Horses grazing near Kutwal", from: "from-green-dark", to: "to-night", image: "/Images/tours/kutwal(3).png" },
@@ -1023,8 +981,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "May–October, when the road to Rama meadow is open",
     howToReach: "A jeep track from Astore town, about 30–40 minutes to Rama meadow and the lake.",
-    quote: "A still alpine lake ringed by pine forest, framed by uninterrupted views of Nanga Parbat rising above.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       { tag: "Lake", caption: "Rama Lake's still water", from: "from-sky-700/30", to: "to-night", image: "/Images/tours/ramalake(2).png" },
       { tag: "Nanga Parbat", caption: "The peak reflected on the lake", from: "from-slate-600/30", to: "to-forest", image: "/Images/tours/ramalake(1).png" },
@@ -1059,8 +1015,6 @@ export const DESTINATION_DETAILS: Record<string, DestinationDetailContent> = {
     ],
     bestTime: "June–September, the only reliable window for the approach trail",
     howToReach: "A multi-hour drive from Gilgit followed by a multi-day trek — best arranged with a local guide.",
-    quote: "A remote glacial valley below Haramosh Peak, reached through pine forest and high pasture far from the highway.",
-    quoteAuthor: "Vortex Tours guide notes",
     gallery: [
       { tag: "Glacier", caption: "Harmosh's remote ice field", from: "from-sky-800/30", to: "to-night", image: "/Images/tours/haramosh(1).png" },
       { tag: "Haramosh Peak", caption: "The valley's defining summit", from: "from-slate-600/30", to: "to-forest", image: "/Images/tours/haramosh(2).png" },

@@ -23,7 +23,6 @@ import {
 } from "./ui/icons";
 import { PeaksMotif } from "./tours/motifs";
 import { useRevealOnScroll } from "./DestinationCard";
-import TravelerReviewsSection, { DEFAULT_REVIEWS } from "./TravelerReviewsSection";
 
 /* ---------------------------------------------------------------------
    "Plan Your Trip" — a dedicated start-here page for people who don't
@@ -1005,9 +1004,6 @@ export default function PlanYourTripPage() {
           </div>
         </div>
       </section>
-
-      {/* ---------------- Traveler stories ---------------- */}
-      <TravelerReviewsSection id="plan-reviews" reviews={DEFAULT_REVIEWS} />
     </main>
   );
 }

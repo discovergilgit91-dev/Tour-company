@@ -15,7 +15,10 @@ const nextConfig = {
       (source) => ({ source, destination: "/", permanent: true })
     );
 
-    return [...moved, ...accounts];
+    // Temporary: the page can return once there are real guest reviews.
+    const stories = { source: "/traveler-stories", destination: "/about", permanent: false };
+
+    return [...moved, ...accounts, stories];
   },
   webpack(config) {
     // The big data modules (tour and destination details) make webpack print a

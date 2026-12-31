@@ -6,7 +6,6 @@ import { LinkButton } from "./ui/Button";
 import { ArrowIcon, CalendarIcon } from "./ui/icons";
 import { useRevealOnScroll } from "./DestinationCard";
 import CompleteExperience from "./CompleteExperience";
-import TestimonialSection from "./TestimonialSection";
 
 /* ---------------------------------------------------------------------
    Small line-icons in the established stroke style, specific to this page.
@@ -144,23 +143,6 @@ const GALLERY_TILES = [
     src: "/Images/tours/community spirit.png",
     alt: "Riders and a gathered crowd at a mountain-meadow polo match",
     position: "50% 60%",
-  },
-];
-
-const TESTIMONIALS = [
-  {
-    quote:
-      "The Gilgit-Baltistan Cultural Festival is a beautiful reminder of how diverse and united our region is.",
-    author: "A visitor from Islamabad",
-  },
-  {
-    quote:
-      "I have never seen so many traditions celebrated together, with so much warmth. It felt like the whole region opened its doors.",
-    author: "A visitor from Lahore",
-  },
-  {
-    quote: "The music alone was worth the trip — and then came the food, the crafts, the stories. Unforgettable.",
-    author: "A visitor from Karachi",
   },
 ];
 
@@ -486,9 +468,6 @@ export default function FestivalPage() {
       </section>
 
       <CompleteExperience />
-
-      {/* ---------------- Testimonial ---------------- */}
-      <TestimonialSection testimonials={TESTIMONIALS} eyebrow="What visitors say" />
 
       {/* ---------------- Closing CTA ---------------- */}
       <section className="relative w-full overflow-hidden bg-cream text-center section-y">
