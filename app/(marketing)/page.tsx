@@ -55,7 +55,7 @@ export default async function Home() {
       <FeaturedDestinations />
       <AboutStory
         stats={[
-          { value: TEAM.guides, label: "Guides on our team" },
+          { value: TEAM.members.length, label: "People on our team" },
           { value: getAllTourSlugs().length, label: "Guided tours" },
           { value: DISTRICTS.length, label: "Districts to explore" },
         ]}

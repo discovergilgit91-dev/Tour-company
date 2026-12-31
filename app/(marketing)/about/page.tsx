@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import JsonLd from "@/components/JsonLd";
 import { LinkButton } from "@/components/ui/Button";
-import { breadcrumbJsonLd, founderJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, founderJsonLd, organizationJsonLd, pageMetadata, teamJsonLd } from "@/lib/seo";
 import {
   COMPANY_REGISTRATION,
   CONTACT_EMAIL,
@@ -62,7 +62,7 @@ export default function AboutPage() {
   const facts: [string, ReactNode][] = [
     ["Started", TEAM.startedIn],
     ["Founder", TEAM.founder],
-    ["Team", `${TEAM.guides} guides`],
+    ["Team", `${TEAM.members.length} people`],
     ["Tours", `${tours} guided tours across Gilgit-Baltistan`],
     ["Registered company", COMPANY_REGISTRATION.legalName],
     [
@@ -95,7 +95,7 @@ export default function AboutPage() {
           name: TITLE,
           description: DESCRIPTION,
           url: absoluteUrl(PATH),
-          mainEntity: { ...organizationJsonLd(), founder: founderJsonLd() },
+          mainEntity: { ...organizationJsonLd(), founder: founderJsonLd(), employee: teamJsonLd() },
         }}
       />
       <JsonLd
@@ -145,9 +145,26 @@ export default function AboutPage() {
 
         <Section heading="Who we are">
           <p>
-            {TEAM.founder} founded Vortex Tours in {TEAM.startedIn}, and our team has {TEAM.guides} guides. We believe the best way to see Gilgit-Baltistan is with people
-            who live here.
+            {TEAM.founder} founded Vortex Tours in {TEAM.startedIn}. We are a team of {TEAM.members.length}, and we look after the
+            guiding, the hotels and the vehicles on your trip.
           </p>
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-7 pt-4 sm:grid-cols-3 sm:gap-x-5">
+            {TEAM.members.map(({ name, role, photo }) => (
+              <li key={name}>
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.375rem] bg-forest/10">
+                  <Image
+                    src={photo}
+                    alt={`${name}, ${role.toLowerCase()} at Vortex Tours`}
+                    fill
+                    sizes="(min-width: 640px) 230px, 45vw"
+                    className="object-cover"
+                  />
+                </div>
+                <h3 className="mt-3 font-serif text-lg text-forest">{name}</h3>
+                <p className="text-sm text-muted">{role}</p>
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <Section heading="What we do">

@@ -190,6 +190,13 @@ export function founderJsonLd(): JsonLdObject {
   return { "@type": "Person", name: TEAM.founder };
 }
 
+/** Everyone shown on the About page except the founder, who has a field of their own. */
+export function teamJsonLd(): JsonLdObject[] {
+  return TEAM.members
+    .filter(({ name }) => name !== TEAM.founder)
+    .map(({ name, role, photo }) => ({ "@type": "Person", name, jobTitle: role, image: absoluteUrl(photo) }));
+}
+
 /**
  * The homepage's full company record plus the site itself. Only details shown
  * on the site belong here.

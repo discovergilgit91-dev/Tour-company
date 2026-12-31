@@ -30,8 +30,18 @@ export const COMPANY_REGISTRATION = {
   verifyUrl: "https://leap.secp.gov.pk/#/verify-company-info/0368159",
 } as const;
 
-/** The people behind the company, as confirmed by the owner. Names of guides are added only once confirmed. */
-export const TEAM = { founder: "Muhabat Khan", guides: 5, startedIn: 2026 } as const;
+/** The people behind the company: names, roles and photos as sent by the owner. Add people only once confirmed. */
+export const TEAM = {
+  founder: "Muhabat Khan",
+  startedIn: 2026,
+  members: [
+    { name: "Muhabat Khan", role: "Founder and owner", photo: "/Images/team/muhabat-khan.jpg" },
+    { name: "Salman Rasool", role: "Hotel management", photo: "/Images/team/salman-rasool.jpg" },
+    { name: "Muhammad Sirang", role: "Tour guide", photo: "/Images/team/muhammad-sirang.jpg" },
+    { name: "Radika Karim", role: "Tour guide", photo: "/Images/team/radika-karim.jpg" },
+    { name: "Ali Ahmed", role: "Vehicle lead", photo: "/Images/team/ali-ahmed.jpg" },
+  ],
+} as const;
 
 /** The public contact email, shown on every page. Change it here once info@vortextours.pk works. */
 export const CONTACT_EMAIL = "discovergilgit91@gmail.com";
