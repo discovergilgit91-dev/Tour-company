@@ -73,7 +73,7 @@ export default function VehiclesPage() {
               id={vehicle.id}
               className="group flex flex-col overflow-hidden rounded-[1.375rem] bg-white shadow-[0_0.125rem_1.125rem_rgba(18,36,28,0.07)]"
             >
-              <VehicleMedia vehicle={vehicle} className="aspect-[16/9]" />
+              <VehicleMedia vehicle={vehicle} className="aspect-[4/3]" />
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h3 className="font-serif text-2xl text-forest">{vehicle.name}</h3>
                 <p className="mt-2 flex items-center gap-2 text-sm font-semibold text-green">

@@ -20,7 +20,7 @@ export type Vehicle = {
   goodFor: string[];
   /** What to know before choosing it. */
   note: string;
-  /** Path under /public of a real photo of the vehicle. Unset: the drawing is shown. */
+  /** Path under /public of the owner's own photo, with the number plate hidden. Unset: the drawing is shown. */
   photo?: string;
 };
 
@@ -28,6 +28,7 @@ export const VEHICLES: Vehicle[] = [
   {
     id: "car",
     name: "Toyota Corolla",
+    photo: "/Images/vehicles/toyota-corolla.jpg",
     badge: "Car",
     seats: 5,
     summary: "For couples and small families on the main paved roads.",
@@ -37,6 +38,7 @@ export const VEHICLES: Vehicle[] = [
   {
     id: "suv",
     name: "Toyota Prado",
+    photo: "/Images/vehicles/toyota-prado.jpg",
     badge: "4×4",
     seats: 7,
     summary: "For rough mountain roads, high plains and longer trips.",
@@ -46,6 +48,7 @@ export const VEHICLES: Vehicle[] = [
   {
     id: "jeep",
     name: "Jeep",
+    photo: "/Images/vehicles/jeep.jpg",
     badge: "4×4",
     seats: 9,
     summary: "For steep, narrow and stony mountain tracks.",
