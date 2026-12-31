@@ -3,11 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { LinkButton } from "@/components/ui/Button";
-import { CheckIcon, UsersIcon } from "@/components/ui/icons";
+import { CheckIcon, MailIcon, PhoneIcon, UsersIcon } from "@/components/ui/icons";
 import SectionHeader from "@/components/ui/SectionHeader";
 import VehicleMedia from "@/components/VehicleMedia";
 import { breadcrumbJsonLd, itemListJsonLd, pageMetadata } from "@/lib/seo";
-import { WHATSAPP_URL } from "@/lib/site";
+import { VEHICLE_LEAD, WHATSAPP_URL } from "@/lib/site";
 import { ROUTE_VEHICLES, VEHICLES, VEHICLES_PATH } from "@/lib/vehicles";
 
 const TITLE = "Vehicles: Cars, 4×4s, Jeeps and Vans";
@@ -100,6 +100,68 @@ export default function VehiclesPage() {
       </section>
 
       <section className="section-b mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="mb-12 overflow-hidden rounded-[1.375rem] bg-forest md:grid md:grid-cols-[17rem_1fr] lg:grid-cols-[21rem_1fr]">
+          <div className="relative aspect-[5/4] md:aspect-auto md:min-h-[24rem]">
+            <Image
+              src={VEHICLE_LEAD.photo}
+              alt={`${VEHICLE_LEAD.name}, ${VEHICLE_LEAD.role.toLowerCase()} at Vortex Tours`}
+              fill
+              sizes="(min-width: 1024px) 336px, (min-width: 768px) 272px, 100vw"
+              className="object-cover object-[50%_25%]"
+            />
+          </div>
+
+          <div className="flex flex-col justify-center p-6 sm:p-8 lg:px-12 lg:py-10">
+            <p className="flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-gold">
+              <span className="h-px w-8 bg-gold/60" />
+              Your vehicle contact
+            </p>
+            <h2 className="mt-3 font-serif text-3xl leading-tight text-cream sm:text-4xl">{VEHICLE_LEAD.name}</h2>
+            <p className="mt-1 text-[0.9375rem] text-cream/70">{VEHICLE_LEAD.role}, Vortex Tours</p>
+            <p className="mt-4 max-w-xl text-[0.9375rem] leading-relaxed text-cream/80 sm:text-base">
+              Not sure which vehicle you need? Call with your route, dates and group size, and ask about seats, availability and
+              price before you book.
+            </p>
+
+            <div className="mt-6 flex flex-wrap gap-x-12 gap-y-5 border-t border-cream/10 pt-6">
+              <div className="flex min-w-0 items-center gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold">
+                  <PhoneIcon size={18} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-cream/60">Phone</p>
+                  <a href={VEHICLE_LEAD.phoneHref} className="whitespace-nowrap text-base font-semibold text-cream transition-colors hover:text-gold sm:text-lg">
+                    {VEHICLE_LEAD.phoneDisplay}
+                  </a>
+                </div>
+              </div>
+              <div className="flex min-w-0 items-center gap-4">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold">
+                  <MailIcon size={18} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-cream/60">Email</p>
+                  <a href={`mailto:${VEHICLE_LEAD.email}`} className="break-all text-base font-semibold text-cream transition-colors hover:text-gold sm:text-lg">
+                    {VEHICLE_LEAD.email}
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={VEHICLE_LEAD.phoneHref}
+                className="inline-flex min-h-11 items-center justify-center rounded-full bg-gold px-6 py-3 text-sm font-semibold text-forest transition-colors hover:bg-gold/90"
+              >
+                Call {VEHICLE_LEAD.name}
+              </a>
+              <LinkButton href={WHATSAPP_ASK} target="_blank" rel="noopener" variant="outline">
+                WhatsApp our office
+              </LinkButton>
+            </div>
+          </div>
+        </div>
+
         <h2 className="font-serif text-2xl text-forest sm:text-3xl">Which vehicle for which place?</h2>
         <ul className="mt-5 divide-y divide-forest/10 rounded-[1.375rem] border border-forest/10 bg-white px-5 sm:px-7">
           {ROUTE_VEHICLES.map(({ route, href, vehicle, why }) => (
@@ -113,20 +175,9 @@ export default function VehiclesPage() {
           ))}
         </ul>
 
-        <div className="mt-10 flex flex-col gap-5 rounded-[1.375rem] bg-forest p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h2 className="font-serif text-2xl text-cream sm:text-3xl">Not sure which one you need?</h2>
-            <p className="mt-2 max-w-xl text-[0.9375rem] leading-relaxed text-cream/75">
-              Send us your route, dates and group size. We will tell you the vehicle and the price before you book.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <LinkButton href="/plan-your-trip">Plan your trip</LinkButton>
-            <LinkButton href={WHATSAPP_ASK} target="_blank" rel="noopener" variant="outline">
-              Ask on WhatsApp
-            </LinkButton>
-          </div>
-        </div>
+        <LinkButton href="/plan-your-trip" className="mt-8">
+          Plan your trip
+        </LinkButton>
       </section>
     </main>
   );
