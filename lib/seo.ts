@@ -11,6 +11,7 @@ import {
   SITE_NAME,
   SITE_URL,
   SOCIAL_URLS,
+  TEAM,
   absoluteUrl,
 } from "@/lib/site";
 
@@ -184,6 +185,11 @@ export function organizationJsonLd({ withLogo = true }: { withLogo?: boolean } =
   };
 }
 
+/** The founder, as named on the About page. */
+export function founderJsonLd(): JsonLdObject {
+  return { "@type": "Person", name: TEAM.founder };
+}
+
 /**
  * The homepage's full company record plus the site itself. Only details shown
  * on the site belong here.
@@ -194,6 +200,7 @@ export function homeJsonLd(description: string): JsonLdObject[] {
       "@context": "https://schema.org",
       ...organizationJsonLd(),
       legalName: COMPANY_REGISTRATION.legalName,
+      founder: founderJsonLd(),
       identifier: {
         "@type": "PropertyValue",
         propertyID: "SECP CUIN",

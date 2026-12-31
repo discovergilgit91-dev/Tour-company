@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import JsonLd from "@/components/JsonLd";
 import { LinkButton } from "@/components/ui/Button";
-import { breadcrumbJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, founderJsonLd, organizationJsonLd, pageMetadata } from "@/lib/seo";
 import {
   COMPANY_REGISTRATION,
   CONTACT_EMAIL,
@@ -61,7 +61,8 @@ export default function AboutPage() {
   const tours = getAllTourSlugs().length;
   const facts: [string, ReactNode][] = [
     ["Started", TEAM.startedIn],
-    ["Team", `${TEAM.contact} and ${TEAM.guides} guides`],
+    ["Founder", TEAM.founder],
+    ["Team", `${TEAM.guides} guides`],
     ["Tours", `${tours} guided tours across Gilgit-Baltistan`],
     ["Registered company", COMPANY_REGISTRATION.legalName],
     [
@@ -94,7 +95,7 @@ export default function AboutPage() {
           name: TITLE,
           description: DESCRIPTION,
           url: absoluteUrl(PATH),
-          mainEntity: organizationJsonLd(),
+          mainEntity: { ...organizationJsonLd(), founder: founderJsonLd() },
         }}
       />
       <JsonLd
@@ -144,7 +145,7 @@ export default function AboutPage() {
 
         <Section heading="Who we are">
           <p>
-            Our team is {TEAM.contact} and {TEAM.guides} guides. We believe the best way to see Gilgit-Baltistan is with people
+            {TEAM.founder} founded Vortex Tours in {TEAM.startedIn}, and our team has {TEAM.guides} guides. We believe the best way to see Gilgit-Baltistan is with people
             who live here.
           </p>
         </Section>
