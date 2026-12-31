@@ -5,6 +5,7 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import FeaturedDestinations from "@/components/destination";
 import AboutStory from "@/components/AboutStory";
 import UpcomingTours from "@/components/UpcomingTours";
+import VehiclesSection from "@/components/VehiclesSection";
 import FeaturedEvent from "@/components/FeaturedEvent";
 import PartnerSection from "@/components/PartnerSection";
 import ClosingCTA from "@/components/ClosingCTA";
@@ -62,6 +63,7 @@ export default async function Home() {
       />
       <UpcomingTours />
       <FeaturedEvent />
+      <VehiclesSection />
 
       {!error && tours && tours.length > 0 ? (
         <section className="bg-cream">
