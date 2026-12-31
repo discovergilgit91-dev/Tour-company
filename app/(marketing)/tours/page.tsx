@@ -31,7 +31,7 @@ const TOURS: Tour[] = [
     id: "rakaposhi-trek",
     slug: "rakaposhi-trek",
     title: "Rakaposhi Base Camp Trek",
-    location: "Nagar – Hopar – Passu",
+    location: "Minapin – Hapakun – Passu",
     region: "Nagar Valley",
     category: "Trekking",
     duration: 7,
