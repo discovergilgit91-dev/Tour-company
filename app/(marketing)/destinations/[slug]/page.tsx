@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import DestinationDetailPage from "@/components/DestinationDetailPage";
+import PlaceGuideSection from "@/components/PlaceGuideSection";
 import DistrictPage from "@/components/district/DistrictPage";
 import { DESTINATIONS, getDestination, getRegionFor } from "@/lib/destinations";
 import { DESTINATION_DETAILS } from "@/lib/destinationDetails";
@@ -8,7 +9,9 @@ import { DISTRICTS, districtHref, getDistrict } from "@/lib/districts";
 import { getDistrictForDestination } from "@/lib/districtQueries";
 import JsonLd from "@/components/JsonLd";
 import { destinationCrumbs, destinationJsonLd, districtMetadata } from "@/lib/districtSeo";
+import { PLACE_GUIDES } from "@/lib/placeGuides";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { faqJsonLd } from "@/lib/tourSeo";
 
 // One route serves both kinds of page: a district guide (/destinations/hunza,
 // from lib/districts.ts) or a single destination (/destinations/karimabad).
@@ -27,8 +30,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!destination || !content) return {};
 
   return pageMetadata({
-    title: `${destination.name}, Gilgit-Baltistan`,
-    description: destination.blurb,
+    title: PLACE_GUIDES[destination.id]?.seo.title ?? `${destination.name}, Gilgit-Baltistan`,
+    description: PLACE_GUIDES[destination.id]?.seo.description ?? destination.blurb,
     path: destination.href,
     image: destination.image ? { src: destination.image, alt: `${destination.name}, Gilgit-Baltistan` } : undefined,
   });
@@ -51,6 +54,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     .slice(0, 3);
 
   const partOf = getDistrictForDestination(destination.id);
+  const guide = PLACE_GUIDES[destination.id];
 
   return (
     <>
@@ -58,6 +62,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         data={[
           destinationJsonLd(destination, content.intro, partOf),
           breadcrumbJsonLd(destinationCrumbs(destination, partOf)),
+          ...(guide ? [faqJsonLd(guide.faqs)] : []),
         ]}
       />
       <DestinationDetailPage
@@ -66,6 +71,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         region={region}
         nearby={nearby}
         district={partOf ? { name: partOf.name, href: districtHref(partOf) } : undefined}
+        guide={guide && <PlaceGuideSection guide={guide} />}
       />
     </>
   );

@@ -45,7 +45,7 @@ export const DESTINATION_MENU_REGIONS: MenuRegion[] = [
       { name: "Passu Cones", elevation: "2,400 m", slug: "passu-cones" },
       { name: "Baltit Fort", elevation: "2,220 m", slug: "baltit-fort" },
       { name: "Altit Fort", elevation: "2,100 m", slug: "altit-fort" },
-      { name: "Khunjerab Pass", elevation: "4,700 m", slug: "khunjerab-pass" },
+      { name: "Khunjerab Pass", elevation: "4,693 m", slug: "khunjerab-pass" },
       { name: "Borith Lake", elevation: "2,600 m", slug: "borith-lake" },
       { name: "Shimshal Valley", elevation: "3,100 m", slug: "shimshal-valley" },
     ],

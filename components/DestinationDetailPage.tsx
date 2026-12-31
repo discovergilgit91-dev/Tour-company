@@ -41,6 +41,7 @@ export default function DestinationDetailPage({
   region,
   nearby,
   district,
+  guide,
 }: {
   destination: Destination;
   content: DestinationDetailContent;
@@ -48,6 +49,8 @@ export default function DestinationDetailPage({
   nearby: Destination[];
   /** The district guide this place belongs to, if there is one. */
   district?: { name: string; href: string };
+  /** The longer planning guide, rendered on the server, for places that have one. */
+  guide?: React.ReactNode;
 }) {
   const categoryLabel = destination.category ? LAND_CATEGORY_LABELS[destination.category] : undefined;
   // The Featured tile repeats the listing-card photo, so skip it when that photo is already a gallery tile.
@@ -274,6 +277,8 @@ export default function DestinationDetailPage({
           </div>
         </div>
       </section>
+
+      {guide}
 
       {/* ---------------- Photo gallery ---------------- */}
       <section className="relative w-full overflow-hidden bg-cream section-y">
