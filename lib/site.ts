@@ -43,6 +43,14 @@ export const TEAM = {
   ],
 } as const;
 
+/** The team member guests can ask about vehicles; the phone and email are published at the owner's request (2026-12-31). */
+export const VEHICLE_LEAD = {
+  ...TEAM.members[2],
+  phoneDisplay: "0348 5846822",
+  phoneHref: "tel:+923485846822",
+  email: "aleeahmed8a@gmail.com",
+} as const;
+
 /** The public contact email, shown on every page. Change it here once info@vortextours.pk works. */
 export const CONTACT_EMAIL = "discovergilgit91@gmail.com";
 export const CONTACT_EMAIL_HREF = `mailto:${CONTACT_EMAIL}`;
