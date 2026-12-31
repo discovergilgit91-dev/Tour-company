@@ -971,7 +971,7 @@ const RAW_POSTS: RawPost[] = [
           "Send a [reservation request](/book) for the trip you want. No payment is taken through the form.",
           "A local trip planner reviews every request personally and replies within one working day, usually sooner.",
           "Once your spot is confirmed, we arrange a deposit and payment plan directly with you.",
-          "Full cancellation terms are shared once your booking is confirmed; most departures allow free cancellation up to 30 days before the trip starts.",
+          "Cancel 2 days or more before the trip starts and you get all your money back. Cancel 1 day before and you get 50% back. If you cancel on the day of the trip or later, please ask our team.",
         ],
       },
       {

@@ -348,14 +348,14 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     aboutHeadingLine1: "Face to face",
     aboutHeadingLine2: "with a 7,000m giant",
     aboutText:
-      "Rakaposhi rises 5,900 metres in one unbroken sweep from the Hunza River — among the greatest vertical rises on Earth. This trek climbs from Minapin village to Hapakun and on to a base camp at about 3,300 metres, with a rest day built in to get used to the height before the final climb.",
+      "Rakaposhi rises 5,900 metres in one unbroken sweep from the Hunza River — among the greatest vertical rises on Earth. This trek climbs from Minapin village to Hapakun and on to a base camp at about 3,400 metres, with a rest day built in to get used to the height before the final climb.",
     statsEyebrow: "Why this route",
     statsHeading: "A vertical rise like nowhere else",
     statsDescription:
       "Rakaposhi's north face is one of the tallest unbroken mountain faces on the planet — this itinerary is built around acclimatising safely to see it up close.",
     stats: [
       { value: "5,900 m", label: "Vertical Rise", iconId: "peak" },
-      { value: "3,300 m", label: "Base Camp Altitude", iconId: "flag" },
+      { value: "3,400 m", label: "Base Camp Altitude", iconId: "flag" },
       { value: "3", label: "Nights in Camp", iconId: "snow" },
       { value: "10", label: "Max Group Size", iconId: "users" },
     ],
@@ -1034,7 +1034,7 @@ export const TOUR_DETAILS: Record<string, TourDetail> = {
     route: "Hunza → Khunjerab Pass",
     groupSize: "Max 14 People",
     level: "Easy",
-    season: "Summer & Autumn (May – Oct)",
+    season: "Autumn (Sep – Oct)",
     price: "$44",
     rupees: 12000,
     aboutEyebrow: "About this journey",
