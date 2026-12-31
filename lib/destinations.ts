@@ -125,7 +125,7 @@ export const DESTINATIONS: Destination[] = [
     image: "/Images/tours/Rakaposhi-camp.png",
     tag: "Discover Rakaposhi Base Camp",
     href: "/destinations/rakaposhi-base-camp",
-    altitude: "3,200 m",
+    altitude: "3,300 m",
     category: "trekking",
     badge: "Adventure",
     heroImage: "/Images/tours/rakaposhi-at-golden-hour.png",

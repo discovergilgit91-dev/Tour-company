@@ -19,7 +19,7 @@ const TOURS = [
   {
     id: "rakaposhi-trek",
     duration: "7 DAYS",
-    location: "NAGAR – HOPAR – PASSU",
+    location: "MINAPIN – HAPAKUN – PASSU",
     title: "Rakaposhi Base Camp Trek",
     subtitle: "",
     date: "10 Jun – 16 Jun, 2027",

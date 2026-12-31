@@ -55,7 +55,7 @@ export const DESTINATION_MENU_REGIONS: MenuRegion[] = [
     label: "Nagar",
     href: "/destinations/nagar",
     places: [
-      { name: "Rakaposhi Base Camp", elevation: "3,200 m", slug: "rakaposhi-base-camp" },
+      { name: "Rakaposhi Base Camp", elevation: "3,300 m", slug: "rakaposhi-base-camp" },
       { name: "Hopar Glacier", elevation: "2,700 m", slug: "hopar-glacier" },
       { name: "Minapin Glacier", elevation: "2,800 m", slug: "minapin-glacier" },
       { name: "Rush Lake", elevation: "4,694 m", slug: "rush-lake" },
