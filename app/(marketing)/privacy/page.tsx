@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "What personal information Vortex Tours collects through its website, forms and chat assistant, how it is used, and your choices.",
+    "What personal information Vortex Tours collects through its website, forms and AI chat, how it is used, and your choices.",
   path: "/privacy",
 });
 
@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       eyebrow="LEGAL"
       title="Privacy Policy"
       intro="What we collect when you use Vortex Tours, why we collect it, and the choices you have."
-      updated="December 2026"
+      updated="January 2027"
       image="/Images/tours/rush-lake-2.png"
       imageAlt="Aerial view of Rush Lake ringed by autumn forest in Gilgit-Baltistan"
       sections={[
@@ -29,9 +29,9 @@ export default function PrivacyPage() {
                 number, destinations, dates, group size, budget, and any notes.
               </p>
               <p>
-                <strong className="font-semibold text-forest">Chat messages</strong> — what you type to our chat
-                assistant, so it can answer you and pass on a request if you ask us to. Conversations may be saved so our
-                team can follow up and improve the service.
+                <strong className="font-semibold text-forest">Chat messages</strong> — the chat on this site is run by
+                Halix AI, and an AI answers you, not a person. What you type, and any contact
+                details you leave there, goes to Halix AI so it can reply, and conversations may be saved. Please don&apos;t share passport, card or other sensitive details in the chat.
               </p>
             </>
           ),
@@ -49,8 +49,8 @@ export default function PrivacyPage() {
           heading: "Who handles it",
           body: (
             <p>
-              We use service providers to operate the site: a database provider that stores your requests and
-              chats, an email service that alerts our team to new requests, and an AI-assisted chat workflow. They
+              We use service providers to operate the site: a database provider that stores your requests, an email
+              service that alerts our team to new requests, and Halix AI, which runs the chat and its AI answers. They
               process data only to provide those services to us.
             </p>
           ),
